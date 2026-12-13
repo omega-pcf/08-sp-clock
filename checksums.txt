@@ -1,0 +1,1 @@
+086a44feb99bb0eb7ac4f142d0dab660f3162635d8d914e91f52d93483c09926  build/document-v0.4.0.pdf
