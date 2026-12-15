@@ -3,11 +3,12 @@ ids I.4a (three cases, ``slow``) and I.4b (mapping rows 7-10 of the
 port plan).
 
 Assertion styles (plan §2): both tests are **B** — the citing sentence
-(``main.tex:615-616``, "results I.4 of the script of §ssec:repro")
+(``main.tex:615-616``, "results I.4" with the two ``\testref``s; the
+script reference that sentence used to carry was deleted with the port)
 carries no standalone arabic figure, so each test asserts the round's
 own rule with no tex parse: the space quadrature and the Monte Carlo
 estimate against the closed form ``EG_sphere``, at the slacks the
-script's own check declares — ``SLACK_I4A`` (script line 144) and
+round's own check declared — ``SLACK_I4A`` (script line 144) and
 ``SLACK_I4B`` (script line 155), both named in ``spclock.constants``.
 
 The ``slow`` marker sits on

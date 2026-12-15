@@ -8,8 +8,13 @@ script — the round's formulas live once in `spclock.harness`, each test
 owns its computation, and `tests/test_contract.py` enforces that on
 every run.
 
-Status: **foundation (wave 0)** — the harness and the contract test are
-landed and green; the 13 claim modules below land with the claim waves.
+Status: **complete through wave 4** — foundation, the 13 claim modules,
+the manuscript's `\testref` citations and the contract's five rules are
+landed and green: **70 tests** (64 claim tests + 6 contract), of which
+**2 are marked `slow`** (the I.4a quadrature loop and the C3 thin
+shell); the fast subset is 68. The delivered script was retired with the
+port (`git rm` in the closing commit) and the manuscript no longer
+names it.
 
 ## The one command
 
@@ -59,27 +64,27 @@ tests/
 └── test_orbits_and_temperatures.py  # E1 … E8
 ```
 
-## What each module backs (planned: waves 1-2)
+## What each module backs (waves 1–2, landed)
 
-Site lines are of the current `main.tex` (1326 lines) and must be
-refreshed after any tex edit. The claim modules do not exist yet — the
-rows below are the port plan's mapping, not a run.
+Site lines are of the current `main.tex` (1366 lines) and must be
+refreshed after any tex edit (the wave-3 insertions shifted them +40;
+this table was refreshed at the close).
 
 | module | result ids (script line) | manuscript site(s) |
 |---|---|---|
-| `test_background_slides` | I.1a I.1b I.1c I.2 I.3(×2) I.6 (108–164) | 647–652 (proof rules, "results I.1 and I.2"), 735 ("results I.3 and C2"), 131 and 453 (`67.846`) |
-| `test_energy_two_forms` **[slow]** | I.4a(0.25, 0.5, 1.0) I.4b (144, 154) | 575–576 ("results I.4") |
-| `test_tower_laws` | R1.1 … R1.6 (176–186) | 755–758 ("results R1.4 and R2.1"), 765–766 ("result R1.5"); R1.1–R1.3, R1.6 not named in the prose |
-| `test_two_level_lump` | R2.1 R2.2 (195, 197) | 758; R2.2 not named |
-| `test_bridge_clocks` | R3.1 … R3.5 (202–214), B1 (524) | 808 (`c_∘=4.6032`), 826 ("results R3.5, V3 and D6"), 923–925 (`0.20/0.51/0.95/0.999`, `6.39`) |
-| `test_half_cell` | R6.1 R6.2 R6.3 R6.4 (261–276), D2 (374) | 853 (`7.69` μg), 557 (`S=\pi/2`, `−1.4404`), 869–870 (`312.76`, `0.34`%), 1097 ("result R6.4"), 558 (`z=\varrho=\tfrac12`) |
-| `test_record_rates` | R5.1 R5.2 (249, 255), R8.1 (305), N1 (547), D3 (379) | 1085 (`4×10^{-10}` s), 1110–1113 (table rows `6.4e-12`, `1.5e7`, `1.8e2`, `1.4e4`), 1108–1109 / 867 / 1099 / 1000 (N1 figures), 1094 ("result D3") |
-| `test_decoherence_and_units` **[slow on C3]** | C2 C3 (285, 292), V1 V2 V3 V3b (231–242) | 735, 577–578 (thin shell), 960–963 (`0.2%`, `1.282/1.632/3.334` vs `1.272/1.618/3.330`), 812 and 824 (`101.78`, `203.56`), 840–841 (`583.79`, `1.62×10^{26}`) |
-| `test_fisher_redundancy` | U1 … U5 (432–481) | 952, 954, 966–967 (`0.8995`, `1.1441`), 971, 975–976 |
-| `test_page_entropy` | PG1 PG2 PG3 PG4 PG5 (330–389) | 996 ("results PG1--PG3"), 986–987 (proposition), 888–891 (display), 889 and 1281 (`=2.397`) |
-| `test_mass_accounts` | D1 (360), D4 (393), D5 (490), D6 (497) | 1200–1201 (`7×10^{24}`, `10^{-14}`), 829 and 1203 (`93.737+8.044`), 475 and 492 (`68.18` keV, `313.84`), 1119, 867 (`−89.5`), 979 |
-| `test_throat_bulk` | H1 H2 H3 (403, 425, 516), D7 (531) | 1043 (`3,8,16,29,50,84,140`), 1037 and 1059, 294 (`R_{ABCD}R^{ABCD}=40`), 559–560 (`=6`, `d=4`), 1075 |
-| `test_orbits_and_temperatures` | E1 … E8 (557–627) | 660, 668, 674, 691, 703–705, 737 (`2.1×10^{-20}` s, `0.049` s), 791, 1158, 1238 |
+| `test_background_slides` | I.1a I.1b I.1c I.2 I.3(×2) I.6 (108–164) | 688–693 (proof rules, "results I.1 and I.2"), 776 ("results I.3 and C2"), 172 and 494 (`67.846`) |
+| `test_energy_two_forms` **[slow]** | I.4a(0.25, 0.5, 1.0) I.4b (144, 154) | 616–617 ("results I.4") |
+| `test_tower_laws` | R1.1 … R1.6 (176–186) | 796–799 ("results R1.4 and R2.1"), 806–807 ("result R1.5"); R1.1–R1.3, R1.6 not named in the prose |
+| `test_two_level_lump` | R2.1 R2.2 (195, 197) | 799; R2.2 not named |
+| `test_bridge_clocks` | R3.1 … R3.5 (202–214), B1 (524) | 849 (`c_∘=4.6032`), 867 ("results R3.5, V3 and D6"), 964–966 (`0.20/0.51/0.95/0.999`, `6.39`) |
+| `test_half_cell` | R6.1 R6.2 R6.3 R6.4 (261–276), D2 (374) | 894 (`7.69` μg), 598 (`S=\pi/2`, `−1.4404`), 910–911 (`312.76`, `0.34`%), 1138 ("result R6.4"), 599 (`z=\varrho=\tfrac12`) |
+| `test_record_rates` | R5.1 R5.2 (249, 255), R8.1 (305), N1 (547), D3 (379) | 1126 (`4×10^{-10}` s), 1151–1154 (table rows `6.4e-12`, `1.5e7`, `1.8e2`, `1.4e4`), 1149–1150 / 908 / 1140 / 1041 (N1 figures), 1135 ("result D3") |
+| `test_decoherence_and_units` **[slow on C3]** | C2 C3 (285, 292), V1 V2 V3 V3b (231–242) | 776, 618–619 (thin shell), 1001–1004 (`0.2%`, `1.282/1.632/3.334` vs `1.272/1.618/3.330`), 853 and 865 (`101.78`, `203.56`), 881–882 (`583.79`, `1.62×10^{26}`) |
+| `test_fisher_redundancy` | U1 … U5 (432–481) | 993, 995, 1007–1008 (`0.8995`, `1.1441`), 1012, 1016–1017 |
+| `test_page_entropy` | PG1 PG2 PG3 PG4 PG5 (330–389) | 1037 ("results PG1--PG3"), 1027–1028 (proposition), 929–932 (display), 930 and 1322 (`=2.397`) |
+| `test_mass_accounts` | D1 (360), D4 (393), D5 (490), D6 (497) | 1241–1242 (`7×10^{24}`, `10^{-14}`), 870 and 1244 (`93.737+8.044`), 516 and 533 (`68.18` keV, `313.84`), 1160, 908 (`−89.5`), 1020 |
+| `test_throat_bulk` | H1 H2 H3 (403, 425, 516), D7 (531) | 1084 (`3,8,16,29,50,84,140`), 1078 and 1100, 335 (`R_{ABCD}R^{ABCD}=40`), 600–601 (`=6`, `d=4`), 1116 |
+| `test_orbits_and_temperatures` | E1 … E8 (557–627) | 701, 709, 715, 732, 744–746, 778 (`2.1×10^{-20}` s, `0.049` s), 832, 1199, 1279 |
 
 Totals of the mapping: **70 result ids** — 67 with a test served by
 **64 test functions** (I.3 and I.4a loop their cases inside the single
@@ -138,19 +143,16 @@ close.
   contradicted by its equation is a prose defect reported for the
   author.
 
-## Owed rule (reported, not asserted yet)
+## The fifth rule, landed
 
-Plan §1.3 lists a fifth contract test,
-`test_the_manuscript_does_not_name_the_script` (guard
-`penrose\\?[_ ]?torre`), under wave 0. It **cannot be green today**:
-the guard matches `main.tex:624`, the §repro line
-`\code{penrose\_torre\_demostraciones.py}` — the plan's own cross-check
-(one lowercase `penrose` hit in `main.tex`) confirms it. Wave 0 must be
-committed green before any worker runs and `pnpm run validate` executes
-this suite through `verify:py`, so the guard lands in **wave 3**, with
-the §4.1 rewrite that removes the line it guards — wave 3 owns both
-`main.tex` and `tests/test_contract.py` and lands the pair in one pass.
-The note lives in the docstring of `tests/test_contract.py`.
+Plan §1.3's `test_the_manuscript_does_not_name_the_script` (guard
+`penrose\\?[_ ]?torre`) was deferred through waves 0-2 because the §repro
+line it pinned was still in the manuscript; wave 3's rewrite removed that
+line, the guard landed with it, and it is green: the manuscript's only
+lowercase `penrose` today sits inside the id of the test
+`test_minkowski_time_limit_is_the_penrose_phase`, which the pattern does
+not touch. The rule and its rationale live in the docstring of
+`tests/test_contract.py`.
 
 ## Markers
 
