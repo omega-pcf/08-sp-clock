@@ -189,3 +189,17 @@ def row(label: str, key: str) -> list[str] | None:
         if cells and re.search(key, cells[0]):
             return cells
     return None
+
+
+def anchor(pattern: str, text: str) -> re.Match[str]:
+    """The match of the figure ``pattern`` in ``text``.
+
+    Raises ``ValueError`` when the manuscript no longer prints the
+    anchor: a parse failure means the sentence moved (reconciliation
+    rule 5) and the wave that edited it updates the pattern — never the
+    assertion. Never asserts, never prints.
+    """
+    match = re.search(pattern, text)
+    if match is None:
+        raise ValueError(f"main.tex no longer prints the anchor: {pattern!r}")
+    return match
