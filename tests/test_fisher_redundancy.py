@@ -15,12 +15,11 @@ wave that touches the sentence updates the pattern in the same pass
 Tolerance is the budget of two (``docs/style-guide.md`` §13.3, defect
 D7): the printed precision of the asserted figure, and only a slack the
 script's own check declares, named in ``spclock.constants``. Named and
-asserted here: ``SLACK_U3`` (:459) and ``SLACK_U5`` (:482); U4's rule
-is an exact integer equality, no tolerance at all. Two gaps are
-reported, never papered over with a site literal (both documented at
-the test that would assert them): U1's three bounds (:433, ``1e-9``,
-``1e-12``, ``1e-15``) and U2's tail threshold (:442, ``F_K[-1] > 3.99``)
-are not named in ``constants.py``.
+asserted here: ``SLACK_U3`` (:459), ``SLACK_U5`` (:482), U1's three
+bounds (:433, ``SLACK_U1_ARGMAX``, ``SLACK_U1_MAX``,
+``SLACK_U1_CRAMER``) and U2's tail threshold (:442,
+``SLACK_U2_TAIL``); U4's rule is an exact integer equality, no
+tolerance at all.
 
 Seeds: the round draws U2, U3 and U4 from ONE generator seeded
 ``SEED_U`` (7, :429), so each of those tests replays the stream up to
@@ -36,7 +35,16 @@ from __future__ import annotations
 
 import numpy as np
 
-from spclock.constants import PHI, SEED_U, SLACK_U3, SLACK_U5
+from spclock.constants import (
+    PHI,
+    SEED_U,
+    SLACK_U1_ARGMAX,
+    SLACK_U1_CRAMER,
+    SLACK_U1_MAX,
+    SLACK_U2_TAIL,
+    SLACK_U3,
+    SLACK_U5,
+)
 from spclock.harness import anchor, printed_precision, read_manuscript
 
 # --- The round's fixtures (each cited to the script line that sets it) -------
@@ -74,25 +82,30 @@ def test_fisher_maximum_is_one_at_equal_weights():
     100001 weights: the argmax sits at ``p = 1/2``, the maximum is 1,
     and the bound's two sides (``1/4`` and ``mu^2 = 1/4``) agree.
 
-    Tolerance, reported gap: the round's check declares three bounds
-    (:433, ``1e-9``, ``1e-12``, ``1e-15``) that ``constants.py`` does
-    not name and this worker may not add — the site types no literal and
-    compares at ``np.isclose``'s numpy defaults instead. Measured today
-    all three differences are exactly ``0.0``, so the round's bounds
-    hold with any margin; the orchestrator should name them and these
-    assertions can then tighten to them.
+    Tolerance: the round's check declares three bounds (:433, ``1e-9``
+    on the argmax, ``1e-12`` on the maximum, ``1e-15`` on the
+    Cramer-Rao pair), named in ``spclock.constants`` as
+    ``SLACK_U1_ARGMAX``, ``SLACK_U1_MAX`` and ``SLACK_U1_CRAMER`` and
+    asserted here in place of the ``np.isclose`` defaults the site
+    held while they went unnamed — each several orders tighter. All
+    three differences are exactly ``0.0`` on this machine, so the
+    round's bounds hold with any margin.
     """
     weights = np.linspace(0, 1, 100001)
     fisher = 4 * weights * (1 - weights)
 
-    assert np.isclose(weights[np.argmax(fisher)], 0.5), (
-        f"the maximum sits at p = {weights[np.argmax(fisher)]!r}, not 1/2"
+    argmax = weights[np.argmax(fisher)]
+    assert abs(argmax - 0.5) < SLACK_U1_ARGMAX, (
+        f"the maximum sits at p = {argmax!r}, outside the round's slack "
+        f"{SLACK_U1_ARGMAX}"
     )
-    assert np.isclose(fisher.max(), 1.0), (
-        f"max 4p(1-p) = {fisher.max()!r}, not 1"
+    assert abs(fisher.max() - 1.0) < SLACK_U1_MAX, (
+        f"max 4p(1-p) = {fisher.max()!r}, outside the round's slack "
+        f"{SLACK_U1_MAX}"
     )
-    assert np.isclose(1 / 4, 0.5 ** 2), (
-        "the Cramer-Rao bound's 1/4 and the modulus squared 1/2^2 differ"
+    assert abs(1 / 4 - 0.5 ** 2) < SLACK_U1_CRAMER, (
+        "the Cramer-Rao bound's 1/4 and the modulus squared 1/2^2 differ "
+        f"outside the round's slack {SLACK_U1_CRAMER}"
     )
 
 
@@ -107,14 +120,11 @@ def test_kiely_fisher_is_four_times_distinguishability():
     literal — the PG4 form), on the round's first ``SEED_U`` draw
     (:429, :437: 400 couplings, the 301-time grid out to ``3 tau_D``).
 
-    Tolerance, reported gap: the round's second conjunct
-    ``F_K[-1] > 3.99`` (:442) is a threshold ``constants.py`` does not
-    name, so this site types no literal. ``np.isclose`` against
-    ``F_max = 4`` cannot stand in for it either (measured tail
-    3.9989873, gap 1.01e-3, orders above numpy's rtol=1e-5), so the
-    conjunct is reported, not asserted: measured today it holds
-    (3.9989873 > 3.99); the orchestrator should name the threshold and
-    this test can then assert it.
+    Tolerance: the round's second conjunct ``F_K[-1] > 3.99`` (:442)
+    is the threshold ``constants.py`` names as ``SLACK_U2_TAIL``,
+    asserted here verbatim — ``np.isclose`` against ``F_max = 4`` could
+    never stand in for it (measured tail 3.9989873, gap 1.01e-3, orders
+    above numpy's rtol=1e-5).
     """
     rng = np.random.default_rng(SEED_U)
     couplings = rng.normal(0, 1, N_U) / np.sqrt(N_U)
@@ -129,6 +139,10 @@ def test_kiely_fisher_is_four_times_distinguishability():
     fisher = 4 * (1 - np.prod(np.cos(2 * np.outer(times, fragment)) ** 2, axis=1))
     assert np.allclose(fisher, 4 * (1 - overlap(fragment, times) ** 2)), (
         "the fragment's F_K left the 4(1 - |r_K|^2) form of Kiely et al."
+    )
+    assert fisher[-1] > SLACK_U2_TAIL, (
+        f"F_K at the end of the grid is {fisher[-1]!r}, below the round's "
+        f"declared tail bound {SLACK_U2_TAIL}"
     )
 
 

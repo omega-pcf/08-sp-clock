@@ -21,10 +21,12 @@ Tolerance is the budget of two (``docs/style-guide.md`` §13.3): the
 printed precision of the asserted figure, and only a slack the script's
 own check declares, named in ``spclock.constants`` (R5.1's band,
 R5.2's two relatives, N1's four whose center the manuscript prints).
-The script's 0.01 relatives and its ratio sub-check behind R8.1 are
-*not* named there, so that test asserts its two rows at printed
-precision and the gap is reported, never papered over with a site
-literal.
+The script's 0.01 relatives behind R8.1 are *not* named there — one of
+their centers (``1.356e4``) is a figure the manuscript does not print,
+so those sites stay at printed precision per the N1 precedent — but its
+ratio sub-check ``|τ(4 K)/τ(300 K) − T(300 K)/T(4 K)| < 1e-9`` (:305)
+is named as ``SLACK_R8_1_RATIO`` and asserted, its center taken from
+the bath temperatures the same two table rows print, never typed.
 """
 from __future__ import annotations
 
@@ -53,6 +55,7 @@ from spclock.constants import (
     SLACK_R5_1_LO,
     SLACK_R5_2_TCMB,
     SLACK_R5_2_T300,
+    SLACK_R8_1_RATIO,
 )
 from spclock.harness import S, anchor, figure_value, printed_precision, read_manuscript, row, zlev
 
@@ -132,14 +135,23 @@ def test_time_dilation_times_match_table_records():
 
     Style A (plan row 39): main.tex:1153-1154 print ``1.8\\times10^{2}``~s
     (300 K) and ``1.4\\times10^{4}``~s (4 K) — the dilation rows this
-    test owns (plan §6.1). Both assert at their printed precision (10 s
-    and 10³ s): the script's own 0.01 relatives and its ratio sub-check
-    ``τ(4 K)/τ(300 K) = 75`` (:305) are NOT named in ``spclock.constants``,
-    so no third literal is typed here — the gap is reported to the
-    orchestrator instead.
+    test owns (plan §6.1). Both figures assert at their printed
+    precision (10 s and 10³ s), and the round's ratio sub-check
+    ``|τ(4 K)/τ(300 K) − 75| < 1e-9`` (:305) asserts at the slack
+    ``constants.py`` names as ``SLACK_R8_1_RATIO``. The ratio's center
+    is ``T(300 K)/T(4 K)`` — the bath temperatures parsed out of the
+    label cells of these very rows — because the manuscript prints 300
+    and 4 but never prints 75 (a center the manuscript does not print
+    is never typed; the two 0.01 relatives of :305 are left alone for
+    the same reason, one of their centers ``1.356e4`` being unprinted).
     """
-    t300_figure = _cell_figure(row("tab:records", r"Time dilation.*300"))
-    t4_figure = _cell_figure(row("tab:records", r"Time dilation.*4"))
+    room_row = row("tab:records", r"Time dilation.*300")
+    cold_row = row("tab:records", r"Time dilation.*4")
+    t300_figure = _cell_figure(room_row)
+    t4_figure = _cell_figure(cold_row)
+    # The bath temperatures the same two rows print: "$300$~K" and "$4$~K".
+    t_room = float(anchor(r"\$([\d.]+)\$~K", room_row[0]).group(1))
+    t_cold = float(anchor(r"\$([\d.]+)\$~K", cold_row[0]).group(1))
 
     def dilation_time(mass, dx, temperature):
         """τ of eq:pik (script :299-301), 20 u per molecule."""
@@ -151,11 +163,19 @@ def test_time_dilation_times_match_table_records():
             / (np.sqrt(molecules) * KB * temperature * 9.81 * dx)
         )
 
-    t300 = dilation_time(MLUMP_SILICA, 2e-6, 300.0)
-    t4 = dilation_time(MLUMP_SILICA, 2e-6, 4.0)
+    t300 = dilation_time(MLUMP_SILICA, 2e-6, t_room)
+    t4 = dilation_time(MLUMP_SILICA, 2e-6, t_cold)
 
     assert abs(t300 - figure_value(t300_figure)) <= printed_precision(t300_figure)
     assert abs(t4 - figure_value(t4_figure)) <= printed_precision(t4_figure)
+
+    # The round's own ratio sub-check (:305): tau is proportional to 1/T,
+    # so the two times read in the ratio of their bath temperatures.
+    ratio = t4 / t300
+    assert abs(ratio - t_room / t_cold) < SLACK_R8_1_RATIO, (
+        f"tau(4 K)/tau(300 K) = {ratio!r} against T(300 K)/T(4 K) = "
+        f"{t_room / t_cold!r}, outside the round's slack {SLACK_R8_1_RATIO}"
+    )
 
 
 def test_relative_dilation_phase_is_the_clock_term():

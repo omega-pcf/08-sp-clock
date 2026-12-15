@@ -38,7 +38,7 @@ import numpy as np
 import pytest
 import sympy as sp
 
-from spclock.constants import EPS0, M_PCF
+from spclock.constants import EPS0, M_PCF, SLACK_I3_OVERLAP, SLACK_I3_TIME, SLACK_I6
 from spclock.harness import printed_precision, read_manuscript
 
 # A-style anchor (I.6): both printed occurrences of M_PCF carry the
@@ -154,18 +154,18 @@ def test_orthogonalisation_time_is_pi_hbar_over_gap():
     reaches a distinguishable state, and it does so in that time
     (results I.3 and C2)").
 
-    Tolerance: the script's own check for this id declares 1e-4 on the
-    time and 1e-6 on the overlap (script line 128), but neither is
-    named in ``spclock.constants`` and the budget forbids a third
-    decimal literal at a site (rule 4), so both bounds are the
-    discretisation bound of the round's own grid instead: the overlap
-    ``t -> |(1-p) + p e^{-it}|`` is strictly decreasing on [0, pi] and
-    strictly increasing on [pi, 2 pi], so the argmin is the grid point
-    nearest ``pi`` (within half a step) and the overlap is p-Lipschitz
-    in t (p <= 1), so its deviation from ``|1 - 2p|`` is at most
-    ``p * step / 2``. Nothing is weakened: the realised deviations are
-    at machine precision (~1e-16), four orders below even the script's
-    own slacks.
+    Tolerance (budget of two): the round's own check for this id
+    declares 1e-4 on the time and 1e-6 on the overlap (script line
+    128), now named in ``spclock.constants`` as ``SLACK_I3_TIME`` and
+    ``SLACK_I3_OVERLAP`` and both asserted here. The discretisation
+    bound of the round's own grid is asserted alongside them: the
+    overlap ``t -> |(1-p) + p e^{-it}|`` is strictly decreasing on
+    [0, pi] and strictly increasing on [pi, 2 pi], so the argmin is the
+    grid point nearest ``pi`` (within half a step) — the tighter of the
+    two on the time — and the overlap is p-Lipschitz in t (p <= 1), so
+    its deviation from ``|1 - 2p|`` is at most ``p * step / 2``, which
+    the round's 1e-6 tightens on the overlap. Nothing is weakened: the
+    realised deviations are at machine precision (~1e-16).
     """
     for p in (0.5, 0.3):
         tt = np.linspace(0, 2 * np.pi, 400001)
@@ -174,6 +174,8 @@ def test_orthogonalisation_time_is_pi_hbar_over_gap():
         i = int(np.argmin(ov))
         assert abs(tt[i] - np.pi) <= step / 2, p
         assert abs(ov[i] - abs(1 - 2 * p)) <= p * step / 2, p
+        assert abs(tt[i] - np.pi) < SLACK_I3_TIME, p
+        assert abs(ov[i] - abs(1 - 2 * p)) < SLACK_I3_OVERLAP, p
 
 
 def test_mpcf_is_67846_and_epsilon_zero_times_mpcf_is_pi():
@@ -189,10 +191,11 @@ def test_mpcf_is_67846_and_epsilon_zero_times_mpcf_is_pi():
 
     The identity of the same record, ``eps0 * M_PCF = pi``, is exact in
     the round's constants (the float product is bit-for-bit pi on this
-    machine), so it is asserted with no tolerance at all. The script's
-    own check declares ``< 1e-14`` for it (script line 164); that slack
-    is not part of the round's budget (``spclock.constants`` names none
-    for I.6) and the exact identity needs none.
+    machine), so it is asserted with no tolerance at all; the slack the
+    script's own check declares for it (``< 1e-14``, script line 164)
+    is named in ``spclock.constants`` as ``SLACK_I6`` and asserted
+    too, so the round's rule is visible at this site — the exact
+    identity above implies it, and neither assertion weakens the other.
 
     Manuscript sites: ``main.tex:172`` and ``main.tex:494``.
     """
@@ -201,3 +204,4 @@ def test_mpcf_is_67846_and_epsilon_zero_times_mpcf_is_pi():
     for figure in figures:
         assert M_PCF == pytest.approx(float(figure), abs=printed_precision(figure)), figure
     assert EPS0 * M_PCF == np.pi
+    assert abs(EPS0 * M_PCF - np.pi) < SLACK_I6

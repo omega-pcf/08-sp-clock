@@ -31,11 +31,10 @@ Tolerances (budget of two, ``docs/style-guide.md`` §13.3, defect D7):
   constant and no site literal);
 * R1.4 and R1.5 use the slacks the round declares and ``constants.py``
   names: ``SLACK_R1_4`` (:181) and ``SLACK_R1_5`` (:183);
-* R1.6's round declares ``|slope + 2| < 1e-9`` (:186), which
-  ``constants.py`` does NOT name — reported, not repaired: the site
-  types no literal and uses ``np.isclose``'s numpy defaults instead
-  (measured ``slope + 2 = 8.9e-16`` on this machine, so the claim
-  ``m^-2`` is enforced with many orders of margin either way).
+* R1.6 uses the slack its round declares, ``SLACK_R1_6`` (:186,
+  ``|slope + 2| < 1e-9``) — the round's own rule replaces the
+  ``np.isclose`` defaults the site held while the slack went unnamed
+  (measured ``slope + 2 = 8.9e-16``, inside it by six orders).
 
 Reconciliation (rule 1): no other module owns any of these six ids;
 R1.2's grid also covers the levels {0, 10, 40} that R2.2's record
@@ -45,7 +44,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from spclock.constants import M_PCF, SLACK_R1_4, SLACK_R1_5
+from spclock.constants import M_PCF, SLACK_R1_4, SLACK_R1_5, SLACK_R1_6
 from spclock.harness import EG_sphere, S, eps, tau
 
 # The round's grid of levels (script :175): sig = np.linspace(-5, 60, 14),
@@ -159,19 +158,17 @@ def test_penrose_time_falls_as_m_minus_two():
     is ``-2`` (measured ``-1.9999999999999991``). Style B, id not
     named in the prose (class (d) audit).
 
-    Tolerance, reported gap: the round's own check declares
-    ``|slope + 2| < 1e-9`` (script :186) but ``constants.py`` does not
-    name that slack (the plan's §3 list omits it too), and this worker
-    may not edit the foundation — so the site types no literal and
-    compares with ``np.isclose``'s numpy defaults (rtol=1e-5, atol=1e-8,
-    the PG4 form). The orchestrator should name the round's slack and
-    this assertion can then tighten to it; measured deviation today is
-    8.9e-16, far inside either rule.
+    Tolerance: the round's own check declares ``|slope + 2| < 1e-9``
+    (script :186), named in ``spclock.constants`` as ``SLACK_R1_6`` —
+    the assertion is the round's rule, six orders tighter than the
+    ``np.isclose`` defaults (rtol=1e-5, atol=1e-8) the site compared
+    at while the slack went unnamed (measured deviation 8.9e-16).
     """
     masses = np.logspace(0, 3, 20)
     slope = np.polyfit(
         np.log(masses), np.log(1 / EG_sphere(10.0, 1.0, masses, 1.0)), 1
     )[0]
-    assert np.isclose(slope, -2.0), (
-        f"the fitted exponent of the Penrose time is {slope!r}, not -2"
+    assert abs(slope + 2) < SLACK_R1_6, (
+        f"the fitted exponent of the Penrose time is {slope!r}, not -2 "
+        f"within the round's slack {SLACK_R1_6}"
     )

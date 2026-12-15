@@ -16,9 +16,11 @@ the same pass (reconciliation rule 5).
 Tolerance is the budget of two (``docs/style-guide.md`` §13.3, defect
 D7): the printed precision of the asserted figure, and only a slack the
 script's own check declares, named in ``spclock.constants``
-(``SLACK_R6_1_*``, ``SLACK_R6_3``). The script's 1e-12 checks behind
-R6.2 and D2 are *not* named there, so those two sites type no literal:
-they assert the identity exactly, and exactness implies the bound.
+(``SLACK_R6_1_*``, ``SLACK_R6_2``, ``SLACK_R6_3``, ``SLACK_D2``).
+The 1e-12 checks behind R6.2 (:263) and D2 (:374) are named there too
+and asserted at both sites, alongside the exact identities they follow
+from — exactness implies the bound, but the round's own rule is stated
+at the site that owns it.
 
 Reconciliation (plan §6.1): the ``-1.4404`` of main.tex:598 is asserted
 here once, by R6.1 (the threshold claim); D2 repeats no decimal anchor
@@ -39,10 +41,13 @@ from spclock.constants import (
     M_EV,
     M_PCF,
     MP,
+    PHI,
     S_SAT,
+    SLACK_D2,
     SLACK_R6_1_RS,
     SLACK_R6_1_UG,
     SLACK_R6_1_Z,
+    SLACK_R6_2,
     SLACK_R6_3,
 )
 from spclock.harness import anchor, printed_precision, read_manuscript, zlev
@@ -88,11 +93,17 @@ def test_half_cell_threshold_is_pi_over_two_bits():
     main.tex:598 (``S = π/2``) carry no standalone arabic figure, so no
     tex is parsed and the round's own rule (:263) asserts itself:
     ``M_PCF·ε0/2`` and ``π/2`` are the same float here (difference
-    0.0), strictly inside the script's declared ``|diff| < 1e-12`` —
-    that slack is not named in ``spclock.constants``, so the site types
-    no literal: exact equality of the round's two sides implies it.
+    0.0), inside the script's declared ``|diff| < 1e-12`` (:263), now
+    named in ``spclock.constants`` as ``SLACK_R6_2`` and asserted
+    here: the exact equality above implies it, and the round's own
+    bound is stated at the site that owns it.
     """
     assert M_PCF * EPS0 / 2 == np.pi / 2
+    difference = M_PCF * EPS0 / 2 - np.pi / 2
+    assert abs(difference) < SLACK_R6_2, (
+        f"M_PCF·ε0/2 − π/2 = {difference!r}, outside the round's slack "
+        f"{SLACK_R6_2}"
+    )
 
 
 def test_bit_mass_is_the_constituent_mass():
@@ -152,8 +163,11 @@ def test_area_law_saturates_at_z_one_half():
     plan's ``sy`` column marks this row). The ``-1.4404`` of
     main.tex:598 belongs to R6.1 (plan §6.1, one owner per claim), so no
     decimal is asserted twice here. The script's 1e-12 bounds behind
-    :374 are not named in ``spclock.constants``: the exact identities
-    imply them, so no literal is typed.
+    :374 are named in ``spclock.constants`` as ``SLACK_D2`` and
+    asserted against the half this test parses out of the manuscript:
+    the exact identities imply them, and the round's own bound is
+    stated at the site that owns it (the center is the printed ``½``,
+    never a typed decimal).
     """
     tex = read_manuscript()
     half_match = anchor(r"z=\\varrho=\\tfrac(\d)(\d)", tex)
@@ -166,3 +180,15 @@ def test_area_law_saturates_at_z_one_half():
     sigma_sat = -sp.log(2) / sp.log(phi)
     assert sp.simplify(phi ** sigma_sat) == half
     assert sp.simplify(phi ** (sigma_sat / 2) / sp.sqrt(2)) == half
+
+    # The round's own float check of the same two radii (:375), against
+    # the half parsed above rather than a decimal typed at the site.
+    level = -np.log(2) / np.log(PHI)
+    ring = PHI ** level
+    rho = PHI ** (level / 2) / np.sqrt(2)
+    assert abs(ring - float(half)) < SLACK_D2, (
+        f"z = {ring!r} at sigma_sat, outside the round's slack {SLACK_D2}"
+    )
+    assert abs(rho - float(half)) < SLACK_D2, (
+        f"ϱ = {rho!r} at sigma_sat, outside the round's slack {SLACK_D2}"
+    )

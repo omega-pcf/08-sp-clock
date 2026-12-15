@@ -77,21 +77,35 @@ SEED_PG1 = 13                                # PG1 Page simulation (:315)
 #     check, inherited verbatim with the script line that declares it.
 # Every name here is the round's rule, never re-derived.
 
+# I.3 (:128): |t_argmin − pi| < 1e-4 and |overlap − |1 − 2p|| < 1e-6
+SLACK_I3_TIME = 1e-4
+SLACK_I3_OVERLAP = 1e-6
 # I.4a (:144): |field quadrature − closed form| < 1e-4
 SLACK_I4A = 1e-4
 # I.4b (:155): |Monte Carlo − closed form| < 5e-3
 SLACK_I4B = 5e-3
+# I.6 (:164): |eps0·M_PCF − pi| < 1e-14
+SLACK_I6 = 1e-14
 # R1.4 (:181): |ratio − 3/5| < 1e-9
 SLACK_R1_4 = 1e-9
 # R1.5 (:183): |E_G/(2λ²Gm²/R) − 1| < 1e-3
 SLACK_R1_5 = 1e-3
+# R1.6 (:186): |fitted slope + 2| < 1e-9
+SLACK_R1_6 = 1e-9
 # R2.1 (:194): |lhs − rhs| < 1e-12·max(1, lhs) — the rule multiplies
 # this slack by max(1, lhs); the site never types the product.
 SLACK_R2_1 = 1e-12
+# R2.2 (:198): the two temperatures read apart by more than 1e-3 —
+# a lower bound the round declares, asserted as the record writes it.
+SLACK_R2_2 = 1e-3
 # R3.1 (:203): cocycle and round-trip differences < 1e-12
 SLACK_R3_1 = 1e-12
 # R3.2 (:204): |T(9,2) − (M_PCF+S9)/(M_PCF+S2)| < 1e-12
 SLACK_R3_2 = 1e-12
+# R3.3 (:206): |T(60,58) − φ²| < 1e-6
+SLACK_R3_3 = 1e-6
+# R3.4 (:208): |φ/(1+φ) − 1/φ| < 1e-12
+SLACK_R3_4 = 1e-12
 # R3.5 (:213): |ε(σ*) − E_G| < 1e-10
 SLACK_R3_5 = 1e-10
 # C2 (:284): |4·Var − 4p(1−p)| < 1e-12
@@ -117,8 +131,14 @@ SLACK_R5_2_TCMB = 0.02
 SLACK_R6_1_RS = 1e-9
 SLACK_R6_1_Z = 1e-9
 SLACK_R6_1_UG = 0.01
+# R6.2 (:263): |M_PCF·ε0/2 − π/2| < 1e-12
+SLACK_R6_2 = 1e-12
 # R6.3 (:269): |%deviation − 0.34| < 0.01
 SLACK_R6_3 = 0.01
+# R8.1 (:305): |τ(4 K)/τ(300 K) − T(300 K)/T(4 K)| < 1e-9 — the ratio
+# sub-check of the dilation rows; its center is the ratio of the two
+# bath temperatures the same table rows print, never a typed 75.
+SLACK_R8_1_RATIO = 1e-9
 # PG1 (:329): |simulated − exact Page| < 0.02
 SLACK_PG1 = 0.02
 # PG3 (:344): |S(τ_A) − 0.625| < 0.002 and |S(2τ_A) − log 2| < 1e-3
@@ -134,6 +154,8 @@ SLACK_PG5_HIGUCHI = 5e-5
 SLACK_D1_MX = 0.01
 SLACK_D1_RATIO = 1e-9
 SLACK_D1_R1 = 0.01
+# D2 (:374): |φ^σ_sat − ½| < 1e-12 and |φ^(σ_sat/2)/√2 − ½| < 1e-12
+SLACK_D2 = 1e-12
 # D4 (:394): relative 1e-6 on the coincidence, |log_φ(cells) − 93.737| < 2e-3
 SLACK_D4_REL = 1e-6
 SLACK_D4_LOG = 2e-3
@@ -145,8 +167,19 @@ SLACK_D5_IDENTITY = 1e-12
 SLACK_D6_RATIO = 1e-9
 SLACK_D6_BITS = 0.01
 SLACK_D6_SIGMA = 0.1
+# B1 (:526): |S(σ×) − M_PCF| < 1e-9 at the crossover
+SLACK_B1_CROSS = 1e-9
 # D7 (:532): |3/G_N − 6| < 1e-15
 SLACK_D7 = 1e-15
+# U1 (:433): |p_argmax − ½| < 1e-9, |max 4p(1−p) − 1| < 1e-12 and
+# |¼ − (½)²| < 1e-15
+SLACK_U1_ARGMAX = 1e-9
+SLACK_U1_MAX = 1e-12
+SLACK_U1_CRAMER = 1e-15
+# U2 (:442): the tail of the Kiely curve stays above 3.99 — the
+# round's declared bound, asserted as the record writes it (a bound,
+# not a width: it is a threshold the site compares against).
+SLACK_U2_TAIL = 3.99
 # U3 (:459): |t_cross/τ_D − 1/√(2f_eff)| < 0.005
 SLACK_U3 = 0.005
 # U5 (:482): |τ_b/τ_a − φ^(1/2)| < 1e-12

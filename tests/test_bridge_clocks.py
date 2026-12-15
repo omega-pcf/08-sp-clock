@@ -36,18 +36,15 @@ Tolerances (budget of two, ``docs/style-guide.md`` §13.3, defect D7):
 
 * R3.1 and R3.2 use the slacks ``constants.py`` names as
   ``SLACK_R3_1`` (:203) and ``SLACK_R3_2`` (:204);
-* R3.5 uses ``SLACK_R3_5`` (:213) for the lumps plus the printed
-  precision of ``4.6032`` for the offset;
-* B1 asserts every figure at its printed precision (B1 is not in the
-  plan's §3 slack list, so the D7 default governs it);
-* R3.3's round declares ``|T(60,58) - phi^2| < 1e-6`` (:206) and
-  R3.4's ``|f - 1/phi| < 1e-12`` (:208), neither named in
-  ``constants.py``; B1's record also checks ``|S(sigma_x) - M_PCF| <
-  1e-9`` at the crossover (:526). All three are reported, not
-  repaired: the sites type no literal and compare at ``np.isclose``'s
-  numpy defaults instead (measured: -2.6e-11, 1.1e-16 and -1.4e-14 —
-  many orders inside either rule). The orchestrator should name those
-  slacks and the assertions can tighten to them.
+* R3.3 uses ``SLACK_R3_3`` (:206, ``|T(60,58) - phi^2| < 1e-6``) and
+  R3.4 ``SLACK_R3_4`` (:208, ``|f - 1/phi| < 1e-12``) — the round's
+  own bounds, each several orders tighter than the ``np.isclose``
+  defaults the site compared at while they went unnamed (measured
+  -2.6e-11 and 1.1e-16);
+* B1 asserts every figure at its printed precision (the D7 default),
+  and the crossover additionally at the slack its record declares,
+  ``SLACK_B1_CROSS`` (:526, ``|S(sigma_x) - M_PCF| < 1e-9``, measured
+  -1.4e-14) in place of the ``np.isclose`` defaults it held before.
 
 Reconciliation (rule 1): ``CST_CLOCK`` in ``constants.py`` is the one
 copy of the R3.5 offset (read again by N1), and the ``101.78`` shift
@@ -63,8 +60,11 @@ from spclock.constants import (
     CST_CLOCK,
     M_PCF,
     PHI,
+    SLACK_B1_CROSS,
     SLACK_R3_1,
     SLACK_R3_2,
+    SLACK_R3_3,
+    SLACK_R3_4,
     SLACK_R3_5,
 )
 from spclock.harness import (
@@ -137,13 +137,16 @@ def test_high_level_bridge_ratio_is_phi_squared():
     clock ratio ``S(60)/S(58) = phi^2`` (measured 2.6e-11 below it at
     level 60). Style B, id not named in the prose (class (d) audit).
 
-    Tolerance, reported gap: the round's check declares
-    ``|T(60,58) - phi^2| < 1e-6`` (:206), a slack ``constants.py``
-    does not name and this worker may not add — the site types no
-    literal and compares at ``np.isclose``'s numpy defaults instead.
+    Tolerance: the round's own check declares
+    ``|T(60,58) - phi^2| < 1e-6`` (:206), named in
+    ``spclock.constants`` as ``SLACK_R3_3`` — asserted here in place
+    of the ``np.isclose`` defaults the site compared at while the slack
+    went unnamed (measured -2.6e-11, six orders inside it).
     """
-    assert np.isclose(bridge(60, 58), PHI ** 2), (
-        f"T(60,58) = {bridge(60, 58)!r}, expected phi^2 = {PHI ** 2!r}"
+    difference = bridge(60, 58) - PHI ** 2
+    assert abs(difference) < SLACK_R3_3, (
+        f"T(60,58) - phi^2 = {difference!r}, outside the round's slack "
+        f"{SLACK_R3_3}"
     )
 
 
@@ -155,15 +158,17 @@ def test_consecutive_levels_are_golden_fragments():
     the additive law (``1/phi + 1/phi^2 = 1``). Style B, id not named
     in the prose (class (d) audit).
 
-    Tolerance, reported gap: the round's check declares
-    ``|f - 1/phi| < 1e-12`` (:208), a slack ``constants.py`` does not
-    name and this worker may not add — the site types no literal and
-    compares at ``np.isclose``'s numpy defaults (measured difference
-    1.1e-16).
+    Tolerance: the round's own check declares ``|f - 1/phi| < 1e-12``
+    (:208), named in ``spclock.constants`` as ``SLACK_R3_4`` and
+    asserted here in place of the ``np.isclose`` defaults the site
+    held while the slack went unnamed (measured difference 1.1e-16,
+    six orders inside it).
     """
     fraction = PHI / (1 + PHI)
-    assert np.isclose(fraction, 1 / PHI), (
-        f"phi/(1+phi) = {fraction!r}, expected 1/phi = {1 / PHI!r}"
+    difference = fraction - 1 / PHI
+    assert abs(difference) < SLACK_R3_4, (
+        f"phi/(1+phi) - 1/phi = {difference!r}, outside the round's "
+        f"slack {SLACK_R3_4}"
     )
 
 
@@ -219,9 +224,10 @@ def test_bridge_carries_the_clock_ratio_from_sigma_639():
     6.1e-4, 3.8e-3, -5.0e-4, -1.3e-4, -5.1e-3).
 
     The record's last conjunct, ``|S(sigma_x) - M_PCF| < 1e-9`` at the
-    crossover (:526), is a slack ``constants.py`` does not name —
-    reported, not repaired: the site types no literal and compares at
-    ``np.isclose``'s numpy defaults (measured -1.4e-14).
+    crossover (:526), is now named in ``spclock.constants`` as
+    ``SLACK_B1_CROSS`` and asserted here in place of the
+    ``np.isclose`` defaults the site held while it went unnamed
+    (measured -1.4e-14).
     """
     tex = read_manuscript()
     end = tex.find(_B1_SENTENCE_END)
@@ -251,6 +257,8 @@ def test_bridge_carries_the_clock_ratio_from_sigma_639():
     assert abs(crossover - float(figure)) <= tolerance, (
         f"crossover {crossover!r} against the printed {figure} at {tolerance}"
     )
-    assert np.isclose(S(crossover), M_PCF), (
-        f"S({crossover!r}) = {S(crossover)!r}, expected M_PCF = {M_PCF!r}"
+    difference = S(crossover) - M_PCF
+    assert abs(difference) < SLACK_B1_CROSS, (
+        f"S({crossover!r}) - M_PCF = {difference!r}, outside the round's "
+        f"slack {SLACK_B1_CROSS}"
     )

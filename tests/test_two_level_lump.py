@@ -22,13 +22,12 @@ Tolerances (budget of two, ``docs/style-guide.md`` §13.3, defect D7):
 * R2.1 uses the slack the round declares and ``constants.py`` names as
   ``SLACK_R2_1`` (:194), multiplied by ``max(1, lhs)`` exactly as the
   round's rule writes it — the site never types the product;
-* R2.2's round declares ``|T_GH(0) - T_GH(10)| > 1e-3`` (:198), a
-  slack ``constants.py`` does NOT name (the plan's §3 list omits it
-  too) — reported, not repaired: the site types no literal. It asserts
-  the same separation with the exact inequality ``T_GH(0) > T_GH(10)``
-  plus the round's own law as the ratio ``T_GH(0)/T_GH(10) = phi^5``
-  compared at ``np.isclose``'s numpy defaults (measured gap 0.2048,
-  ratio off ``phi^5`` by 2e-15 — many orders inside either rule).
+* R2.2 uses the lower bound its round declares, ``SLACK_R2_2`` (:198,
+  ``|T_GH(0) - T_GH(10)| > 1e-3``), asserted exactly as the record
+  writes it — tighter than the bare ``T_GH(0) > T_GH(10)`` the site
+  held while the bound went unnamed — plus the round's own law as the
+  ratio ``T_GH(0)/T_GH(10) = phi^5`` compared at ``np.isclose``'s
+  numpy defaults (measured gap 0.2048, ratio off ``phi^5`` by 2e-15).
 
 Reconciliation (rule 1): R2.2's record carries a second conjunct,
 ``eps(s)/S(s) = 1/M_PCF`` at ``s`` in {0, 10, 40}; that is R1.2's
@@ -39,7 +38,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from spclock.constants import PHI, SLACK_R2_1
+from spclock.constants import PHI, SLACK_R2_1, SLACK_R2_2
 from spclock.harness import EG_sphere
 
 # The round's three lumps (m, R), script :191, with r_s = 2m (:192).
@@ -103,13 +102,13 @@ def test_the_two_temperatures_of_the_tower_differ():
     apart by the factor ``phi^5 = 11.09...`` — not float noise. Style
     B, id not named in the prose (class (d) audit).
 
-    Tolerance, reported gap: the round's check writes
-    ``|T_GH(0) - T_GH(10)| > 1e-3`` (:198), a slack ``constants.py``
-    does not name and this worker may not add — the site types no
-    literal: the exact inequality states the claim, and the ratio
-    against ``phi^5`` (the round's own law, compared at ``np.isclose``'s
-    numpy defaults) pins the size of the gap. Measured: difference
-    0.2048, ratio off ``phi^5`` by 2e-15.
+    Tolerance: the round's check writes ``|T_GH(0) - T_GH(10)| > 1e-3``
+    (:198), the bound ``constants.py`` names as ``SLACK_R2_2`` and this
+    site asserts verbatim — the claim stated at the round's own
+    magnitude, not just as a bare ordering — and the ratio against
+    ``phi^5`` (the round's own law, compared at ``np.isclose``'s numpy
+    defaults) pins the size of the gap. Measured: difference 0.2048,
+    ratio off ``phi^5`` by 2e-15.
 
     The record's second conjunct (``eps(s)/S(s) = 1/M_PCF`` at
     s in {0, 10, 40}) is R1.2's claim, absorbed there — see the module
@@ -117,8 +116,9 @@ def test_the_two_temperatures_of_the_tower_differ():
     """
     at_zero = t_gh(0.0)
     at_ten = t_gh(10.0)
-    assert at_zero > at_ten, (
-        f"T_GH(0) = {at_zero!r} does not exceed T_GH(10) = {at_ten!r}"
+    assert abs(at_zero - at_ten) > SLACK_R2_2, (
+        f"T_GH(0) - T_GH(10) = {at_zero - at_ten!r}, inside the round's "
+        f"declared separation {SLACK_R2_2}"
     )
     assert np.isclose(at_zero / at_ten, PHI ** 5), (
         f"T_GH(0)/T_GH(10) = {at_zero / at_ten!r}, expected the factor "

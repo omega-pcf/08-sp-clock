@@ -6,7 +6,7 @@ Ids served (plan section 2, rows 26-29, 36 and 37): ``V1``, ``V2``,
 prints for them (A); C2 and C3 assert the round's own rule with no tex
 read (B — neither sentence carries a standalone arabic figure).
 
-Site lines are of the current manuscript — 1002 (``0.2\%``), 1003-1004
+Site lines are of the current manuscript — 1002 (``0.23\%``), 1003-1004
 (``1.282, 1.632, 3.334`` against ``1.272, 1.618, 3.330``), 853 and 865
 (``101.78``, ``203.56``), 881-882 (``583.79``, ``1.62\times10^{26}``),
 776 (results I.3 and C2), 617-618 (the thin-shell law) — and move with
@@ -90,8 +90,11 @@ def test_spin_star_tau_matches_tau_d_over_root_2f():
     """V1 (script :231): ``tau_F = tau_D/sqrt(2f)`` for the spin star.
 
     Style A (plan row 26): main.tex:1002 states the agreement "to
-    $0.2\\%$ at $f=\\tfrac12$, $1/\\golden$, $1/\\golden^2$ and $0.9$
-    (result V1)" and this test parses the figure out of that sentence.
+    $0.23\\%$ at $f=\\tfrac12$, $1/\\golden$, $1/\\golden^2$ and $0.9$
+    (result V1)" and this test parses the figure out of that sentence —
+    the anchor ``to \\$([\\d.]+)\\\\%`` is figure-agnostic, so it needed no
+    edit when the prose figure gained its decimals; the parsed string
+    itself drives ``printed_precision``, which is what tightens.
     The round recomputes the four dephasing times on ``SEED_V1``
     (:218): 400 couplings drawn once, then one permutation of them per
     fraction — exactly the stream the delivered run used (its printed
@@ -100,8 +103,10 @@ def test_spin_star_tau_matches_tau_d_over_root_2f():
     ``SLACK_V1`` (:230, ``|tau_F/pred - 1| < 0.01``); the largest
     deviation is then asserted against the parsed figure at its printed
     precision — the figure is a percentage, so the deviation is read in
-    percent (measured 0.2347 % against the printed 0.2 %, whose last
-    digit is 0.1 wide).
+    percent: measured 0.2347 % against the printed 0.23 %, whose last
+    digit is 0.01 wide (the operator's ruling: the prose figure carries
+    the decimals the test computes, so the agreement it claims is the
+    one the recomputation supports at printed precision).
     """
     figure = anchor(r"to \$([\d.]+)\\%", read_manuscript()).group(1)
 
