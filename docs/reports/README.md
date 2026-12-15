@@ -102,4 +102,5 @@ evidence and the method.>
 | `SCF-001` | Scaffold of 08-sp-clock: donor, method, layout and gate status | applied | 2026-12-14 | [20261214_SCF-001_scaffold_and_gate_status.md](20261214_SCF-001_scaffold_and_gate_status.md) |
 | `MRG-001` | Plan for the class and bibliography conversion of `main.tex` | plan — nothing applied | 2026-12-14 | [20261214_MRG-001_class_and_bibliography_conversion_plan.md](20261214_MRG-001_class_and_bibliography_conversion_plan.md) |
 | `CIT-001` | The 49 reference records of `citation.csl.json` and their three-pass verification | applied | 2026-12-14 | [20261214_CIT-001_49_record_verification.md](20261214_CIT-001_49_record_verification.md) |
+| `WIT-001` | Tiers → witness migration map: census of the 65 marks, the L/R alphabet consequence, the id supply and the wave plan | map — nothing applied | 2026-12-15 | [20261215_WIT-001_tiers_to_witness_migration_map.md](20261215_WIT-001_tiers_to_witness_migration_map.md) |
 
