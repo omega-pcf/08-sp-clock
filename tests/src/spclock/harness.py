@@ -203,3 +203,14 @@ def anchor(pattern: str, text: str) -> re.Match[str]:
     if match is None:
         raise ValueError(f"main.tex no longer prints the anchor: {pattern!r}")
     return match
+
+
+def figure_value(figure: str) -> float:
+    """Numeric value of a printed figure, plain (``93.737``) or TeX
+    scientific (``6.7\\times10^{10}``). Raises ``ValueError`` on
+    anything else; never asserts, never prints.
+    """
+    mantissa, _, exponent = figure.partition(r"\times10^{")
+    if not exponent:
+        return float(figure)
+    return float(mantissa) * 10.0 ** int(exponent.rstrip("}"))

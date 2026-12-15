@@ -54,7 +54,7 @@ from spclock.constants import (
     SLACK_R5_2_TCMB,
     SLACK_R5_2_T300,
 )
-from spclock.harness import S, anchor, printed_precision, read_manuscript, row, zlev
+from spclock.harness import S, anchor, figure_value, printed_precision, read_manuscript, row, zlev
 
 
 
@@ -71,16 +71,6 @@ def _cell_figure(cells: list[str] | None) -> str:
         raise ValueError(f"tab:records cell carries no figure: {cells[1]!r}")
     return match.group(1)
 
-
-def _figure_value(figure: str) -> float:
-    """Numeric value of a printed figure, plain (``0.084``) or TeX
-    scientific (``6.4\\times10^{-12}``). Raises ``ValueError`` on
-    anything else; never asserts, never prints.
-    """
-    mantissa, _, exponent = figure.partition(r"\times10^{")
-    if not exponent:
-        return float(figure)
-    return float(mantissa) * 10.0 ** int(exponent.rstrip("}"))
 
 
 def test_rubidium_phase_is_not_a_record():
@@ -99,7 +89,7 @@ def test_rubidium_phase_is_not_a_record():
     phase = np.pi * HBAR / d_e_rb
 
     assert SLACK_R5_1_LO < phase < SLACK_R5_1_HI
-    assert abs(phase - _figure_value(figure)) <= printed_precision(figure)
+    assert abs(phase - figure_value(figure)) <= printed_precision(figure)
 
 
 def test_thermal_photon_times_match_table_records():
@@ -131,10 +121,10 @@ def test_thermal_photon_times_match_table_records():
     t300 = 1.0 / (decay_rate(1e-6, 300.0) * 4e-12)
     cmb = 1.0 / (decay_rate(1e-6, 2.725) * 4e-12)
 
-    assert abs(t300 / _figure_value(t300_figure) - 1) <= SLACK_R5_2_T300
-    assert abs(cmb / _figure_value(cmb_figure) - 1) <= SLACK_R5_2_TCMB
-    assert abs(t300 - _figure_value(t300_figure)) <= printed_precision(t300_figure)
-    assert abs(cmb - _figure_value(cmb_figure)) <= printed_precision(cmb_figure)
+    assert abs(t300 / figure_value(t300_figure) - 1) <= SLACK_R5_2_T300
+    assert abs(cmb / figure_value(cmb_figure) - 1) <= SLACK_R5_2_TCMB
+    assert abs(t300 - figure_value(t300_figure)) <= printed_precision(t300_figure)
+    assert abs(cmb - figure_value(cmb_figure)) <= printed_precision(cmb_figure)
 
 
 def test_time_dilation_times_match_table_records():
@@ -164,8 +154,8 @@ def test_time_dilation_times_match_table_records():
     t300 = dilation_time(MLUMP_SILICA, 2e-6, 300.0)
     t4 = dilation_time(MLUMP_SILICA, 2e-6, 4.0)
 
-    assert abs(t300 - _figure_value(t300_figure)) <= printed_precision(t300_figure)
-    assert abs(t4 - _figure_value(t4_figure)) <= printed_precision(t4_figure)
+    assert abs(t300 - figure_value(t300_figure)) <= printed_precision(t300_figure)
+    assert abs(t4 - figure_value(t4_figure)) <= printed_precision(t4_figure)
 
 
 def test_relative_dilation_phase_is_the_clock_term():
@@ -233,18 +223,18 @@ def test_text_figures_match_their_recomputations():
     deficit_35 = 0.5 * np.exp(S(3) - S(5))    # levels 3 and 5 (:544)
 
     # Style A: every figure recomputed at the width main.tex prints it.
-    assert abs(t_contact - _figure_value(contact_figure)) <= printed_precision(contact_figure)
-    assert abs(t_wide - _figure_value(wide_figure)) <= printed_precision(wide_figure)
-    assert abs(sigma_nu - _figure_value(nucleon_figure)) <= printed_precision(nucleon_figure)
-    assert abs(t_gh - _figure_value(tgh_figure)) <= printed_precision(tgh_figure)
-    assert abs(deficit_34 - _figure_value(d34_figure)) <= printed_precision(d34_figure)
-    assert abs(deficit_35 - _figure_value(d35_figure)) <= printed_precision(d35_figure)
+    assert abs(t_contact - figure_value(contact_figure)) <= printed_precision(contact_figure)
+    assert abs(t_wide - figure_value(wide_figure)) <= printed_precision(wide_figure)
+    assert abs(sigma_nu - figure_value(nucleon_figure)) <= printed_precision(nucleon_figure)
+    assert abs(t_gh - figure_value(tgh_figure)) <= printed_precision(tgh_figure)
+    assert abs(deficit_34 - figure_value(d34_figure)) <= printed_precision(d34_figure)
+    assert abs(deficit_35 - figure_value(d35_figure)) <= printed_precision(d35_figure)
 
     # The round's own rule (:548-549): the four slacks whose center the
     # manuscript prints, asserted against those parsed figures. The
     # other two (SLACK_N1_TC, SLACK_N1_D35) center on figures nothing
     # prints and are reported, not asserted.
-    assert abs(t_wide - _figure_value(wide_figure)) <= SLACK_N1_TW
-    assert abs(sigma_nu - _figure_value(nucleon_figure)) <= SLACK_N1_SNU
-    assert abs(t_gh / _figure_value(tgh_figure) - 1) <= SLACK_N1_TGH
-    assert abs(deficit_34 / _figure_value(d34_figure) - 1) <= SLACK_N1_D34
+    assert abs(t_wide - figure_value(wide_figure)) <= SLACK_N1_TW
+    assert abs(sigma_nu - figure_value(nucleon_figure)) <= SLACK_N1_SNU
+    assert abs(t_gh / figure_value(tgh_figure) - 1) <= SLACK_N1_TGH
+    assert abs(deficit_34 / figure_value(d34_figure) - 1) <= SLACK_N1_D34
