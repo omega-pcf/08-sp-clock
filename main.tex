@@ -13,6 +13,15 @@
 \newcommand{\tier}[1]{\textsf{[#1]}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\EG}{E_G}
+% The page-1 dates never come from the wall clock: `Last modified` is printed
+% from \builddate, defined in build/builddate.tex by scripts/tasks/compile.ts
+% from the same content epoch that stamps the PDF (scripts/utils/git.ts).
+% Running `latexmk` by hand (not `pnpm run build`) fails on the missing
+% definition on purpose.
+\input{build/builddate}
+% The keyword line is a macro so that the printed body stays byte-identical
+% while scripts/tests/keywords-parity.test.ts reads it from one place.
+\newcommand{\keywords}[1]{\noindent\textbf{Keywords:} #1}
 
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
@@ -24,7 +33,14 @@
 
 \title{The lifetime of a superposition as the clock of a level:\\ Penrose's criteria for state reduction on the golden tower}
 \author{J.~A.~Gonz\'alez Garc\'ia \and L.~M.~Garc\'ia Ord\'o\~nez \and V.~M.~Gonz\'alez Garc\'ia \and I.~M.~Dressler P\'erez}
-\date{Working version, December 2026}
+% The page-1 date line carries the release version between the selfcite
+% markers: `pnpm run selfcitations` writes the clean `vX.Y.Z` of package.json
+% between them, `pnpm run build` swaps in `vX.Y.Z-dev@<sha>` for the render and
+% restores the source bytes, and `pnpm run validate` fails when the committed
+% token and package.json differ.
+% selfcite:begin id="version"
+\date{December 14, 2026; \textbf{Last modified:} \builddate; \textbf{Version:} \texttt{v0.1.0}}
+% selfcite:end id="version"
 
 \begin{document}
 \maketitle
@@ -44,8 +60,7 @@ has a clock-level, which belongs to the tower above its saturation if and only i
 differ by at least half a cell, $\pi/2$ bits.
 \end{abstract}
 
-\noindent\textbf{Keywords:} quantum state reduction; equivalence principle; gravitational self-energy;
-quantum speed limit; quantum Fisher information; quantum Darwinism; de~Sitter space; golden ratio.
+\keywords{quantum state reduction; equivalence principle; gravitational self-energy; quantum speed limit; quantum Fisher information; quantum Darwinism; de~Sitter space; golden ratio}.
 
 \medskip
 \noindent\textbf{Tiers.} \tier{P} proved; \tier{N} numerical; \tier{L} literature; \tier{R} reading.
