@@ -9,4 +9,19 @@ dependencies = [
     "matplotlib>=3.8.0",
     "numpy>=1.26.0",
     "scipy>=1.11.0",
+    "sympy>=1.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests/src"]
+addopts = "--tb=short -p no:cacheprovider"
+markers = [
+    "slow: marks tests that take >10 s (deselect with '-m \"not slow\"')",
+    "section: contract test of the suite's structure (testref resolution, no-import)",
 ]
