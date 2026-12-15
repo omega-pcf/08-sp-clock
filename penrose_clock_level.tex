@@ -1,0 +1,1329 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newcommand{\golden}{\varphi}
+\newcommand{\Mpcf}{M_{\mathrm{PCF}}}
+\newcommand{\epsz}{\varepsilon_0}
+\newcommand{\tier}[1]{\textsf{[#1]}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\EG}{E_G}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{imported}{Imported statement}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{The lifetime of a superposition as the clock of a level:\\ Penrose's criteria for state reduction on the golden tower}
+\author{J.~A.~Gonz\'alez Garc\'ia \and L.~M.~Garc\'ia Ord\'o\~nez \and V.~M.~Gonz\'alez Garc\'ia \and I.~M.~Dressler P\'erez}
+\date{Working version, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Penrose has argued that the principle of equivalence and the principle of superposition are in
+conflict, that the conflict gives a superposition of two placements of a mass a lifetime
+$\tau\approx\hbar/\EG$, and that the theory to which this estimate belongs is missing. We take the
+conditions that his analysis imposes on such a theory as criteria, and build a theory of the scale of
+the reduction that meets them on one object: the vacuum as a geometry of tensor type, represented
+via a throat that accumulates localised information of the vacuum itself, whose localised
+accumulations, the observers-particles, have mass and keep time, and which places the observer in de~Sitter space without the choice of a vacuum. Its levels hold the entropy
+$S(\sigma)=\pi\golden^{\sigma}$, measured with the golden ratio $\golden$ and $\pi$. On it the phase that separates the two descriptions of a falling
+particle is the clock of its mass, the lifetime is the orthogonalisation time $\pi\hbar/\EG$, the
+energy $\EG$ is an entropy at a temperature and the square root of a Fisher information, and a body
+has a clock-level, which belongs to the tower above its saturation if and only if the two placements
+differ by at least half a cell, $\pi/2$ bits.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quantum state reduction; equivalence principle; gravitational self-energy;
+quantum speed limit; quantum Fisher information; quantum Darwinism; de~Sitter space; golden ratio.
+
+\medskip
+\noindent\textbf{Tiers.} \tier{P} proved; \tier{N} numerical; \tier{L} literature; \tier{R} reading.
+
+\tableofcontents
+
+\section*{Notation}
+\addcontentsline{toc}{section}{Notation}
+Symbols in the order of their use, with the place where each is defined. Units are $\hbar=c=k_B=1$
+unless they are shown; where a letter carries two meanings, both are listed.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{2.4cm}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+\endhead
+\multicolumn{3}{l}{\emph{Penrose's problem}}\\
+$m$, $g$ & mass of the particle or body; uniform gravitational field & \S\ref{ssec:equiv}\\
+$z$ & height in the field (downwards in~\eqref{eq:newton}, upwards in Proposition~\ref{prop:phase}) & \S\ref{ssec:equiv}, \S\ref{ssec:clock}\\
+$t$; $T$ & time of the laboratory; time of the falling frame, Minkowski time in Proposition~\ref{prop:phase} & \S\ref{ssec:equiv}, \S\ref{ssec:clock}\\
+$\psi$, $\Psi$ & wave functions in the Newtonian and in the falling frame & \eqref{eq:newton}, \eqref{eq:phase}\\
+$\Lambda$ & phase relating the two descriptions & \eqref{eq:phase}\\
+$\rho$, $\rho'$; $\mathbf a$, $\mathbf a'$ & mass densities of the two placements; their gravitational fields & \eqref{eq:EG}\\
+$\EG$, $\EG^{\infty}$ & gravitational self-energy of the difference of placements; its value for widely separated branches & \eqref{eq:EG}, \eqref{eq:ball}\\
+$\tau$ & lifetime of the superposition & \eqref{eq:tauP}, \eqref{eq:tau}\\
+$G$ & Newton's constant & \S\ref{ssec:lifetime}\\
+K1--K8 & criteria taken from Penrose's analysis & \S\ref{sec:criteria}\\
+\multicolumn{3}{l}{\emph{The object}}\\
+$\sigma$ & label of a level & Imp.~\ref{imp:tower}\\
+$\golden$ & golden ratio, the factor of growth from one level to the next & Imp.~\ref{imp:tower}\\
+$S(\sigma)$ & entropy of a level, the count of its bits, $\pi\golden^{\sigma}$ & Imp.~\ref{imp:tower}\\
+$\varepsilon(\sigma)$, $\epsz$ & rate of phase of the clock of a level, $\epsz\golden^{\sigma}$; $\epsz=\log\golden/6\sqrt3$ & Imp.~\ref{imp:tower}\\
+$\tau(\sigma)$ & period of the clock of a level, $\Mpcf\golden^{-\sigma}$ & Imp.~\ref{imp:tower}\\
+$\Mpcf$ & $6\sqrt3\,\pi/\log\golden=67.846$ & Imp.~\ref{imp:tower}\\
+$T$ & temperature at which a bit is accumulated, $1/\Mpcf$; $u/\Mpcf$ in the unit $u$ & Imp.~\ref{imp:tower}, \ref{imp:units}\\
+$|\Omega|$, $\mu$ & modulus of the microstate, $\tfrac12$; the same value as an eigenvalue & Imp.~\ref{imp:modulus}, \ref{imp:observer}\\
+$\ell$, $\ell_P$, $G_N$ & gravitational unit $\sqrt2\,\ell_P$; Planck length; $G_N=\tfrac12$ in $\ell$ & Imp.~\ref{imp:units}\\
+$u$, $M$ & unit of masses, $4.626$~MeV; mass that one bit of matter carries, $\Mpcf u=313.84$~MeV & Imp.~\ref{imp:units}\\
+$\varrho(\sigma)$ & radius of the level $\sigma$, $\golden^{\sigma/2}/\sqrt2$ in $\ell$ & \eqref{eq:radius}\\
+$H(\sigma)$, $T_{\mathrm{GH}}(\sigma)$ & Hubble rate and Gibbons--Hawking temperature of the patch of a level & Imp.~\ref{imp:units}\\
+$T(\sigma_1,\sigma_2)$ & the bridge between two levels & Imp.~\ref{imp:bridge}, \eqref{eq:bridgebits}\\
+$P$, $V$ & projection that places the observer; the isometry it is built from & Imp.~\ref{imp:observer}\\
+$\tau_D$, $\tau_F$, $f$ & decoherence time; Fisher time of a fragment; fraction of the environment it holds & Imp.~\ref{imp:observer}, \eqref{eq:fragment}\\
+$\Lambda_5$, $\Lambda(\sigma)$ & constant of the throat, $-6$; constant of the patch of a level & Imp.~\ref{imp:sat}\\
+$z$ & radius of a ring of the throat, $\golden^{\sigma}$ in $\ell$ & Imp.~\ref{imp:sat}\\
+$\sigma_{\mathrm{sat}}$ & saturation of the area law, $-\log_\golden2$, half a cell & \eqref{eq:sat}\\
+\multicolumn{3}{l}{\emph{Methods}}\\
+$R$, $d$, $\lambda$ & radius of a uniform ball; displacement of its placements; $d/2R$ & \S\ref{ssec:energy}\\
+$r_s$, $\sigma_R$, $\sigma_m$ & horizon radius of a mass; levels of the size and of the horizon of a body & \eqref{eq:twolevels}\\
+$r_K(t)$, $g_k$ & overlap of the states of a set $K$ of spins; couplings of the record model & \eqref{eq:overlap}\\
+$N$ & spins of a level, $\lfloor S(\sigma)\rfloor$; modes of a body in~\eqref{eq:pik} & \S\ref{ssec:model}, \S\ref{ssec:rates}\\
+\multicolumn{3}{l}{\emph{Results}}\\
+$T_U$ & Unruh temperature of a uniformly accelerated observer & \S\ref{ssec:clock}\\
+$s$, $\rho$ & proper time along an orbit; the radius of the orbit (distinct from the density $\rho$) & \S\ref{ssec:clock}\\
+$H$, $R_{\mathrm{dS}}$ & Hubble rate and radius of a de~Sitter patch, $R_{\mathrm{dS}}=1/H$ & \S\ref{ssec:clock}\\
+$a$, $r$, $\chi$ & proper acceleration of a held observer; its radius in the patch; $\sqrt{1-r^2/R_{\mathrm{dS}}^2}$ & \S\ref{ssec:clock}\\
+$T_a$ & temperature along the orbit of acceleration $a$, $2\pi T_a=H/\chi$ & \eqref{eq:accT}\\
+$\Delta\sigma$, $\sigma_{\mathrm{obs}}$ & level of the temperature of a held observer relative to the geodesic one; level of the observer, $583.79$ & \eqref{eq:accshift}, \S\ref{ssec:level}\\
+$p$, $F_t$ & weight of a branch; quantum Fisher information with respect to time & Prop.~\ref{prop:orth}\\
+$T_R$, $S_{\mathrm{BH}}$ & temperature of a radius; Bekenstein--Hawking entropy of a mass & \eqref{eq:clausius}\\
+$\mathbf T$, $\mathbf T'$ & fields of the two placements expressed as temperatures, $\hbar\mathbf a/2\pi ck_B$ & \eqref{eq:Etemp}\\
+$\sigma^*$, $\sigma^*_u$, $c_\circ$ & clock-level of a body, in $\ell$ and in $u$; its constant $4.6032$ & \eqref{eq:sigmastar}\\
+$\Delta S$ & bits that distinguish the two placements & \eqref{eq:bits}\\
+$\Delta_{\mathrm{colour}}(\sigma)$, $q$ & colour gap of a level; electric charge of the Dirac condition & \eqref{eq:gapratio}\\
+$F_K$, $R(t)$ & Fisher information held by a fragment; number of fragments holding the record & Prop.~\ref{prop:fragment}\\
+$\tau_A$, $\tau_B$, $N_A$, $N_B$ & times of record and modes of two systems & \eqref{eq:pair}\\
+$d_A$, $d_B$, $f_A$ & dimensions of two systems; fraction of the smaller & Prop.~\ref{prop:page}\\
+$R_{ABCD}$, $w$ & curvature of the throat; distance along the scale & Prop.~\ref{prop:converge}\\
+\multicolumn{3}{l}{\emph{Discussion}}\\
+$N(m)$, $m_\times$ & count of a body by modes; mass at which it equals the count by area & \eqref{eq:counts}\\
+$\tau_\diamond$ & half the proper time of a causal diamond & \eqref{eq:diamond}\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================================
+
+From $E=mc^2$ and $E=h\nu$ every mass has a frequency~\cite{dB25},
+\begin{equation}\label{eq:intro-clock}
+  \nu=\frac{mc^2}{h},
+\end{equation}
+and that frequency has been used to build a clock referred only to the mass of a
+particle~\cite{Lan13}: every stable massive particle is a clock. Penrose has made that clock the
+centre of an argument about the foundations of quantum mechanics~\cite{Pen96,Pen14,Pen26}. A
+particle of mass $m$ in a uniform gravitational field $g$ can be described with the field as a term
+of the Hamiltonian, by a wave function $\psi(z,t)$ with $z$ the height measured downwards, or in the
+freely falling frame, $Z=z-\tfrac12gt^2$, $T=t$, in which the field is absent, by a wave function
+$\Psi(Z,T)$. The two differ by a phase that grows with the cube of the time,
+\begin{equation}\label{eq:intro-phase}
+  \Psi=\Lambda\,\psi,\qquad
+  \Lambda=\exp\Bigl[\frac{im}{\hbar}\Bigl(\frac{g^2t^3}{6}-gtz\Bigr)\Bigr],
+\end{equation}
+and when the source of the field is itself in a superposition of two placements, with mass
+densities $\rho$ and $\rho'$, the two descriptions cannot be made to agree. He concludes that such a
+superposition is unstable, with a lifetime of the order of
+\begin{equation}\label{eq:intro-tauP}
+  \tau\approx\frac{\hbar}{\EG},\qquad
+  \EG=\frac G2\iint\frac{[\rho(\mathbf r)-\rho'(\mathbf r)]\,[\rho(\mathbf r')-\rho'(\mathbf r')]}
+       {|\mathbf r-\mathbf r'|}\,d^3r\,d^3r' ,
+\end{equation}
+where $\EG$ is the gravitational self-energy of the difference between the two mass distributions,
+and that the theory in which this estimate would be exact has not been found.
+
+Penrose meets this problem as a superposition of two vacua. In~\cite{ART9} we abduced that the
+relation between the process of observation and the collapse of the wave function would have to be
+a relation of scale between two quantum systems, in which the larger fixes the state of the
+smaller, and we left it for future work; here we develop it. The object of~\cite{CW6,ART9} was built
+for the problem of which that superposition is one form: placing the observer in de~Sitter space
+without choosing a vacuum. It is the vacuum as a geometry of tensor type, represented via a throat,
+an anti-de~Sitter space of five dimensions whose levels are rings, that accumulates localised
+information of the vacuum itself. Its levels, labelled by $\sigma\in\mathbb R$, are levels of accumulated
+information, each with its entropy, the count of its bits,
+\begin{equation}\label{eq:intro-S}
+  S(\sigma)=\pi\golden^{\sigma},
+\end{equation}
+where the golden ratio $\golden$ is the factor by which the accumulation grows from one level to the
+next and $\pi$ is the entropy of the level $0$, one cell. Each level is a clock: its phase advances
+at the rate $\varepsilon(\sigma)=\epsz\golden^{\sigma}$, with $\epsz=\log\golden/(6\sqrt3)$, and its
+period is $\tau(\sigma)=\Mpcf\golden^{-\sigma}$, with $\Mpcf=6\sqrt3\,\pi/\log\golden$, so that at
+every level
+\begin{equation}\label{eq:intro-three}
+  \varepsilon(\sigma)\,\tau(\sigma)=\pi,\qquad
+  \varepsilon(\sigma)=\frac{S(\sigma)}{\Mpcf},\qquad
+  S(\sigma)\,\tau(\sigma)=\pi\Mpcf :
+\end{equation}
+the phase accumulates a half-turn in the period, each bit is accumulated at the same temperature,
+$1/\Mpcf$, and the
+clock of a level runs faster the more information it holds (Imported
+statement~\ref{imp:tower}). The observers-particles are the localised accumulations of that
+information, which have mass and therefore keep time; and a record becomes objective at a threshold, the modulus
+$|\Omega|=\tfrac12$ of the microstate, at which a fragment that holds the fraction $f$ of an
+environment acquires the record in the time $\tau_F=\tau_D/\sqrt{2f}$, equal to the decoherence time
+$\tau_D$ if and only if $f=\tfrac12$ (Imported statement~\ref{imp:observer}).
+
+On that object this article builds the theory of the scale of the reduction. Its results are seven.
+First, the phase~\eqref{eq:intro-phase} is the clock~\eqref{eq:intro-clock} of the mass, read in the
+time $T$ of the falling frame and in the time $t$ of the laboratory
+(Proposition~\ref{prop:phase}):
+\begin{equation}\label{eq:intro-r1}
+  \lim_{c\to\infty}\frac{mc^2\,(T-t)}{\hbar}=\frac m\hbar\Bigl(\frac{g^2t^3}{6}+gtz\Bigr),
+\end{equation}
+with $z$ measured upwards; and the laboratory and the falling frame are two orbits of the boosts of
+de~Sitter space acting on one state, each taking as positive the frequencies $e^{-i\omega s}$,
+$\omega>0$, of its own proper time $s$ (\S\ref{ssec:clock}). The orbit of proper acceleration $a$ is that of an observer held at a radius $r$ of a static patch of
+radius $R_{\mathrm{dS}}=1/H$, with proper time $\chi t$, $\chi=\sqrt{1-r^2/R_{\mathrm{dS}}^2}$, along which the state is thermal at
+\begin{equation}\label{eq:intro-r1b}
+  2\pi T_a=\sqrt{H^2+a^2}=\frac H\chi .
+\end{equation}
+Second, the time of a superposition of equal weights has its constant,
+the half-turn of~\eqref{eq:intro-three}, and its energy is the square root of the quantum Fisher
+information $F_t$ that the superposition carries about time (Proposition~\ref{prop:orth}):
+\begin{equation}\label{eq:intro-r2}
+  \tau=\frac{\pi\hbar}{\EG},\qquad \EG=\hbar\sqrt{F_t}.
+\end{equation}
+Third, for a uniform ball of mass $m$ and radius $R$ with widely separated branches, that energy is
+an entropy at a temperature: the entropy $S(\sigma_m)$ of the level of the horizon of the mass, at
+the Gibbons--Hawking temperature $T_{\mathrm{GH}}(\sigma_R)$ of the level of its size
+(Proposition~\ref{prop:clausius}),
+\begin{equation}\label{eq:intro-r3}
+  \EG=\frac35\,T_{\mathrm{GH}}(\sigma_R)\,S(\sigma_m),
+\end{equation}
+and for any two placements it is the field energy of the difference between the temperatures that
+they give to observers held at rest in their fields, $\mathbf T=\hbar\mathbf a/2\pi ck_B$
+(Proposition~\ref{prop:Etemp}):
+\begin{equation}\label{eq:intro-r3b}
+  \EG=\frac{\pi c^2k_B^2}{2G\hbar^2}\int|\mathbf T-\mathbf T'|^2\,d^3r .
+\end{equation}
+Fourth, a body keeps time as one level of the tower, its clock-level $\sigma^*$, at which the
+lifetime is the conjugacy of time and scale of~\eqref{eq:intro-three}
+(Proposition~\ref{prop:level}):
+\begin{equation}\label{eq:intro-r4}
+  \sigma^*=\sigma_m-\tfrac12\sigma_R+4.6032,\qquad S(\sigma^*)\,\tau=\pi\Mpcf,\qquad
+  \Delta S=\frac{\Mpcf\,\EG}{u}=S(\sigma^*+101.78),
+\end{equation}
+with $\sigma^*$ read in the geometric unit and $\Delta S$ the bits that distinguish the two placements,
+counted with the energy in the unit $u$ of the masses. Fifth, that level is a level of the tower,
+held by the area law, if and only if the two placements differ by at least half a cell, the limit
+of capacity of that law (Proposition~\ref{prop:halfcell}):
+\begin{equation}\label{eq:intro-r5}
+  \Delta S\ \ge\ \frac{\Mpcf\,\epsz}{2}=\frac\pi2 .
+\end{equation}
+Sixth, of two systems of levels $\sigma_A<\sigma_B$ the larger records the smaller first, and the
+bridge that joins two levels in~\cite{CW6} carries the ratio of their clocks
+(Propositions~\ref{prop:bridge}, \ref{prop:fragment} and~\ref{prop:page}):
+\begin{equation}\label{eq:intro-r6}
+  \frac{\tau_B}{\tau_A}\ \longrightarrow\ \golden^{(\sigma_B-\sigma_A)/2},\qquad
+  T(\sigma_B,\sigma_A)=\frac{\Mpcf+S(\sigma_B)}{\Mpcf+S(\sigma_A)}\ \longrightarrow\
+  \frac{S(\sigma_B)}{S(\sigma_A)}=\frac{\tau(\sigma_A)}{\tau(\sigma_B)},
+\end{equation}
+where $\tau_A$ and $\tau_B$ are the times in which a mode of each system is recorded by the other.
+Seventh, the objections of Penrose to holography and to extra dimensions (\S\ref{ssec:holo}) meet a
+throat whose bulk below a level fits in the count by area of one level, and whose centre is reached
+by light in a finite affine parameter at constant curvature (Propositions~\ref{prop:bulk}
+and~\ref{prop:converge}):
+\begin{equation}\label{eq:intro-r7}
+  \sum_{j=0}^{k}S(\sigma_0+j)=S(\sigma_0+k+2)-S(\sigma_0+1),\qquad R_{ABCD}R^{ABCD}=40 .
+\end{equation}
+
+Penrose's analysis imposes eight conditions on such a theory, collected as criteria in
+\S\ref{sec:criteria}; the theory meets them with what the object contains and without a parameter
+fitted to that end. To the inconsistency between unitary evolution and reduction it answers with a
+record in a larger system, and it differs from the estimate~\eqref{eq:intro-tauP} in a prediction
+that an experiment can decide: for a ball of silica of radius $1~\mu$m isolated at $4$~K, the
+estimate gives a reduction within $0.05$ to $0.08$~s, and the theory a record in $10^{4}$ to
+$10^{7}$~s (\S\ref{ssec:contrast}). \S\ref{sec:background} states the background;
+\S\ref{sec:methods} defines the object and the models used; \S\ref{sec:results} proves the results,
+in the order in which the scale is built; \S\ref{sec:discussion} separates what is proved from what
+is read and states what the article closes of~\cite{ART9} and what it leaves open;
+\S\ref{sec:conclusions} concludes.
+
+% =====================================================================================
+\section{Background: the gap identified by Penrose}\label{sec:background}
+% =====================================================================================
+
+\subsection{Unitary evolution and reduction}
+Quantum mechanics has two procedures. The unitary evolution $U$ is continuous and deterministic; the
+reduction $R$ that is applied at a measurement is, normally, discontinuous and probabilistic. For
+Penrose, ``strictly speaking, $R$ is simply inconsistent with $U$''~\cite{Pen14}: a photon that
+passes a beam splitter and reaches a detector leaves, under $U$ alone, the detector and everything
+coupled to it in a superposition of macroscopically different outcomes, and since measuring devices
+are made of the same constituents as what they measure, $U$ does not explain why one outcome is
+perceived. He places this inconsistency above the infinities of quantum field theory and of general
+relativity, as one of consistency and not of scale, and proposes that $U$ is an approximation to
+``some yet-undiscovered non-linear theory'', of which $R$ would be another
+approximation~\cite{Pen14}.
+
+\subsection{Reduction and observation}
+Penrose rejects three ways of closing the gap. That the perception of a conscious observer breaks
+the superposition involves, he says, no contradiction, but $U$ ``provides, in itself, no
+explanation'' of it~\cite{Pen14}; in his own proposal consciousness would depend on the reduction and
+not the reduction on consciousness. Environmental decoherence he accepts as relevant but regards as
+resting on a ``vague concept of the environmental degrees of freedom'', where he asks for ``a clear
+ontology of an objectively real reduction''~\cite{Pen14}. And the reduction is for him a physical
+process, not a branching. What he asks for instead is an objective criterion: a superposition decays
+by itself when the mass distributions of its branches differ enough.
+
+\subsection{Equivalence and superposition}\label{ssec:equiv}
+For a particle of mass $m$ in a uniform field $g$, with $z$ measured downwards, the Newtonian
+description is
+\begin{equation}\label{eq:newton}
+  i\hbar\,\partial_t\psi=-\frac{\hbar^2}{2m}\,\partial_z^2\psi-mgz\,\psi ,
+\end{equation}
+and the Einsteinian one, in the falling frame $Z=z-\tfrac12gt^2$, $T=t$, is the free equation
+$i\hbar\,\partial_T\Psi=-(\hbar^2/2m)\,\partial_Z^2\Psi$. The two are related by
+\begin{equation}\label{eq:phase}
+  \Psi(Z,T)=\Lambda\,\psi(z,t),\qquad
+  \Lambda=\exp\Bigl[\frac{im}{\hbar}\Bigl(\frac{g^2t^3}{6}-gtz\Bigr)\Bigr],
+\end{equation}
+so that $|\Psi|^2=|\psi|^2$, and neutron interferometry confirms that quantum mechanics respects the
+equivalence of the two~\cite{COW75}. A mode is of positive frequency with respect to a time when it
+depends on that time as $e^{-i\omega t}$ with $\omega>0$, so the splitting into positive and negative
+frequencies depends on the time used; because the phase of $\Lambda$ is not linear in $t$, it differs
+between the two frames: they refer to
+different vacua, as in the Unruh effect~\cite{Unr76}, and the difference persists in the Galilean
+limit~\cite{Pen14}. When the source of the field is in a superposition of two placements, the
+Einsteinian treatment requires superposing states built on different vacua, which ``strictly
+speaking \dots\ is illegal, according to the rules of quantum field theory''~\cite{Pen14}.
+
+\subsection{The lifetime and what it leaves open}\label{ssec:lifetime}
+Penrose reads the conflict as an uncertainty in the mass-energy of the superposition,
+\begin{equation}\label{eq:EG}
+  \EG=\frac{1}{8\pi G}\int|\mathbf a-\mathbf a'|^2\,d^3r
+     =\frac G2\iint\frac{[\rho(\mathbf r)-\rho'(\mathbf r)]\,[\rho(\mathbf r')-\rho'(\mathbf r')]}
+       {|\mathbf r-\mathbf r'|}\,d^3r\,d^3r' ,
+\end{equation}
+with $\rho,\rho'$ the mass densities of the two placements and $\mathbf a,\mathbf a'$ their
+gravitational fields, and, as for an unstable particle, assigns the superposition the lifetime
+\begin{equation}\label{eq:tauP}
+  \tau\approx\frac{\hbar}{\EG},
+\end{equation}
+the expression proposed earlier by Di\'osi~\cite{Dio87,Dio89,Pen96}. He calls it ``a preliminary
+estimate''~\cite{Pen14}. Four points remain open in his own account. The expression holds for
+stationary states only. For point masses $\EG$ diverges and the lifetime vanishes, so that a spatial
+resolution has to be added: a length $R_0$ in Di\'osi's model, the density of the wave function of a
+Schr\"odinger--Newton equation in Penrose's, whose non-linear form he does not solve. The dynamics of
+the reduction is not specified by Penrose; Di\'osi's, a stochastic one, predicts a spontaneous
+heating and an emission of radiation, and the search for that radiation excludes the version of the
+model without a free parameter~\cite{Don21}. Penrose's answer is that the classical reality stays
+continuous and there is no heating, at the price of a reduction that is apparently retro-causal in
+the quantum reality~\cite{Pen26}. He separates the two realities because of simultaneity: two
+observers in relative motion have different surfaces of simultaneity, and with one reality they would
+not agree on which branch has already ceased~\cite[\S3]{Pen26}. And of the superposition of vacua he writes that ``it has been
+hard, so far, to see how to make this completely unambiguous''~\cite{Pen14}.
+
+\subsection{Holography and extra dimensions}\label{ssec:holo}
+The area law of horizons, on which holography rests, carries part of the argument below, and Penrose
+has objected to holography and to the extra dimensions of string theory. Against the correspondence
+between anti-de~Sitter space and a conformal field theory he compares the functional freedom of a
+field on the bulk $AdS_5\times S^5$, with nine spatial dimensions, with that of a field on its
+boundary, with three: the dimensions of $S^5$ are of cosmological size, and the two could be
+equivalent only if the theories of the boundary are far from ordinary~\cite[\S31]{RR04}, as
+reconstructed in~\cite{KR24}. Extra dimensions, he argues, would be excited, since the Planck energy
+is reachable and the excitation need not be local; perturbed, they would collapse towards a
+singularity by the singularity theorem of Hawking and Penrose, whose energy condition he takes to
+hold; and the full equations of the string are an infinite system of unbounded differential order,
+with no information on its convergence~\cite{RR04,Pen03,FFF16,KR24}. The geometry he uses is
+specific to four dimensions~\cite{FFF16}. And his cosmology requires that the evaporation of black
+holes lose information, in violation of unitarity~\cite{Pen14b}.
+
+The object of this article meets these objections with a structure of its own, compared with the
+literature in~\cite{CW6,ART9}. In the correspondence of Maldacena~\cite{Mal98} the extra dimension
+of the throat is the energy scale and the states are counted at one bit per Planck
+area~\cite{SW98}; in a warped throat the number of degrees of freedom grows towards the
+ultraviolet~\cite{KS00}; and what fixes the boundary theory is chosen, or, in two-dimensional
+gravity, averaged over an ensemble of boundary theories~\cite{SSS19}. The object keeps the throat
+and its scale and puts one microstate in the place of that choice. Its one extra direction is the
+scale $\sigma$, with no compact dimensions; bulk and boundary are both kept, and the boundary torus
+is the same at every level~\cite{ART9}. Each level holds a finite count, $S(\sigma)=\pi\golden^{\sigma}$,
+which is at once the bits of its observer, the entropy of its horizon and its modes of
+matter~\cite{CW6}; its excitations are the Kaluza--Klein modes of the two-brane
+model~\cite{RS99}, whose spectrum~\cite{ART9} fixes by independent conditions and contrasts with
+measured candidates; and the causal diamonds of holographic space-time, whose screens carry one
+quarter of their area~\cite{Ban20}, are its nested levels~\cite{ART9}. Why one microstate suffices,
+the modulus $\tfrac12$ of a state with no separable parts, is developed in~\cite{CW6}; how it places
+the observer in de~Sitter space without a choice of vacuum, in~\cite{ART9}. These objections bear on
+the structure that a theory uses, not on the reduction, and the criteria below are kept to the
+latter.
+
+\subsection{Criteria}\label{sec:criteria}
+We collect the conditions that this analysis imposes on a theory that would fill the gap. Each is
+taken from the texts cited above; the list and its numbering are ours.
+\begin{description}
+\item[K1 (equivalence in superposition).] A superposition of two placements of a mass is described
+without superposing states of different vacua (\S\ref{ssec:equiv}).
+\item[K2 (a time with its law).] The time associated with the two placements is given by a law with
+its constant, not as an order of magnitude (\S\ref{ssec:lifetime}).
+\item[K3 (objectivity without a conscious observer).] What makes an outcome definite is a physical
+criterion that does not appeal to perception.
+\item[K4 (finiteness).] The law does not diverge for a concentrated mass, and what cuts it off is
+not a length added to that end.
+\item[K5 (no heating).] No spontaneous heating or radiation beyond what the experiments
+allow~\cite{Don21}.
+\item[K6 (scale).] With $\hbar=c=1$, the scale is fixed by the theory.
+\item[K7 (the environment defined).] If the environment takes part, what counts as a record and
+how fast it is acquired are specified.
+\item[K8 (contrast).] The theory differs from the estimate~\eqref{eq:tauP} in something that an
+experiment can decide.
+\end{description}
+
+% =====================================================================================
+\section{Methods}\label{sec:methods}
+% =====================================================================================
+
+\subsection{The object}\label{ssec:object}
+Throughout, $\hbar=c=k_B=1$ unless units are shown. The object is that of~\cite{CW6}, in the form in
+which~\cite{ART9} uses it: the vacuum as a geometry of tensor type, represented via a throat that
+accumulates localised information of the vacuum itself, read in levels. A level is an amount of
+accumulated information, measured by its entropy, the count of its bits; it carries a clock; and the
+observers-particles are its localised accumulations. The statements below give
+the representation of the levels and the physical quantity that each of its terms stands for. Each
+statement taken from~\cite{CW6,ART9} is given in full; those that are identities are proved here.
+
+\begin{imported}[The levels and their representation; \cite{CW6}]\label{imp:tower}
+The levels are labelled by $\sigma\in\mathbb R$. With $\epsz=\log\golden/(6\sqrt3)$ and
+$\Mpcf=6\sqrt3\,\pi/\log\golden=67.846$, the entropy of a level, the rate of phase of its clock and
+the period of that clock are represented by
+\[
+  S(\sigma)=\pi\golden^{\sigma},\qquad \varepsilon(\sigma)=\epsz\golden^{\sigma},\qquad
+  \tau(\sigma)=\Mpcf\,\golden^{-\sigma},
+\]
+and they satisfy, at every level,
+\begin{equation}\label{eq:three}
+  \varepsilon(\sigma)\tau(\sigma)=\pi,\qquad
+  \frac{\varepsilon(\sigma)}{S(\sigma)}=\frac1{\Mpcf},\qquad
+  S(\sigma)\tau(\sigma)=\pi\Mpcf .
+\end{equation}
+The phase $e^{i\sigma\log\golden}$ that runs through the levels never closes, since $\golden$ is
+irrational~\cite{ART9}. \tier{P}
+\end{imported}
+\begin{proof}
+$\epsz\Mpcf=\pi$ by the two definitions, and the powers of $\golden$ cancel in each product or
+quotient.
+\end{proof}
+\noindent The entropy $S(\sigma)$ counts the bits accumulated at a level, and $\golden$ is the factor
+by which the accumulation grows from one level to the next. The first identity is the clock of a
+level: its phase accumulates a half-turn in its own period. The second is a first law with a
+temperature that does not depend on the level, $T=1/\Mpcf$, $u/\Mpcf=68.18$~keV in the unit $u$:
+each bit is accumulated at the same temperature at every level, so that a number of bits is an
+energy divided by $T$. The third is the conjugacy of time and scale: the more information a level
+holds, the shorter its period.
+
+\begin{imported}[The modulus; \cite{CW6}]\label{imp:modulus}
+The microstate has modulus $|\Omega|=\tfrac12$ at every level. For a pure state of two parties, the
+top eigenvalue $p_1$ of the reduced state satisfies $p_1=p_1^2$ if and only if the state is a
+product; at the modulus, $\tfrac12>\tfrac14$, and the state has no separable parts. The microstate
+is one state and not an ensemble: the horizon of the projection that places the observer does not
+factorise into interior and exterior, and the firewall ambiguity of~\cite{AMPS13}, which needs an
+ensemble to average over, does not arise. \tier{P}
+\end{imported}
+
+\begin{imported}[Units, area and patches; \cite{CW6,ART9}]\label{imp:units}
+Lengths and curvatures are read in the gravitational unit $\ell=\sqrt2\,\ell_P$, in which
+$G_N=|\Omega|=\tfrac12$; masses and energies in the unit $u=M/\Mpcf=4.626$~MeV, where
+$M=313.84$~MeV is the mass that one bit of matter, a mode, carries. The two are distinct: the
+temperature at which a bit is accumulated is $T=u/\Mpcf$, the mass of a bit of matter is
+$M=\Mpcf\,u$, and $M\,T=u^2$. By the area law $S=A/4G_N$, a sphere of radius
+$\varrho$ (in $\ell$) holds $2\pi\varrho^2$, so that the level of a radius is defined by
+\begin{equation}\label{eq:radius}
+  2\pi\varrho^2=\pi\golden^{\sigma},\qquad \varrho(\sigma)=\golden^{\sigma/2}/\sqrt2 ,
+\end{equation}
+that is, $\golden^{\sigma/2}$ Planck lengths. Each level is read as a de~Sitter patch: the
+anti-de~Sitter throat that the tower forms (Imported statement~\ref{imp:sat}) is turned into the patch
+of the level by the internal rotation $t\mapsto it$, which changes the sign of a square,
+$(it)^2=-t^2$, and with it the sign of the constant~\cite{CW6}; this is axiom (F8) of~\cite{ART9}.
+The patch of the level $\sigma$ has that radius, the Hubble rate $H(\sigma)=1/\varrho(\sigma)=\sqrt2\,\golden^{-\sigma/2}$ and the
+Gibbons--Hawking temperature~\cite{GH77} $T_{\mathrm{GH}}(\sigma)=H(\sigma)/2\pi$, and the causal
+diamonds of a geodesic observer are nested, one for each level below that of its
+horizon~\cite{ART9}. \tier{P} for the identities and the rotation; the identification of $G_N$ with
+$|\Omega|$ and the reading of a level as a patch, (F8), are \tier{R}.
+\end{imported}
+\noindent The tower thus has two temperatures, which~\cite{ART9} keeps apart: $T=1/\Mpcf$, the same
+at every level, and $T_{\mathrm{GH}}(\sigma)$, that of the patch of the level.
+
+\begin{imported}[The bridge; \cite{CW6}]\label{imp:bridge}
+The amplitude between two levels,
+$T(\sigma_1,\sigma_2)=(1+\varepsilon(\sigma_1))/(1+\varepsilon(\sigma_2))$, satisfies
+$T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_3)=T(\sigma_1,\sigma_3)$ and
+$T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_1)=1$. In~\cite{CW6} it is the Einstein--Rosen bridge of the
+relation of Maldacena and Susskind between entanglement and geometry~\cite{MS13}: the entanglement
+between the two fragments of the environment of a central system, mediated by that system, is the
+bridge that joins them. \tier{P}
+\end{imported}
+
+\begin{imported}[The observer and its threshold; \cite{CW6,Kie26,Zur09}]\label{imp:observer}
+The observer is internal: the projection that places it, $P=VV^\dagger$, is built from an isometry,
+$V^\dagger V=1$. It accumulates quantum Fisher information, one unit (one \emph{bit}) per eigenvalue
+at the modulus, $4\mu^2=1$ for $\mu=\tfrac12$. A fragment that holds the fraction $f$ of the
+environment acquires the record of the system in the Fisher time $\tau_F=\tau_D/\sqrt{2f}$, with
+$\tau_D$ the decoherence time; $\tau_F=\tau_D$ if and only if $f=\tfrac12$, the threshold at which a
+record is objective. At the bound $F=4$ of the Fisher information of the record, the Cram\'er--Rao
+inequality $\mathrm{Var}\ge1/F$ leaves the deviation $\tfrac12=\mu$. \tier{P} for the identities;
+\tier{L} for the law of~\cite{Kie26}.
+\end{imported}
+
+\begin{imported}[The weld and the flow; \cite{CW6,ART9}]\label{imp:weld}
+The number $S(\sigma)$ is at once the bits of the observer of a level, the entropy of its horizon
+and, in its integer part, its modes of matter. On the throat that the tower forms the premises of
+Jacobson's derivation of the Einstein equation~\cite{Jac95} are proved, and given the Clausius
+relation $\delta Q=T\,\delta S$, an axiom of~\cite{ART9}, the equation follows with
+$G_N=\tfrac12$. The flow $\sigma\mapsto\sigma+t$ that carries one level to another is the modular
+flow of the patch, that is, its boost~\cite{BW76}: the tower is one spacetime with levels, not a
+family of vacua. \tier{P}; that the bits of the observer, the entropy of the horizon, the entropy of the Clausius
+relation and the modes of matter are one mechanism is the axiom, \tier{R}.
+\end{imported}
+
+\begin{imported}[The throat and the saturation; \cite{CW6,ART9}]\label{imp:sat}
+The throat is the anti-de~Sitter space of five dimensions with $\Lambda_5=-6$, an Einstein space,
+$R_{AB}=-4g_{AB}$. Its levels are rings of radius $z=\golden^{\sigma}$, in $\ell$, and it compresses
+them towards its centre without bottom: the warp factor of~\cite{CW6}, $z^{-2}=\golden^{-2\sigma}$,
+grows without bound as $z\to0$. Its section is a cusp: the rings, of length $2\pi\golden^{\sigma}$,
+lie at the distance $\log\golden$ from one another~\cite{ART9}, so that the centre lies at an infinite
+distance along the scale. That centre is like the superpoint $\mathbb R^{0|1}$, an object
+without metric, and from the tension that sustains the throat the particle emerges~\cite{CW6}. A
+level holds its $S=\pi z$ bits. The four-dimensional area law gives that ring the capacity $2\pi z^2$, and
+\begin{equation}\label{eq:sat}
+  2\pi z^2\ \ge\ \pi z\iff z\ge\tfrac12 :
+\end{equation}
+the area law holds the bits of a level only down to
+$\sigma_{\mathrm{sat}}=-\log_\golden2=-1.4404$, where $S=\pi/2$, half a cell, and where the radius of
+the ring is that of~\eqref{eq:radius}, $z=\varrho=\tfrac12$. The patch of the level $0$ has the
+constant $\Lambda(0)=3/G_N=6$, and the throat has $|\Lambda_5|=d(d-1)/2=6$: the two agree only in
+four dimensions with $G_N=\tfrac12$ (result D7). \tier{P} for the bound, the warp and the agreement
+in four dimensions.
+\end{imported}
+
+\subsection{The energy of a difference of placements}\label{ssec:energy}
+For a uniform ball of mass $m$ and radius $R$ displaced by $d$, with $\lambda=d/2R$, the
+integral~\eqref{eq:EG} is
+\begin{equation}\label{eq:ball}
+  \EG=\frac{Gm^2}{R}\times
+  \begin{cases}
+    2\lambda^2-\tfrac32\lambda^3+\tfrac15\lambda^5, & \lambda\le1,\\[2pt]
+    \tfrac65-\dfrac1{2\lambda}, & \lambda\ge1,
+  \end{cases}
+\end{equation}
+which we checked against the direct integration of the first form of~\eqref{eq:EG} and, by a Monte
+Carlo sampling, against the second (results I.4 of the script of \S\ref{ssec:repro}) \tier{N}. For a
+thin shell, whose field vanishes inside and jumps at $R$, the same integral gives
+$\EG=Gm^2/R-Gm^2/d$ for $d\ge2R$ \tier{N}. The limit of widely separated branches of the ball,
+$\EG^{\infty}=\tfrac65\,Gm^2/R$, is used below; at contact, $d=2R$, it is $\tfrac7{10}\,Gm^2/R$.
+
+\subsection{The levels of a body}\label{ssec:levels}
+A body of mass $m$ and radius $R$ has two radii, $R$ and that of its horizon, $r_s=2G_Nm$, which is
+$m$ in the unit $\ell$. By~\eqref{eq:radius} each has a level:
+\begin{equation}\label{eq:twolevels}
+  \sigma_R=\log_\golden(2R^2),\qquad \sigma_m=\log_\golden(2r_s^2),
+\end{equation}
+with $R$ and $r_s$ in $\ell$. The first is the level of the diamond that the body fills
+(Imported statement~\ref{imp:units}); the second applies to the mass of a body the area law that the
+tower uses for horizons, which~\cite{CW6,ART9} do not do.
+
+\subsection{The record model}\label{ssec:model}
+The observer of~\cite{CW6} is a spin star: a central system coupled to $N$ systems of its
+environment. We take its pure-dephasing form, $H=\sigma_z\otimes\sum_kg_k\sigma_z^{(k)}$, with the
+environment spins initially along $x$. For a set $K$ of them, the states of $K$ conditional on the
+two values of the central $\sigma_z$ have the overlap
+\begin{equation}\label{eq:overlap}
+  r_K(t)=\prod_{k\in K}\cos(2g_kt),
+\end{equation}
+exactly. For the pair of systems of \S\ref{ssec:pair} we take two sets of spins, $A$ and $B$, with
+one spin for each mode of matter of a level, $N=\lfloor S(\sigma)\rfloor$ (Imported
+statement~\ref{imp:weld}), and the mutual coupling $H=g\sum_{a\in A,\,b\in B}\sigma_z^{(a)}\sigma_z^{(b)}$.
+
+\subsection{Rates taken from the literature}\label{ssec:rates}
+For a dielectric sphere of radius $a$ in thermal radiation of temperature $T$ and wavelength much
+larger than $a$, a superposition of separation $\Delta x$ decoheres at the rate
+$\Lambda_{\mathrm{bb}}\,\Delta x^2$, with~\cite{JZ85,MAQRO}
+\begin{equation}\label{eq:bb}
+  \Lambda_{\mathrm{bb}}=\frac{8\cdot8!\,\zeta(9)\,c\,a^6}{9\pi}\Bigl(\frac{k_BT}{\hbar c}\Bigr)^{9}
+  \,\mathrm{Re}\Bigl(\frac{\epsilon-1}{\epsilon+2}\Bigr)^{2};
+\end{equation}
+we set the dielectric factor to one, so the times quoted are lower bounds. For a body with $N$
+internal harmonic modes at temperature $T$ in a vertical superposition of separation $\Delta x$ in
+the field $g$, the gravitational time dilation couples the internal energy to the placement,
+$H=H_{\mathrm{cm}}+H_{\mathrm{int}}\,(1+\Phi(x)/c^2)$ with $\Phi$ the Newtonian potential, and gives
+the coherence time~\cite{PZCB15}
+\begin{equation}\label{eq:pik}
+  \tau_{\mathrm{td}}=\frac{\sqrt2\,\hbar c^2}{\sqrt N\,k_BT\,g\,\Delta x}.
+\end{equation}
+For silica we take $N=3m/m_{\mathrm{a}}$, three modes for each atom of mean mass $m_{\mathrm{a}}=20$
+atomic mass units.
+
+\subsection{Tiers and reproducibility}\label{ssec:repro}
+Every number of \S\ref{sec:results} is generated by the script
+\code{penrose\_torre\_demostraciones.py}, which records each result with an identifier (I.1--I.7 for
+the background, R, V, C, PG, H, U, B and E for the results, D for the discussion) and checks it
+symbolically or numerically; the identifiers are cited below. The script uses the tiers of this
+article; its tag [S], a proof checked symbolically, is \tier{P} here. The statements imported from~\cite{CW6,ART9} keep the tier they have
+there.
+
+% =====================================================================================
+\section{Results}\label{sec:results}
+% =====================================================================================
+
+\subsection{The phase of the falling frame is the clock of the mass}\label{ssec:clock}
+
+\begin{proposition}\label{prop:phase}
+Let $\Psi(Z,T)$ solve the free equation. Then $\psi(z,t)=\Lambda^{-1}\Psi(z-\tfrac12gt^2,t)$, with
+$\Lambda$ of~\eqref{eq:phase}, solves~\eqref{eq:newton}. Moreover, for a frame of uniform proper
+acceleration $g$, with $z$ measured upwards and Minkowski time
+$cT=(c^2/g+z)\sinh(gt/c)$,
+\begin{equation}\label{eq:clockphase}
+  \lim_{c\to\infty}\frac{mc^2\,(T-t)}{\hbar}=\frac m\hbar\Bigl(\frac{g^2t^3}{6}+gtz\Bigr),
+\end{equation}
+which is the phase of $\Lambda$ with the sign of $z$ of that orientation. \tier{P}
+\end{proposition}
+\begin{proof}
+Write $\phi=(m/\hbar)(g^2t^3/6-gtz)$, so that $\hbar\,\partial_t\phi=-mgz+\tfrac12m(gt)^2$ and
+$\hbar\,\partial_z\phi=-mgt$. With $\psi=e^{-i\phi}\Psi$, $\partial_t\Psi|_z=\partial_T\Psi-gt\,\partial_Z\Psi$
+and $\partial_z=\partial_Z$, the terms in $\partial_Z\Psi$ cancel, those in $(gt)^2$ cancel, and
+what remains is the free equation for $\Psi$ and the term $-mgz\,\psi$. For~\eqref{eq:clockphase},
+$\sinh(gt/c)=gt/c+g^3t^3/6c^3+O(c^{-5})$, so $T-t=g^2t^3/6c^2+gzt/c^2+O(c^{-4})$. Both steps are
+verified symbolically (results I.1 and I.2).
+\end{proof}
+
+\noindent The phase that separates the two descriptions is the phase $mc^2T/\hbar$ of the clock of
+the mass, read in the time of the falling frame and in that of the laboratory: the two vacua of
+\S\ref{ssec:equiv} differ by the reading of one clock. Of the two terms of~\eqref{eq:clockphase}, the
+cubic one is the dilation of the clock of the laboratory by the velocity $gt$ that it acquires with
+respect to the falling frame, $\int_0^t(gt')^2/2c^2\,dt'=g^2t^3/6c^2$, and the linear one is the shift
+$gz/c^2$ between clocks at different heights (result E7). In relativity each of the two readings is the
+orbit of a boost. The laboratory, which holds the particle against the field, is a uniformly
+accelerated observer, and in Proposition~\ref{prop:phase} its time $t$ is $c/g$ times the rapidity of
+the boost of its Rindler wedge. Restricted to that wedge, the one Minkowski vacuum has the boost as
+its modular flow~\cite{BW76} and is thermal at $T_U=\hbar g/2\pi ck_B$~\cite{Unr76}: the vacuum of the
+laboratory is that same state, read along another orbit. Along an orbit on which the interval between
+two points of proper time $s$ apart is $-4\rho^2\sinh^2(s/2\rho)$, as it is on the Rindler orbit with
+$\rho=1/g$, the two-point function of the state, a function of that interval~\cite{BD82}, is periodic
+in imaginary proper time with period $2\pi\rho$ (result E4): the frequencies that the observer counts
+as positive are those of its own proper time, and with respect to them the state is thermal at
+$1/2\pi\rho$. In de~Sitter space of Hubble rate $H$ and radius $R_{\mathrm{dS}}=1/H$ the freely falling observer is
+a geodesic $\gamma$, whose proper time is translated by the boost $B_\gamma$ of its static
+patch~\cite{ART9}. The orbit of constant proper acceleration $a$ is that of an observer held at a
+radius $r$ of a static patch: it is an orbit of the boost of that patch, with proper time $\chi t$,
+$\chi=\sqrt{1-r^2/R_{\mathrm{dS}}^2}$, $\rho=R_{\mathrm{dS}}\chi$ and $a^2=r^2/R_{\mathrm{dS}}^2(R_{\mathrm{dS}}^2-r^2)$ (result E2). Along it the one invariant
+state is thermal at
+\begin{equation}\label{eq:accT}
+  2\pi T_a=\sqrt{H^2+a^2}=\frac H\chi
+\end{equation}
+\tier{L}~\cite{NPT96,DL97}, the temperature of Gibbons and Hawking with the factor of
+Tolman~\cite{TE30}: the Rindler value when $H\to0$ and that of Gibbons and Hawking when $a\to0$. The
+horizon of that orbit is that of its patch, of area $4\pi R_{\mathrm{dS}}^2$, at the proper distance
+$R_{\mathrm{dS}}\arcsin\chi$, which is $1/a$, $c^2/a$ with units, when $a\gg H$. The two descriptions of Penrose are thus two orbits of
+the boosts of one group acting on one state, each counting positive frequencies in its own proper
+time, and their difference of vacua is the difference between the temperatures at which the two orbits
+read that state. The ambiguity that Penrose finds hard to remove (\S\ref{ssec:lifetime}) is, in these
+terms, the choice of the orbit along which the one state is read.
+
+On the tower the boost is the flow of the levels. In the planar slicing of the patch,
+$ds^2=-dt^2+e^{2Ht}d\mathbf x^2$, the translation of the proper time of the geodesic observer by
+$\Delta$ is the dilatation $t\mapsto t+\Delta$, $\mathbf x\mapsto e^{-H\Delta}\mathbf x$, which keeps
+the static radius $e^{Ht}|\mathbf x|$ and advances the static time by $\Delta$ (result E1). It carries
+each scale to one $e^{H\Delta}$ times larger, and since a level is a scale, $\varrho\propto
+\golden^{\sigma/2}$ (Imported statement~\ref{imp:units}), it carries the level $\sigma$ to
+$\sigma+2H\Delta/\log\golden$: the flow $\sigma\mapsto\sigma+t$ of Imported statement~\ref{imp:weld},
+which~\cite{ART9} identifies, at a level, with the flow of the Hamiltonian of the
+tower~\cite{CW6}. Each level carries its own clock, $\varepsilon(\sigma)\tau(\sigma)=\pi$, in one
+state. The accelerated observer reads, by~\eqref{eq:accT}, the temperature of the patch of rate
+$\sqrt{H^2+a^2}$, whose level lies below that of the geodesic observer by
+\begin{equation}\label{eq:accshift}
+  \Delta\sigma=-\log_\golden\bigl(1+a^2/H^2\bigr)=2\log_\golden\chi ,
+\end{equation}
+while the horizon of its orbit keeps the level of its patch: $\Delta\sigma$ is the level of its
+temperature. For the orbit of the acceleration of the Earth, $g$, in the patch of the level of the
+observer, $a/H=1.8\times10^{10}$, $\chi=5.6\times10^{-11}$ and $\Delta\sigma=-98.1$, the horizon
+lies at $c^2/g=9.2\times10^{15}$~m and the temperature of Unruh is $4.0\times10^{-20}$~K against the
+$2.2\times10^{-30}$~K of the geodesic observer (result E3). \cite{ART9} claims the diamonds of geodesic
+observers; reading the accelerated observer by the level of its temperature, and that all this meets
+K1, are readings \tier{R}. They agree with the conclusion reached with quantum reference frames, for
+which the principle of equivalence holds in a superposition of spacetimes without a spontaneous
+reduction~\cite{GB22}.
+
+\subsection{The time, with its constant}\label{ssec:time}
+
+\begin{proposition}\label{prop:orth}
+Let a state have weights $1-p$ and $p$ on two branches whose energies differ by $E$. Its overlap with
+itself after a time $t$ has modulus squared $1-4p(1-p)\sin^2(Et/2\hbar)$; it is minimal at
+$t=\pi\hbar/E$, where it equals $(1-2p)^2$, and it vanishes if and only if $p=\tfrac12$. The quantum
+Fisher information of the state with respect to $t$ is $F_t=4p(1-p)\,E^2/\hbar^2$. \tier{P}
+\end{proposition}
+\begin{proof}
+The overlap is $(1-p)+p\,e^{-iEt/\hbar}$. For a pure state the quantum Fisher information of a
+unitary family is four times the variance of its generator~\cite{BC94}, and the variance of the
+energy is $p(1-p)E^2$.
+\end{proof}
+
+\noindent The time $\pi\hbar/E$ is the bound of Mandelstam and Tamm and of Margolus and
+Levitin~\cite{MT45,ML98}. For the two placements of a mass, with the uncertainty $\EG$ of
+\S\ref{ssec:lifetime} as the difference of energy,
+\begin{equation}\label{eq:tau}
+  \tau=\frac{\pi\hbar}{\EG},\qquad \EG=\hbar\sqrt{F_t}\quad\text{at }p=\tfrac12 .
+\end{equation}
+The first is the estimate~\eqref{eq:tauP} with its constant, which is the half-turn that every level
+of the tower accumulates in its period (Imported statement~\ref{imp:tower}); the second states that
+$\EG$ is the square root of the Fisher information that the superposition carries about time, one
+bit at equal weights (Imported statement~\ref{imp:observer}). Only the superposition of equal weights
+reaches a distinguishable state, and it does so in that time (results I.3 and C2). The time $\tau$ is a
+proper time: the laboratory and the falling frame read it with the difference $g^2\tau^3/6c^2$ of
+\S\ref{ssec:clock}, $2.1\times10^{-20}$~s for $\tau=0.049$~s in the field of the Earth (result E8).
+This is K2.
+
+\subsection{The energy as an entropy at a temperature}\label{ssec:clausius}
+
+\begin{proposition}\label{prop:clausius}
+For the uniform ball with widely separated branches, in units $G=\hbar=c=1$,
+\begin{equation}\label{eq:clausius}
+  \EG^{\infty}=\frac35\,T_R\,S_{\mathrm{BH}},\qquad T_R=\frac1{2\pi R},\quad S_{\mathrm{BH}}=4\pi m^2 ,
+\end{equation}
+and, in the unit $\ell$ with the levels~\eqref{eq:twolevels},
+\begin{equation}\label{eq:twolevelform}
+  \EG^{\infty}=\frac35\,T_{\mathrm{GH}}(\sigma_R)\,S(\sigma_m)
+              =\frac{3}{5\sqrt2}\,\golden^{\,\sigma_m-\sigma_R/2}.
+\end{equation}
+\tier{P}
+\end{proposition}
+\begin{proof}
+$\tfrac35\cdot4\pi m^2/(2\pi R)=\tfrac65m^2/R$. In the unit $\ell$, $G_N=\tfrac12$ gives
+$\EG^{\infty}=\tfrac35r_s^2/R$, while $T_{\mathrm{GH}}(\sigma_R)=1/2\pi R$ and
+$S(\sigma_m)=2\pi r_s^2$ by Imported statement~\ref{imp:units}; the last form follows
+from~\eqref{eq:radius} (results R1.4 and R2.1).
+\end{proof}
+
+\noindent The energy of Penrose is the entropy of the level of the horizon of the mass, at the
+temperature of the level of its size. The mass enters through the number of levels by which its
+horizon lies below its size, $\sigma_R-\sigma_m=2\log_\golden(R/r_s)$. The factor $\tfrac35$ is that
+of the uniform ball; another profile of density changes it and not the form. At small displacement
+$\EG\simeq2\lambda^2Gm^2/R$ is quadratic in the displacement, as a Fisher information is (result
+R1.5).
+
+In~\cite{ART9} the objective reduction of Di\'osi and Penrose and the tower were set side by side
+as two laws with one direction, a larger system reducing sooner: at fixed density
+$\EG^{\infty}\propto m^2/R\propto m^{5/3}$, so that the time~\eqref{eq:tauP} falls as $m^{-5/3}$,
+while the time of a level falls as the inverse of its information, $\tau(\sigma)=\pi\Mpcf/S(\sigma)$.
+Equation~\eqref{eq:twolevelform} shows that they are one law: the time of Di\'osi and Penrose is
+also the inverse of an information, that of the level of the horizon of the mass, weighed by the
+temperature of the level of the size. At fixed density $S(\sigma_m)\propto m^{2}$ and
+$T_{\mathrm{GH}}(\sigma_R)\propto m^{-1/3}$, which is the exponent $\tfrac53$.
+
+\begin{proposition}\label{prop:Etemp}
+For any two placements, with $\mathbf T=\hbar\mathbf a/2\pi ck_B$ and $\mathbf T'=\hbar\mathbf a'/2\pi
+ck_B$ the vectors of the fields of~\eqref{eq:EG} expressed as temperatures,
+\begin{equation}\label{eq:Etemp}
+  \EG=\frac{\pi c^2k_B^2}{2G\hbar^2}\int|\mathbf T-\mathbf T'|^2\,d^3r ,
+\end{equation}
+which in the unit $\ell$, with $G_N=\tfrac12$, is $\EG=\pi\int|\mathbf T-\mathbf T'|^2d^3r$. For the
+uniform ball each placement alone contributes $\tfrac35\,Gm^2/R$, and widely separated branches give
+$\EG^{\infty}=\tfrac65\,Gm^2/R$. \tier{P}
+\end{proposition}
+\begin{proof}
+Substitute $\mathbf a=2\pi ck_B\mathbf T/\hbar$ in the first form of~\eqref{eq:EG}. For one ball,
+$(1/8\pi G)\int|\mathbf a|^2d^3r=(Gm^2/2)\bigl(1/5R+1/R\bigr)$, from the field $Gmr/R^3$ inside and
+$Gm/r^2$ outside; for widely separated branches the cross term vanishes (result E5).
+\end{proof}
+
+\noindent By the principle of equivalence an observer held at rest in the field $\mathbf a$ of a
+placement is, locally, uniformly accelerated with $|\mathbf a|$, and $|\mathbf T|$ is its temperature of
+Unruh, the limit $H\to0$ of~\eqref{eq:accT}; the identity holds for every field, and the reading in
+temperatures is exact in that limit. The energy of Penrose is then the field energy of the difference
+between the temperatures that the two placements give to held observers, and $\mathbf a-\mathbf a'$ is
+the relative acceleration that no falling frame removes from both branches at once: the conflict of
+\S\ref{ssec:equiv}, written as an energy. That reading is \tier{R}.
+
+\subsection{The clock-level of a body}\label{ssec:level}
+
+\begin{proposition}\label{prop:level}
+Define the \emph{clock-level} $\sigma^*$ of a body by $\varepsilon(\sigma^*)=\EG^{\infty}$. Then, in
+the unit $\ell$,
+\begin{equation}\label{eq:sigmastar}
+  \sigma^*=\sigma_m-\tfrac12\sigma_R+c_\circ,\qquad
+  c_\circ=\log_\golden\frac{3}{5\sqrt2\,\epsz}=4.6032 ,
+\end{equation}
+and the time~\eqref{eq:tau} is the period of that level, $\tau=\pi/\varepsilon(\sigma^*)=\tau(\sigma^*)$,
+so that $S(\sigma^*)\,\tau=\pi\Mpcf$. Read as an energy in the unit $u$ of Imported
+statement~\ref{imp:units}, the level is $\sigma^*_u=\sigma^*+101.78$, and the bits that distinguish
+the two placements are
+\begin{equation}\label{eq:bits}
+  \Delta S=\frac{\Mpcf\,\EG^{\infty}}{u}=\frac{\EG^{\infty}}{T}=S(\sigma^*_u),\qquad
+  \Delta S\,\tau=\pi\Mpcf\,\frac{\hbar}{u},
+\end{equation}
+with $T=u/\Mpcf$ the temperature of Imported statement~\ref{imp:tower}. \tier{P}; the shift is
+\tier{N}.
+\end{proposition}
+\begin{proof}
+Equate~\eqref{eq:twolevelform} with $\epsz\golden^{\sigma^*}$ and use~\eqref{eq:three}; in the
+unit $u$ the same equation holds for $\EG^{\infty}/u$, whose level is $\sigma^*_u$. The shift is
+$\log_\golden(E_\ell/u)$ with $E_\ell=\hbar c/\ell$, which is $101.78$, half of the $203.56$ levels
+that separate the two readings of a curvature in~\cite{ART9}, a curvature being the square of a mass
+(results R3.5, V3 and D6).
+\end{proof}
+
+\noindent The shift is $\log_\golden(M_{\mathrm{Pl}}/M)+\log_\golden(\Mpcf/\sqrt2)=93.737+8.044$. Its
+first term is the one dimensionless number that~\cite{ART9} leaves open, the ratio between the
+Planck mass and the mass $M$ that one bit of matter carries, which is there the number of cells accumulated.
+The scale of the reduction depends on that number, as the place at which the level of a body is read
+as an energy, and does not fix it.
+
+\noindent With the clock-level, the lifetime~\eqref{eq:tauP} becomes the conjugacy of time and scale
+of the tower, $S\tau=\pi\Mpcf$: the time is the inverse of the information that distinguishes the two
+placements, and the constant is that of the conjugacy of time and scale of the accumulation. The size enters with half weight because
+it enters as the Hubble rate of its level, and the two temperatures of the tower are related by
+$T_{\mathrm{GH}}(\sigma_R)\,S(\sigma_m)=\tfrac53\,S(\sigma^*)/\Mpcf$. The input is geometric and is
+read in $\ell$: the radius of de~Sitter space at the level of the observer, $583.79$, comes out as
+$1.62\times10^{26}$~m. This is K6: no length is added.
+
+\subsection{The half cell}\label{ssec:halfcell}
+
+\begin{proposition}\label{prop:halfcell}
+The clock-level of a body, read in $u$, lies at or above the saturation
+$\sigma_{\mathrm{sat}}$ if and only if
+\begin{equation}\label{eq:halfcell}
+  \Delta S\ \ge\ \frac{\Mpcf\,\epsz}{2}=\frac\pi2 ,
+\end{equation}
+that is, if and only if the two placements differ by at least half a cell; equivalently,
+$\EG^{\infty}\ge\tfrac12\epsz\,u=107.10$~keV. The level of the horizon of a mass lies at or above the
+saturation if and only if $r_s\ge\ell/2$, that is, $m\ge m_P/2\sqrt2=7.69~\mu$g. \tier{P}
+\end{proposition}
+\begin{proof}
+$\varepsilon(\sigma_{\mathrm{sat}})=\epsz/2$, and $\Delta S=\Mpcf\,\EG/u$ by~\eqref{eq:bits}; the
+second statement is~\eqref{eq:twolevels} with $\varrho=\tfrac12$ at the saturation (results R6.1 and
+R6.2).
+\end{proof}
+
+\noindent Below the saturation the area law does not hold the bits of a level (Imported
+statement~\ref{imp:sat}); a difference of placements of less than half a cell is therefore not a
+level of the tower, and a point mass, for which~\eqref{eq:EG} diverges, has no level at all. The
+cut is the limit of capacity of the area law, not a length chosen for the purpose. For silica, \eqref{eq:halfcell} asks for a ball of
+$1.01$~g, of radius $4.79$~mm; the bodies of the experiments proposed to test~\eqref{eq:tauP}, near
+the Planck mass~\cite{HPF19}, lie below it, as do a ball of radius $1~\mu$m,
+$\sigma^*_u=-89.5$, and a nucleon, $-168.0$. These thresholds are read in $u$, and so with the
+measured $M$ of Imported statement~\ref{imp:units}. For such bodies the tower counts matter by its
+modes: $M$ is the mass that one bit of matter carries, and it is the constituent mass, $m_p/3=312.76$~MeV to
+$0.34\%$, a difference that~\cite{CW6} reads as the binding energy of the proton (result R6.3). This
+is K4.
+
+\emph{Confinement.} In~\cite{CW6} confinement is the condensation of the bridges of Imported
+statement~\ref{imp:bridge}: by the electric--magnetic duality at the self-dual point, the monopoles
+that condense are those bridges, read as a fluid, and their condensation confines the colour flux
+into a tube, as in the dual superconductor of 't~Hooft and Mandelstam \tier{N} in~\cite{CW6},
+\tier{L} for the mechanism. The bridges of colour are thus closed into flux tubes, while those of
+$U(1)$ stay open and record (\S\ref{ssec:records}); that division is a reading \tier{R}. The
+confining tension is welded to the tower: it runs as
+$\golden^{-\sigma}$, against the entropy, and the colour gap, its square root, descends as
+$\golden^{-\sigma/2}$; the Hubble rate of a level, $H(\sigma)=\sqrt2\,\golden^{-\sigma/2}$, descends
+the tower as that gap does \tier{P}. The weld fixes the tension level by level,
+$\sigma_{\mathrm{tension}}(\sigma)\,S(\sigma)=4\pi^4/(q^2\Mpcf)$, with $q$ the electric charge of
+the Dirac condition $q\,q_m=2\pi$; the electric and magnetic charges are equal at the self-dual point
+$\tau=i$, where the framework places its torus, so that $q^2=2\pi$~\cite{CW6,ART9}. The colour gap
+and the temperature of a level are then in a ratio that does not depend on the level,
+\begin{equation}\label{eq:gapratio}
+  \Delta_{\mathrm{colour}}(\sigma)=\frac{\sqrt2\,\pi}{\sqrt{\Mpcf}}\,\golden^{-\sigma/2},\qquad
+  \frac{\Delta_{\mathrm{colour}}(\sigma)}{T_{\mathrm{GH}}(\sigma)}=\frac{2\pi^{2}}{\sqrt{\Mpcf}}=2.397
+\end{equation}
+\tier{P} (results PG4 and PG5 of the script). It is the ratio
+$\Delta_{\mathrm{colour}}^2/2H^2=\pi^3/(q^2\Mpcf)$ that~\cite{ART9} sets against the Higuchi bound,
+read with $T_{\mathrm{GH}}=H/2\pi$. Whether confinement occurs in the compression of the levels is
+left open in~\cite{ART9}; what both articles state is the tension welded to the tower, which falls
+as $1/S$ at every level. The two quantities through which a body
+enters the scale of the reduction are those two of confinement. Its size enters
+through~\eqref{eq:twolevelform} with half weight, $\golden^{-\sigma_R/2}$: the temperature
+$T_{\mathrm{GH}}(\sigma_R)$ at which the entropy of its mass is weighed is, by~\eqref{eq:gapratio},
+the colour gap of the level of its size divided by that number, so that
+$\EG^{\infty}=\tfrac35\,(\sqrt{\Mpcf}/2\pi^2)\,\Delta_{\mathrm{colour}}(\sigma_R)\,S(\sigma_m)
+=0.250\,\Delta_{\mathrm{colour}}(\sigma_R)\,S(\sigma_m)$. And its matter is counted by the mass that
+one bit of matter carries, which is the constituent mass. The constant of the weld is the same at every level,
+below the saturation and above it; that through it the reduction of bodies is a consequence of the
+accumulation, of the kind that~\cite{ART9} leaves to be investigated, is a
+reading \tier{R}.
+
+\subsection{The bridge and the pair of systems}\label{ssec:pair}
+
+\begin{proposition}\label{prop:bridge}
+In bits, the bridge of Imported statement~\ref{imp:bridge} is
+\begin{equation}\label{eq:bridgebits}
+  T(\sigma_1,\sigma_2)=\frac{\Mpcf+S(\sigma_1)}{\Mpcf+S(\sigma_2)},
+\end{equation}
+it exceeds one from the larger level to the smaller and its inverse is below one, and
+$T(\sigma_1,\sigma_2)\to S(\sigma_1)/S(\sigma_2)=\tau(\sigma_2)/\tau(\sigma_1)$ as the levels grow.
+\tier{P}
+\end{proposition}
+\begin{proof}
+$\varepsilon=S/\Mpcf$ by~\eqref{eq:three}.
+\end{proof}
+
+\noindent The bridge carries the ratio of the clocks once a level holds more bits than $\Mpcf$.
+Between consecutive levels the part of that ratio that it carries, $\log T(\sigma+1,\sigma)/\log\golden$,
+is $0.20$ at $\sigma=3$, $0.51$ at $\sigma=6$, $0.95$ at $\sigma=12$ and $0.999$ at $\sigma=20$, and
+the crossover lies where $S(\sigma)=\Mpcf$, at $\sigma=\log_\golden(\Mpcf/\pi)=6.39$ (result B1).
+Below it the larger level fixes the clock of the smaller only weakly.
+
+\begin{proposition}\label{prop:fragment}
+In the model of \S\ref{ssec:model}, write $|r_E(t)|\simeq e^{-(t/\tau_D)^2}$ for the whole environment
+$E$ at short times, $\tau_D^{-2}=2\sum_{k\in E}g_k^2$. A fragment $K$ that holds the fraction
+$f=\sum_{k\in K}g_k^2/\sum_{k\in E}g_k^2$ distinguishes the two states of the central system by
+\begin{equation}\label{eq:fragment}
+  1-|r_K(t)|^2\simeq1-e^{-(t/\tau_F)^2},\qquad \tau_F=\frac{\tau_D}{\sqrt{2f}},
+\end{equation}
+for every $f$, and the quantum Fisher information that $K$ holds about the state of the central
+system is $F_K=4\bigl(1-|r_K(t)|^2\bigr)$~\cite{Kie26}, bounded by $4$. Counting a fragment as
+holding the record from $\tau_F$ on, when $F_K$ reaches $4(1-e^{-1})$, the largest number of disjoint
+fragments that hold it at the time $t$ is
+\begin{equation}\label{eq:redundancy}
+  R(t)=\bigl\lfloor2(t/\tau_D)^2\bigr\rfloor ,
+\end{equation}
+reached by fragments of equal weight; at $t=\tau_D$ they are the two halves. In the mutual model, a mode of $A$ is recorded by $B$ with
+$r(t)=\cos^{N_B}(2gt)$, exactly, and
+\begin{equation}\label{eq:pair}
+  \frac{\tau_B}{\tau_A}=\sqrt{\frac{N_B}{N_A}}\ \longrightarrow\ \golden^{(\sigma_B-\sigma_A)/2}.
+\end{equation}
+\tier{P} at short times; \tier{L} for the form of $F_K$; \tier{N} for the simulation.
+\end{proposition}
+\begin{proof}
+$\log|r_K|\simeq-2t^2\sum_Kg_k^2$ from~\eqref{eq:overlap}. The form of $F_K$ is that
+of~\cite{Kie26} for this model, and it equals $4(1-|r_K|^2)$ with $r_K$ of~\eqref{eq:overlap}
+(result U2). A fragment holds the record at $t$ if and only if $t\ge\tau_F$, that is,
+$f\ge\tau_D^2/2t^2$; disjoint fragments have fractions that add to at most one, so there are at most
+$2t^2/\tau_D^2$ of them, and fragments of equal fraction reach that number (result U4); with the cut
+$F_K\ge4(1-e^{-c})$ the count is $\lfloor2(t/\tau_D)^2/c\rfloor$. In the mutual
+model a mode of $A$ is dephased by the $N_B$ modes of $B$ and conversely, and $N=\lfloor S\rfloor$.
+\end{proof}
+
+\noindent The form~\eqref{eq:fragment} is that of the accumulation law of~\cite{Kie26}, here for any
+fraction. With $400$ spins of random coupling the simulated $\tau_F$ agrees with $\tau_D/\sqrt{2f}$
+to $0.2\%$ at $f=\tfrac12$, $1/\golden$, $1/\golden^2$ and $0.9$ (result V1); for the levels $5$ and
+$6$, $5$ and $7$, and $8$ and $13$, the ratio~\eqref{eq:pair} is $1.282$, $1.632$ and $3.334$,
+against $\golden^{d/2}=1.272$, $1.618$ and $3.330$ (result V2). Two consecutive levels are, by the
+additive law $S(\sigma)+S(\sigma+1)=S(\sigma+2)$, fragments of the level that joins them with the
+fractions $1/\golden^2$ and $1/\golden$. Of two systems, only the larger holds more than half: it
+acquires the record of the pair before the decoherence time, at $0.8995\,\tau_D$, and the smaller
+after it, at $1.1441\,\tau_D$, in the ratio $\golden^{1/2}$ of~\eqref{eq:pair} for $d=1$ (result U5),
+so that the smaller is fixed first. The threshold does not depend on the observer: in
+$\tau_F/\tau_D=1/\sqrt{2f}$ the decoherence time cancels, and the half of the environment holds the
+record at $\tau_D$ whatever the distribution of the couplings, as the simulation confirms for
+Gaussian, uniform and exponential couplings (result U3). From that time the record is held
+redundantly, by~\eqref{eq:redundancy}. The half of the record, the modulus $\mu=\tfrac12$, the
+deviation that the Cram\'er--Rao bound leaves at $F=4$ (Imported statement~\ref{imp:observer}) and the
+equal weights at which the Fisher information $4p(1-p)E^2/\hbar^2$ of two branches is greatest
+(Proposition~\ref{prop:orth}) are one value (result U1); that they are one threshold is a reading
+\tier{R}. The record is measured in energy and in time by one law: each bit is accumulated at the
+temperature $T=u/\Mpcf$, the same at every level~\eqref{eq:three}, so that the $\Delta S$ bits that
+distinguish two placements are the energy of Penrose divided by $T$, and they are recorded in
+$\tau=\pi\Mpcf/\Delta S$, in units of $\hbar/u$~\eqref{eq:bits} (results D5 and D6).
+
+\begin{proposition}[The state of the smaller system; \cite{Pag93}]\label{prop:page}
+In a pure state drawn at random on $\mathcal H_A\otimes\mathcal H_B$, with
+$d_A=\dim\mathcal H_A\le d_B=\dim\mathcal H_B$, the state of $A$ has on average the entropy
+$\log d_A-d_A/2d_B$, up to terms of higher order in $1/d_B$: it is the maximally mixed state up to a
+deficit that falls as the ratio of the dimensions. For two systems of the tower, with
+$\log d=S$, the condition $d_A\le d_B$ is $f_A=S_A/(S_A+S_B)\le\tfrac12$, and the deficit is
+$\tfrac12e^{S_A-S_B}$. \tier{L} for the theorem; \tier{P} for the equivalence.
+\end{proposition}
+
+\noindent This is the statement with which~\cite{ART9} says that the larger system fixes the state
+of the observed one: the system that holds less than half keeps no state of its own, and what it
+was is held in its correlations with the larger. The condition of Page is the threshold $\tfrac12$
+of the record, so the three statements have one direction and divide the question. Page gives which
+system is fixed, the one below the half. Proposition~\ref{prop:fragment} gives when: a mode of the
+smaller reaches the maximally mixed state in its time of record $\tau_A$, its entropy being
+$0.625$ at $\tau_A$ and $0.693=\log2$ at $2\tau_A$ (results PG1--PG3). And the lifetime of Di\'osi
+and Penrose is the time of a system taken alone, $\tau=\pi\Mpcf/S(\sigma^*)$
+(Proposition~\ref{prop:level}): it is the case in which the two branches of a body are themselves
+the two systems, and the bits that distinguish them, $\Delta S$, are the whole record. For levels
+$3$ and $4$ the deficit is $1.3\times10^{-4}$; for $3$ and $5$, $2\times10^{-10}$. The bridge carries the ratio of the two clocks, and it is the square of the
+ratio~\eqref{eq:pair} of the times of record, as the area of a level is the square of its radius.
+The relation is asymmetric and without loss, $T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_1)=1$. What makes
+an outcome definite is then a threshold in a physical quantity, the fraction $\tfrac12$ of the
+record, the same for every observer, and the environment is specified: its fragments are the modes
+of matter of a level, which are its bits (Imported statement~\ref{imp:weld}), and the record is the
+bridge (Imported statement~\ref{imp:bridge}). These are K3 and K7. That the spins of the model are
+the modes of the tower is the identification of~\cite{CW6}, \tier{R}.
+
+\subsection{No heating}\label{ssec:noheat}
+The radiation searched for in~\cite{Don21} comes from the heating that a stochastic term produces.
+The object has no such term: the passage between levels is a group in which a round trip is the
+identity (Imported statement~\ref{imp:bridge}), the projection that places the observer is built
+from an isometry (Imported statement~\ref{imp:observer}), the energy per bit is the same at every
+level, the temperature $T$ of Imported statement~\ref{imp:tower}, and in vacuum the Clausius relation gives
+$\delta S=0$~\cite{ART9}. None of these admits a term of heating \tier{P}; that the object therefore
+predicts none of the radiation excluded in~\cite{Don21} is \tier{R}. It shares with
+Penrose~\cite{Pen26} the absence of heating, and reaches it through the record: in~\cite{CW6} the
+microstate keeps the modulus $\tfrac12$ at every level (Imported statement~\ref{imp:modulus}). This is
+K5.
+
+\subsection{No excess and no loss}\label{ssec:noexcess}
+The objections of \S\ref{ssec:holo} bear on the structure on which the scale was built. The extra
+direction of the object is the scale: one coordinate $\sigma$,
+whose points are the levels, each with a finite count, the logarithm of the dimension of its space
+of states~\cite{ART9}, and whose excitations are the Kaluza--Klein modes of the throat,
+which~\cite{ART9} contrasts with measured candidates.
+
+\begin{proposition}\label{prop:bulk}
+For every real $\sigma_0$ and every integer $k\ge0$,
+\begin{equation}\label{eq:bulk}
+  \sum_{j=0}^{k}S(\sigma_0+j)=S(\sigma_0+k+2)-S(\sigma_0+1).
+\end{equation}
+\tier{P}
+\end{proposition}
+\begin{proof}
+$\golden^2=\golden+1$ gives $S(\sigma)=S(\sigma+2)-S(\sigma+1)$ for every $\sigma$, and the sum
+telescopes (result H1).
+\end{proof}
+
+\noindent The bits of all the levels from $\sigma_0$ up to $\sigma_0+k$, the bulk below a level,
+are fewer than the count by area of the level $\sigma_0+k+2$, by $S(\sigma_0+1)$: the bulk does not
+exceed a boundary, and by the weld (Imported statement~\ref{imp:weld}) bulk, horizon and observer
+count one number. From $\sigma_0=0$ the accumulated modes of matter are $3,8,16,29,50,84,140$ up to
+the level $6$, those whose back-reaction~\cite{CW6} computes. That this count is the functional
+freedom that Penrose counts is a reading \tier{R}.
+
+\begin{proposition}\label{prop:converge}
+On the throat, $R_{AB}t^At^B=4$ for every unit timelike vector $t$ and $R_{AB}k^Ak^B=0$ for every
+null vector $k$. Its curvature is constant, $R_{ABCD}=-(g_{AC}g_{BD}-g_{AD}g_{BC})$, so that
+$R_{ABCD}R^{ABCD}=40$; and a null geodesic that falls along the scale reaches the centre, where the
+rings have no length, in a finite affine parameter, while the centre lies at an infinite proper
+distance. \tier{P}
+\end{proposition}
+\begin{proof}
+$R_{AB}=-4g_{AB}$ (Imported statement~\ref{imp:sat}) and $g_{AB}t^At^B=-1$, $g_{AB}k^Ak^B=0$. With
+$w=-\sigma\log\golden$ the metric is $dw^2+e^{-2w}(-dt^2+d\mathbf x^2)$ and the centre is $w\to\infty$;
+a radial null geodesic of energy $E$ has $dw/d\lambda=E\,e^{w}$, so it reaches the centre at
+$\lambda=\int_0^\infty e^{-w}dw/E=1/E$, while $\int_0^\infty dw$ diverges. The Ricci and Riemann
+tensors of the metric are checked symbolically (results H2 and H3).
+\end{proof}
+
+\noindent The premise of the singularity theorem therefore holds on the throat, and light that
+falls along the scale reaches its centre in a finite affine parameter, where the rings shrink to no
+length and the metric degenerates, while the curvature stays constant. The throat thus collapses
+towards its centre, and that centre, at constant curvature, is the end of the metric description:
+like the superpoint, an object without metric (Imported statement~\ref{imp:sat}). What reaches the
+centre is the accumulated count. The levels are fixed by closed identities with no
+free data (Imported statement~\ref{imp:tower}); what
+grows is the count $S(\sigma)$, with a phase that never closes; the passage between levels is a group
+in which a round trip is the identity (Proposition~\ref{prop:bridge}); and the state is one
+(Imported statement~\ref{imp:modulus}). No information is lost in the collapse; that its centre is
+the string, which grows with the bits it accumulates, is a reading \tier{R}. Read with (F8), the patch
+of the level $0$ is the throat turned by the rotation, which changes the sign of the constant and
+keeps its size; the two sizes, $\Lambda(0)=3/G_N$ and $|\Lambda_5|=d(d-1)/2$, agree only in four
+dimensions (Imported statement~\ref{imp:sat}, result D7), and that they must agree is the reading
+(F8), \tier{R}. And the energy of Penrose is the entropy of an area at the temperature of a
+horizon (Proposition~\ref{prop:clausius}): the scale of the reduction is holographic, without the
+excess that Penrose objects to.
+
+\subsection{What records a body}\label{ssec:records}
+Table~\ref{tab:records} gives, for a ball of silica of radius $1~\mu$m in a superposition of
+separation $2~\mu$m, the times of the processes that could record its placement (results R5 and R8 of the script). The uniform field of the Earth does not record: the difference
+$mgd$ between the branches is the phase of~\eqref{eq:phase}, which the falling frame removes, and
+atoms separated by $54$~cm keep their interference for one second~\cite{Kov15}, where $\pi\hbar/mgd$
+would be $4\times10^{-10}$~s. Scattered photons record, as~\cite{ART9} takes them to: they are the
+fragments of the environment that carry the record of an everyday object~\cite{RZ10}.
+In~\cite{CW6} the bridges carry the gauge representations of the fields they join and are
+entanglement, not asymptotic states; the record by photons is then the bridge of Imported
+statement~\ref{imp:bridge} in the representation $U(1)$, the entanglement of the photons, as
+fragments, with the body; that union is a reading \tier{R}. The Earth
+records through the body's own internal clocks: in a vertical superposition the coupling of
+\S\ref{ssec:rates} gives the two branches the relative phase
+$E_{\mathrm{int}}\,g\,\Delta x\,t/\hbar c^2$~\cite{PZCB15}, the term $gtz$ of~\eqref{eq:clockphase}
+with the internal energy $E_{\mathrm{int}}$ in place of $mc^2$ (result D3), and that phase differs
+from one internal state to another, so that the clocks of \S\ref{ssec:clock} are themselves the
+fragments. In a Newtonian treatment the centre of mass
+separates exactly from the internal modes (result R6.4), so this record exists only through the
+dilation of time. The thermal bath of the horizon of the observer, at
+$T_{\mathrm{GH}}=2.2\times10^{-30}$~K, records nothing on any time of interest.
+
+\begin{table}[ht]\centering
+\caption{Times for a ball of silica of radius $1~\mu$m, separation $2~\mu$m. \tier{N}; the rates are
+\eqref{eq:bb} and \eqref{eq:pik}.}\label{tab:records}
+\begin{tabular}{lll}
+\toprule
+Process & Time & Source\\
+\midrule
+Lifetime \eqref{eq:tau}, branches at contact & $0.084$~s & \eqref{eq:ball}\\
+Lifetime \eqref{eq:tau}, widely separated branches & $0.049$~s & \eqref{eq:ball}\\
+Thermal photons, $300$~K & $6.4\times10^{-12}$~s & \eqref{eq:bb}\\
+Cosmic background, $2.725$~K & $1.5\times10^{7}$~s & \eqref{eq:bb}\\
+Time dilation, vertical, $300$~K & $1.8\times10^{2}$~s & \eqref{eq:pik}\\
+Time dilation, vertical, $4$~K & $1.4\times10^{4}$~s & \eqref{eq:pik}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The contrast}\label{ssec:contrast}
+For that ball, $\Delta S=6\times10^{-19}$ bits: far below half a cell, so by
+Proposition~\ref{prop:halfcell} its difference of placements lies below the half cell from which a
+difference is a level, and on the object its placement becomes definite when a larger system has recorded it (\S\ref{ssec:pair},
+\S\ref{ssec:records}). The estimate~\eqref{eq:tauP} and the object then differ for an isolated body.
+Cooled to $4$~K in vacuum, the estimate gives a reduction within $0.05$ to $0.08$~s; the object gives
+a record by the dilation of time in about $10^{4}$~s for a vertical superposition, and by the cosmic
+background in about $10^{7}$~s for a horizontal one. At room temperature both are hidden behind the
+thermal photons. The regime that separates them is the one sought by the experiments on
+superpositions of large masses~\cite{HPF19,Bos17}; in the second kind, the entanglement that gravity
+would create between two masses is, on the object, a bridge between two bodies. This is K8.
+
+\subsection{The criteria, one by one}\label{ssec:table}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{8.6cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Criterion & What the object gives & Where; tier\\
+\midrule
+\endhead
+K1 equivalence in superposition & The phase of the two descriptions is the clock of the mass; the two frames are two orbits of one group on one state, each counting positive frequencies in its own proper time and reading the state at its own temperature, $2\pi T_a=H/\chi$; the boost is the flow of the levels; $\EG$ is the field energy of the difference of the temperatures of the two placements & \S\ref{ssec:clock}, \S\ref{ssec:clausius}; \tier{P}, \tier{L}, \tier{R}\\
+K2 a time with its law & $\tau=\pi\hbar/\EG$, reached only at equal weights; $\EG=\hbar\sqrt{F_t}$ & \S\ref{ssec:time}; \tier{P}\\
+K3 objectivity without a conscious observer & The threshold $\tfrac12$ of the record; the larger of two systems fixes the smaller first & \S\ref{ssec:pair}; \tier{P}, \tier{N}, \tier{R}\\
+K4 finiteness & A difference of placements is a level from half a cell, $\pi/2$ bits, on; the horizon of a mass has a level from $7.69~\mu$g & \S\ref{ssec:halfcell}; \tier{P}\\
+K5 no heating & A group of bridges, an isometry, a constant energy per bit & \S\ref{ssec:noheat}; \tier{P}, \tier{R}\\
+K6 scale & The clock-level $\sigma^*=\sigma_m-\tfrac12\sigma_R+4.6032$ and $S(\sigma^*)\tau=\pi\Mpcf$: the scale of the accumulation, with no length added & \S\ref{ssec:level}; \tier{P}, \tier{N}\\
+K7 the environment defined & Fragments are modes, modes are bits, the record is the bridge; $\tau_F=\tau_D/\sqrt{2f}$ for every $f$ & \S\ref{ssec:pair}, \S\ref{ssec:records}; \tier{P}, \tier{N}\\
+K8 contrast & An isolated ball of $1~\mu$m at $4$~K: $0.05$--$0.08$~s against $10^{4}$--$10^{7}$~s & \S\ref{ssec:contrast}; \tier{N}\\
+\bottomrule
+\end{longtable}
+
+% =====================================================================================
+\section{Discussion}\label{sec:discussion}
+% =====================================================================================
+
+\subsection{What is proved and what is read}\label{ssec:proved}
+The identities of \S\ref{ssec:clock}--\S\ref{ssec:noexcess} are proved, and their numbers reproduced by
+the script. Three steps are readings. That the single state of the tower answers the superposition
+of vacua (K1) rests on the identification of the boost with the flow of the levels in~\cite{CW6};
+the step from the two frames to one state, positive frequencies counted along each orbit and the
+state thermal along it, is proved or taken from the literature (results E2 and E4,
+\cite{BW76,NPT96,DL97}).
+That the modes of the tower are the spins of the record model (K3, K7) is the identification
+of~\cite{CW6}. And that below half a cell a body's placement becomes definite by a record in a
+larger system is what the object contains: the projection that places the observer and the threshold
+of its record. Penrose's non-linear modification of $U$ answers the superposition of states built on
+different vacua (\S\ref{ssec:equiv}); since the object places the observer without the choice of a
+vacuum, that non-linearity no longer applies, and the contrast of \S\ref{ssec:contrast} decides
+between the two routes. Two imported readings are given with their statements (Imported
+statement~\ref{imp:units}): the identification of $G_N$ with the modulus, on which the unit of the
+clock-level rests, and the reading of each level as a de~Sitter patch, axiom (F8), on which
+Proposition~\ref{prop:clausius} rests through $T_{\mathrm{GH}}(\sigma_R)$ and \S\ref{ssec:noexcess}
+through the agreement in four dimensions. One is stated with Proposition~\ref{prop:Etemp}: that the energy of Penrose is the energy of the
+difference of the temperatures of held observers. Two more are stated
+with \S\ref{ssec:noexcess}: that the count of bits is the functional freedom of Penrose, and that
+the centre of the throat is the string. Decoherence explains that the record becomes objective, not that there
+is a single outcome~\cite{Sch05}; the theory gives the threshold, the system that is fixed and the
+time in which it is fixed, and shares that limit.
+
+\subsection{What this article closes and what it leaves}\label{ssec:closes}
+In~\cite{ART9} the relation between observation and the collapse of the wave function was abduced as
+a relation of scale between two quantum systems and left for future work. That abduction is
+developed here: which system is fixed (Proposition~\ref{prop:page}), when
+(Proposition~\ref{prop:fragment}), and the time of a system taken alone, with its constant
+(Propositions~\ref{prop:orth} and~\ref{prop:level}). Three questions that~\cite{ART9} leaves open
+are not addressed. The first is the number of cells accumulated, the ratio between the Planck mass
+and the mass $M$ that one bit of matter carries, $\log_\golden(M_{\mathrm{Pl}}/M)=93.737$. The scale of the
+reduction depends on that number: it is the first term of the shift $101.78$ by which the level of a
+body is read as an energy (\S\ref{ssec:level}). It takes the number from the measured values and
+does not derive it. The second is which kinds of matter and energy the accumulation of the levels
+generates. The third is whether the back-reaction of the accumulated modes, which deepens the local
+$|\Lambda|$ of the throat~\cite{CW6}, changes the agreement $\Lambda(0)=|\Lambda_5|$.
+
+\subsection{What remains open in the theory}
+Five points are open. The clock-level uses the area law for the mass of a body,
+which~\cite{CW6,ART9} use only for horizons; the matter of a body they count by its modes,
+$N(m)=m/M$ (\S\ref{ssec:halfcell}). The two counts are different numbers: with $S_{\mathrm{BH}}$
+of~\eqref{eq:clausius},
+\begin{equation}\label{eq:counts}
+  \frac{N(m)}{S_{\mathrm{BH}}(m)}=\frac{m_\times}{m},\qquad
+  m_\times=\frac{m_P^2}{4\pi M}=6.7\times10^{10}~\mathrm{kg},
+\end{equation}
+so that they agree at one mass, which is neither of the two of Proposition~\ref{prop:halfcell}; for
+the ball of $1~\mu$m the count by modes is the larger by $7\times10^{24}$, and for the Earth the
+smaller by $10^{-14}$ (result D1). The mass at which they agree is
+$m_\times=m_P\,(M_{\mathrm{Pl}}/M)/4\pi$, so the relation between the two counts is the number of
+cells of \S\ref{ssec:closes}, the one open number of~\cite{CW6,ART9}, and not a second one (result D4).
+Proposition~\ref{prop:clausius} uses the count by area; which of the two is the matter of a body
+for the reduction is not derived here. The rate~\eqref{eq:pik} is taken from the
+literature and has not been written in the terms of the tower, where the internal clocks would be
+fragments in the sense of Imported statement~\ref{imp:observer}.
+
+Penrose's expression holds for stationary states only (\S\ref{ssec:lifetime}).
+Proposition~\ref{prop:orth} takes two branches of definite energy, and the levels are of that kind:
+in~\cite{ART9} they are the eigenstates of the scale operator,
+$H|\sigma\rangle=m_0\golden^{\sigma}|\sigma\rangle$, whose eigenvalue is the rate
+$\varepsilon(\sigma)$ of the clock of the level up to the constant $m_0$, left free there. For a body
+at or above the half cell, whose difference of placements is a level
+(Proposition~\ref{prop:halfcell}), that its two placements are stationary in that sense is not shown.
+The generator with respect to which they would be stationary is common to the observers held at rest in
+one patch, at every radius: all follow orbits of its boost, with proper times $\chi t$
+(\S\ref{ssec:clock}), so a state stationary for that boost is stationary for each of them. The observer
+that falls freely through the laboratory follows the boost of another patch, conjugate to the first by
+an isometry, $gB_\gamma g^{-1}$~\cite{ART9}, and on the finite space of a level two generators of equal
+spectrum are conjugate by a unitary~\cite{ART9}, which carries a state stationary for one generator to a state stationary for the other.
+
+The two realities of Penrose answer to the simultaneity of observers in relative motion
+(\S\ref{ssec:lifetime}). In~\cite{ART9} the level of a diamond (Imported
+statement~\ref{imp:units}) depends only on its proper time: the diamond of an interval of proper time
+$2\tau_\diamond$ of a geodesic has the level $\sigma$ if and only if
+\begin{equation}\label{eq:diamond}
+  \tau_\diamond(\sigma)=R_{\mathrm{dS}}\,\operatorname{artanh}\golden^{(\sigma-\sigma_{\mathrm{obs}})/2},
+  \qquad\sigma<\sigma_{\mathrm{obs}},
+\end{equation}
+with $\sigma_{\mathrm{obs}}=583.79$ the level of the observer and $R_{\mathrm{dS}}$ the radius of its
+patch. Two geodesic observers in relative motion therefore give the same level to their diamonds of
+equal proper time, and their Hamiltonians are conjugate by a unitary, $H'=UHU^{\dagger}$. That is
+shown there for empty diamonds; those that contain localised excitations, which is the case of a body
+in superposition, are not claimed, and whether the record of \S\ref{ssec:pair} is the same for both
+observers is open. The observers held at rest in one patch share its surfaces of simultaneity, the
+slices of constant static time to which their velocities are orthogonal (result E6), while their
+temperatures differ by the factor $\chi$ (\S\ref{ssec:clock}); the disagreement on simultaneity on
+which Penrose separates the two realities arises between patches, that is, between observers in
+relative motion, and it is there that this point stays open.
+
+The cosmology of Penrose requires that the evaporation of black holes lose information~\cite{Pen14b},
+and the object loses none (\S\ref{ssec:noexcess}). In~\cite{ART9}, where wormholes, black holes and
+baby universes meet, Hawking read the branching of baby universes as a loss of information and later
+argued that it does not occur~\cite{Haw88,Haw05}, and the bottom of the throat has the form of a
+traversable wormhole, not that of a black hole. Whether that relation answers the loss that Penrose
+requires is not developed here.
+
+% =====================================================================================
+\section{Conclusions}\label{sec:conclusions}
+% =====================================================================================
+Penrose's argument begins where the relation between mass and frequency begins: every mass is a
+clock, $\nu=mc^2/h$. When the source of a field is in a superposition of two placements, the
+description in which gravity is a force and the one in which it is absent differ by a phase that
+grows as $t^3$, and they cannot be made to agree without superposing states built on different
+vacua. From that conflict he estimated a lifetime $\tau\approx\hbar/\EG$ and left open the theory in
+which it would be exact. This article built the theory of the scale of that lifetime on one object:
+the vacuum as a geometry of tensor type represented via a throat that accumulates localised
+information of the vacuum itself, read in levels whose entropy, $S(\sigma)=\pi\golden^{\sigma}$,
+counts the bits accumulated, and whose localised accumulations, the observers-particles, have mass
+and keep time. The eight criteria of \S\ref{sec:criteria} are met with what the object contains and no
+parameter fitted to that end, three of them through the readings stated in \S\ref{ssec:proved}.
+
+The lifetime acquires a law. The phase that separates the two descriptions is the clock of the mass
+read in two times (Proposition~\ref{prop:phase}); the two frames read one state along two orbits,
+each at its own temperature, and on the tower the passage between the two readings is the flow of the
+levels of one spacetime. The time has its constant, $\tau=\pi\hbar/\EG$,
+reached only at equal weights, with $\EG=\hbar\sqrt{F_t}$ (Proposition~\ref{prop:orth}). The energy of
+Penrose is an entropy at a temperature, $\EG=\tfrac35\,T_{\mathrm{GH}}(\sigma_R)\,S(\sigma_m)$
+(Proposition~\ref{prop:clausius}), and the field energy of the difference between the temperatures
+that the two placements give to held observers (Proposition~\ref{prop:Etemp}), so that the time of Di\'osi and Penrose and the time of a level are
+one law, each the inverse of an information. A body keeps time as one level, its clock-level
+$\sigma^*=\sigma_m-\tfrac12\sigma_R+4.6032$, where $S(\sigma^*)\,\tau=\pi\Mpcf$
+(Proposition~\ref{prop:level}): the scale is fixed with no length added.
+
+The same accumulation keeps the law finite and fixes what enters it. A difference of placements is a
+level of the tower above its saturation if and only if $\Delta S\ge\pi/2$
+(Proposition~\ref{prop:halfcell}): the cut is the half cell at which the area law saturates, not a
+length chosen for the purpose. A body enters the scale through the two quantities of confinement, its
+size as the temperature of its level, the colour gap of that level divided by
+$2\pi^2/\sqrt{\Mpcf}=2.397$, and its matter as the mass that one bit of matter carries, the constituent mass
+(\S\ref{ssec:halfcell}).
+
+Below the half cell, the placement of a body becomes definite by a record in a larger system
+(Propositions~\ref{prop:fragment}, \ref{prop:page} and~\ref{prop:level}; \S\ref{ssec:closes}). A
+fragment that holds the fraction $f$ of the environment acquires the Fisher information of the record,
+$F_K=4(1-|r_K|^2)$, in $\tau_F=\tau_D/\sqrt{2f}$~\cite{Kie26}, so that from the decoherence time the
+environment holds the record redundantly, in $\lfloor2(t/\tau_D)^2\rfloor$ disjoint fragments, two
+halves at $\tau_D$. The threshold $\tfrac12$ is therefore the same for every observer, whatever the
+couplings of its fragment, and it is the $\tfrac12$ of the modulus: at the bound $F=4$ the
+Cram\'er--Rao inequality leaves the deviation $\tfrac12$, as the Fisher information of two branches is
+greatest at equal weights (Proposition~\ref{prop:orth}). Of two consecutive levels, fragments
+$1/\golden$ and $1/\golden^2$ of the level that joins them, the larger holds the record at $\tau_D$ and
+the smaller after it: the larger fixes the smaller. Each bit is accumulated at the same temperature,
+$1/\Mpcf$, at every level, so the record brings no spontaneous heating (\S\ref{ssec:noheat}). For a ball of silica of
+radius $1~\mu$m isolated at $4$~K, the estimate gives a reduction within $0.05$ to $0.08$~s and the
+object a record in $10^{4}$ to $10^{7}$~s (\S\ref{ssec:contrast}).
+
+Penrose proposes that unitary evolution is an approximation to a yet-undiscovered non-linear theory,
+of which the reduction would be another approximation. Since our theory dissolves the problem of the
+choice of a vacuum, that non-linearity no longer applies. The object reaches a definite outcome
+through the projection that places the observer and the threshold of its record
+(\S\ref{ssec:proved}), and the contrast of \S\ref{ssec:contrast} decides between that route and his.
+To the gap he identified it gives the scale of the reduction: the constant of its time, the level at
+which a body keeps time and the half cell from which a difference of placements is a level, all of
+them quantities of one accumulation of information of the vacuum, in which the lifetime of a
+superposition is the period of one level. What remains open, the single outcome included, is stated
+in \S\ref{sec:discussion}.
+
+\section*{Uses of generative artificial intelligence}
+
+Generative AI tools were used by the authors as assistants in the following parts of the
+preparation of this work: drafting and editing the English prose; bibliographic search and
+cross-checking of references; assistance in writing and debugging the numerical and symbolic
+verification script (numpy/scipy/sympy); and organisation of the \LaTeX{} source. All mathematical
+results, definitions, proofs and physical readings are the authors' own, and the entire manuscript
+has been extensively reviewed and corrected by the human authors. Every number of the article is
+reproduced by the script of \S\ref{ssec:repro}, which records each result and checks it numerically
+or symbolically, independently of how it was produced. The authors take full responsibility for the
+accuracy, originality, and integrity of the manuscript.
+
+\begin{thebibliography}{99}\small
+\bibitem{ART9} J.~A.~Gonz\'alez Garc\'ia \emph{et al.}, \emph{One object instead of a choice of vacuum to put the observer in de~Sitter space}, in preparation (2026).
+\bibitem{AMPS13} A.~Almheiri, D.~Marolf, J.~Polchinski and J.~Sully, \emph{Black holes: complementarity or firewalls?}, JHEP \textbf{02} (2013) 062, arXiv:1207.3123.
+\bibitem{Ban20} T.~Banks, \emph{Holographic space-time and quantum information}, Front.\ Phys.\ \textbf{8} (2020) 111, doi:10.3389/fphy.2020.00111, arXiv:2001.08205.
+\bibitem{BC94} S.~L.~Braunstein and C.~M.~Caves, \emph{Statistical distance and the geometry of quantum states}, Phys.\ Rev.\ Lett.\ \textbf{72} (1994) 3439.
+\bibitem{Bos17} S.~Bose \emph{et al.}, \emph{Spin entanglement witness for quantum gravity}, Phys.\ Rev.\ Lett.\ \textbf{119} (2017) 240401; C.~Marletto and V.~Vedral, \emph{Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity}, Phys.\ Rev.\ Lett.\ \textbf{119} (2017) 240402.
+\bibitem{BD82} N.~D.~Birrell and P.~C.~W.~Davies, \emph{Quantum Fields in Curved Space}, Cambridge University Press, Cambridge (1982).
+\bibitem{BW76} J.~J.~Bisognano and E.~H.~Wichmann, \emph{On the duality condition for quantum fields}, J.\ Math.\ Phys.\ \textbf{17} (1976) 303.
+\bibitem{COW75} R.~Colella, A.~W.~Overhauser and S.~A.~Werner, \emph{Observation of gravitationally induced quantum interference}, Phys.\ Rev.\ Lett.\ \textbf{34} (1975) 1472.
+\bibitem{CW6} J.~A.~Gonz\'alez Garc\'ia, V.~M.~Gonz\'alez Garc\'ia, L.~M.~Garc\'ia Ord\'o\~nez and I.~M.~Dressler P\'erez, \emph{The Crystalline Worldsheet: a string theoretical framework based on $\mathbb F_1$, for the de~Sitter observer problem}, preprint, Zenodo (2026), doi:10.5281/zenodo.21343602.
+\bibitem{DL97} S.~Deser and O.~Levin, \emph{Accelerated detectors and temperature in (anti-) de~Sitter spaces}, Class.\ Quantum Grav.\ \textbf{14} (1997) L163, arXiv:gr-qc/9706018.
+\bibitem{dB25} L.~de~Broglie, \emph{Recherches sur la th\'eorie des quanta}, Annales de Physique \textbf{10} (3) (1925) 22--128.
+\bibitem{Dio87} L.~Di\'osi, \emph{A universal master equation for the gravitational violation of quantum mechanics}, Phys.\ Lett.\ A \textbf{120} (1987) 377.
+\bibitem{Dio89} L.~Di\'osi, \emph{Models for universal reduction of macroscopic quantum fluctuations}, Phys.\ Rev.\ A \textbf{40} (1989) 1165, doi:10.1103/PhysRevA.40.1165.
+\bibitem{Don21} S.~Donadi, K.~Piscicchia, C.~Curceanu, L.~Di\'osi, M.~Laubenstein and A.~Bassi, \emph{Underground test of gravity-related wave function collapse}, Nature Phys.\ \textbf{17} (2021) 74--78, doi:10.1038/s41567-020-1008-4.
+\bibitem{FFF16} R.~Penrose, \emph{Fashion, Faith, and Fantasy in the New Physics of the Universe}, Princeton University Press, Princeton (2016).
+\bibitem{GB22} F.~Giacomini and \v{C}.~Brukner, \emph{Quantum superposition of spacetimes obeys Einstein's equivalence principle}, AVS Quantum Sci.\ \textbf{4} (2022) 015601, doi:10.1116/5.0070018.
+\bibitem{GH77} G.~W.~Gibbons and S.~W.~Hawking, \emph{Cosmological event horizons, thermodynamics, and particle creation}, Phys.\ Rev.\ D \textbf{15} (1977) 2738.
+\bibitem{HPF19} R.~Howl, R.~Penrose and I.~Fuentes, \emph{Exploring the unification of quantum theory and general relativity with a Bose--Einstein condensate}, New J.\ Phys.\ \textbf{21} (2019) 043047, doi:10.1088/1367-2630/ab104a.
+\bibitem{Haw88} S.~W.~Hawking, \emph{Wormholes in spacetime}, Phys.\ Rev.\ D \textbf{37} (1988) 904, doi:10.1103/PhysRevD.37.904.
+\bibitem{Haw05} S.~W.~Hawking, \emph{Information loss in black holes}, Phys.\ Rev.\ D \textbf{72} (2005) 084013, doi:10.1103/PhysRevD.72.084013.
+\bibitem{Jac95} T.~Jacobson, \emph{Thermodynamics of spacetime: the Einstein equation of state}, Phys.\ Rev.\ Lett.\ \textbf{75} (1995) 1260.
+\bibitem{JZ85} E.~Joos and H.~D.~Zeh, \emph{The emergence of classical properties through interaction with the environment}, Z.\ Phys.\ B \textbf{59} (1985) 223.
+\bibitem{Kie26} A.~Kiely, D.~A.~Chisholm, A.~Touil, S.~Deffner, G.~T.~Landi and S.~Campbell, \emph{Metrological approach to the emergence of classical objectivity}, Phys.\ Rev.\ A \textbf{113} (2026) 022403, doi:10.1103/hn78-7xx3.
+\bibitem{KR24} M.~Kr\'atk\'y and J.~Read, \emph{On functional freedom and Penrose's critiques of string theory}, Philosophy of Physics \textbf{2}(1) (2024), arXiv:2509.21515.
+\bibitem{KS00} I.~R.~Klebanov and M.~J.~Strassler, \emph{Supergravity and a confining gauge theory: duality cascades and $\chi$SB-resolution of naked singularities}, JHEP \textbf{08} (2000) 052.
+\bibitem{Kov15} T.~Kovachy \emph{et al.}, \emph{Quantum superposition at the half-metre scale}, Nature \textbf{528} (2015) 530--533, doi:10.1038/nature16155.
+\bibitem{Lan13} S.-Y.~Lan, P.-C.~Kuan, B.~Estey, D.~English, J.~M.~Brown, M.~A.~Hohensee and H.~M\"uller, \emph{A clock directly linking time to a particle's mass}, Science \textbf{339} (2013) 554--557, doi:10.1126/science.1230767.
+\bibitem{Mal98} J.~M.~Maldacena, \emph{The large $N$ limit of superconformal field theories and supergravity}, Adv.\ Theor.\ Math.\ Phys.\ \textbf{2} (1998) 231--252, doi:10.4310/ATMP.1998.v2.n2.a1.
+\bibitem{MAQRO} R.~Kaltenbaek \emph{et al.}, \emph{Macroscopic quantum resonators (MAQRO)}, Exp.\ Astron.\ \textbf{34} (2012) 123, arXiv:1201.4756.
+\bibitem{ML98} N.~Margolus and L.~B.~Levitin, \emph{The maximum speed of dynamical evolution}, Physica D \textbf{120} (1998) 188.
+\bibitem{MS13} J.~Maldacena and L.~Susskind, \emph{Cool horizons for entangled black holes}, Fortschr.\ Phys.\ \textbf{61} (2013) 781.
+\bibitem{MT45} L.~Mandelstam and I.~Tamm, \emph{The uncertainty relation between energy and time in non-relativistic quantum mechanics}, J.\ Phys.\ (USSR) \textbf{9} (1945) 249.
+\bibitem{NPT96} H.~Narnhofer, I.~Peter and W.~Thirring, \emph{How hot is the de~Sitter space?}, Int.\ J.\ Mod.\ Phys.\ B \textbf{10} (1996) 1507.
+\bibitem{Pag93} D.~N.~Page, \emph{Average entropy of a subsystem}, Phys.\ Rev.\ Lett.\ \textbf{71} (1993) 1291--1294, arXiv:gr-qc/9305007.
+\bibitem{Pen96} R.~Penrose, \emph{On gravity's role in quantum state reduction}, Gen.\ Rel.\ Grav.\ \textbf{28} (1996) 581--600, doi:10.1007/BF02105068.
+\bibitem{Pen14} R.~Penrose, \emph{On the gravitization of quantum mechanics 1: quantum state reduction}, Found.\ Phys.\ \textbf{44} (2014) 557--575, doi:10.1007/s10701-013-9770-0.
+\bibitem{Pen14b} R.~Penrose, \emph{On the gravitization of quantum mechanics 2: conformal cyclic cosmology}, Found.\ Phys.\ \textbf{44} (2014) 873--890, doi:10.1007/s10701-013-9763-z.
+\bibitem{Pen03} R.~Penrose, \emph{On the instability of extra space dimensions}, in G.~W.~Gibbons, E.~P.~S.~Shellard and S.~J.~Rankin (eds.), \emph{The Future of Theoretical Physics and Cosmology}, Cambridge University Press (2003).
+\bibitem{Pen26} R.~Penrose, \emph{On the curiously retro-causal effects of quantum state reduction in quantum reality}, J.\ Phys.: Conf.\ Ser.\ \textbf{3189} (2026) 012003, doi:10.1088/1742-6596/3189/1/012003.
+\bibitem{PZCB15} I.~Pikovski, M.~Zych, F.~Costa and \v{C}.~Brukner, \emph{Universal decoherence due to gravitational time dilation}, Nature Phys.\ \textbf{11} (2015) 668--672, doi:10.1038/nphys3366.
+\bibitem{RR04} R.~Penrose, \emph{The Road to Reality: A Complete Guide to the Laws of the Universe}, Jonathan Cape, London (2004).
+\bibitem{RS99} L.~Randall and R.~Sundrum, \emph{Large mass hierarchy from a small extra dimension}, Phys.\ Rev.\ Lett.\ \textbf{83} (1999) 3370.
+\bibitem{RZ10} C.~J.~Riedel and W.~H.~Zurek, \emph{Quantum Darwinism in an everyday environment: huge redundancy in scattered photons}, Phys.\ Rev.\ Lett.\ \textbf{105} (2010) 020404.
+\bibitem{Sch05} M.~Schlosshauer, \emph{Decoherence, the measurement problem, and interpretations of quantum mechanics}, Rev.\ Mod.\ Phys.\ \textbf{76} (2005) 1267--1305, doi:10.1103/RevModPhys.76.1267.
+\bibitem{SSS19} P.~Saad, S.~H.~Shenker and D.~Stanford, \emph{JT gravity as a matrix integral}, arXiv:1903.11115 (2019).
+\bibitem{SW98} L.~Susskind and E.~Witten, \emph{The holographic bound in anti-de~Sitter space}, arXiv:hep-th/9805114 (1998).
+\bibitem{TE30} R.~C.~Tolman and P.~Ehrenfest, \emph{Temperature equilibrium in a static gravitational field}, Phys.\ Rev.\ \textbf{36} (1930) 1791.
+\bibitem{Unr76} W.~G.~Unruh, \emph{Notes on black-hole evaporation}, Phys.\ Rev.\ D \textbf{14} (1976) 870.
+\bibitem{Zur09} W.~H.~Zurek, \emph{Quantum Darwinism}, Nature Phys.\ \textbf{5} (2009) 181, doi:10.1038/nphys1202.
+\end{thebibliography}
+
+\end{document}
