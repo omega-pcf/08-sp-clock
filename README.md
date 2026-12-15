@@ -42,8 +42,7 @@ González García, J. A., García Ordóñez, L. M., González García, V. M., & 
 
 - **`main.tex`**: the manuscript, received as `penrose_clock_level.tex` and placed at the family build path; the `amsart`/biblatex conversion is recorded in [`MRG-001`](docs/reports/20261214_MRG-001_class_and_bibliography_conversion_plan.md) and the scaffold in [`SCF-001`](docs/reports/20261214_SCF-001_scaffold_and_gate_status.md).
 - **`tests/`**: the verification suite — 13 claim modules plus the contract test, one test per result the manuscript cites, ported from the delivered script (its formulas live once in `tests/src/spclock/harness.py`, and the script itself is retired with the port); the module → manuscript-site table is in [`tests/README.md`](tests/README.md).
-- **`puente_twistor.py`**, **`handoff_newton_dS.py`**: the twistor-bridge and Newton-dS handoff checks (T1–T10, H1–H10).
-- **`Handoff — Twistores, holografía y la quinta dirección.md`**: the handoff note that accompanies the twistor material.
+- **`puente_twistor.py`**, **`handoff_newton_dS.py`**: the twistor-bridge and Newton-dS checks (T1–T10, H1–H10).
 
 ### Build and metadata pipeline
 
