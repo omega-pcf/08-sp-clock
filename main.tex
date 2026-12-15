@@ -23,29 +23,66 @@
 \newcommand{\golden}{\varphi}
 \newcommand{\Mpcf}{M_{\mathrm{PCF}}}
 \newcommand{\epsz}{\varepsilon_0}
-\newcommand{\tier}[1]{\textsf{[#1]}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\EG}{E_G}
-% THE TEST ANCHOR (docs/witness-contract.md §6.1 and §6.5): the name of the
-% test of this suite that checks the number a result is cited for, carried by
-% the parenthetical that names the identifier, as a \testref call. The
-% argument is written with \_ so the macro can allow line breaks; \tierids
-% turns every \_ (and a raw _ of any category code) into the breakable
-% typewriter underscore below, and normalises the group this macro wraps at
-% its own level, because \tl_replace_all does not descend into brace groups.
-% Line breaking of an id list is comma-first, "_" only as a fallback: the
-% break after ", " is the natural interword break (penalty 0), and the break
+% Verification tag colors
+\definecolor{tagP}{rgb}{0.15,0.35,0.65}  % dark blue — formal proof
+\definecolor{tagN}{rgb}{0.05,0.40,0.20}  % dark green — numerical check (family palette, contract §6.12 S6)
+\definecolor{tagH}{rgb}{0.70,0.25,0.10}  % dark red — hypothesis
+% Verification witness tags — the family grammar (contract: 05-kkgt
+% docs/witness-contract.md §6, linked from docs/style-guide.md). ONE macro,
+% ONE argument order, two placements:
+%   \witness{X}        -> [X]     the witness sits in the prose of the SAME
+%                                sentence (a \ref/\eqref of this manuscript,
+%                                the name of one of our Lean declarations, or
+%                                a block of its own).  A site with no ids
+%                                stays class-pure: the bracket holds the
+%                                class and no id is invented for it.
+%   \witness[ids]{X}   -> X[ids]  the optional argument holds INTERNAL ids
+%                                only — a \label key of this manuscript or a
+%                                raw Lean declaration name, several of them
+%                                separated by ',', printed in tt inside the
+%                                tag's own brackets.  An external source is
+%                                never a key of the tag: it is a real \cite
+%                                set next to the tag ([N]~\cite{key},
+%                                [P] in~\cite{key}), so a tag never prints a
+%                                number in its bracket.  A \cite in the
+%                                optional argument raises \PackageError.
+%                                The argument itself is read as an
+%                                ARBITRARY STRING (contract §6.5): \_ and a
+%                                raw _ both print as the breakable
+%                                typewriter underscore and every other token
+%                                passes through, so no valid id is rejected
+%                                by its shape.  Whether a bracket holds a
+%                                citation key is measured where the key set
+%                                exists, by the suite against
+%                                citation.csl.json.
+% The placement (inline vs own line) is decided by the quantified criterion of
+% docs/witness-contract.md §6.10 (k >= 2, L >= 35, r = 0, i = 0, d >= 75,
+% amended by the heuristics u and p); the applied inventory lives in
+% docs/reports/20261116_WIT-001_criterion_sites.md.
+\makeatletter
+\@namedef{markcol@P}{\color{tagP}}   % blue  — formal proof (Lean)
+\@namedef{markcol@N}{\color{tagN}}   % green — numerical check
+\@namedef{markcol@H}{\color{tagH}}   % red   — hypothesis; no H mark is printed
+% today (the class was removed, WIT-001 §4), but the key exists so that an
+% H mark can never fall through to black silently (§6.12 S6)
+% unknown key: no colour, no error (the 05-kkgt form of \markcol)
+\newcommand{\markcol}[1]{\expandafter\ifx\csname markcol@#1\endcsname\relax\else\csname markcol@#1\endcsname\fi}
+% The one constant the tags print an underscore through (contract §6.12 S8):
+% line breaking of an id list is comma-first, "_" only as a fallback.  The
+% break after ", " is the natural interword break (penalty 0) and the break
 % inside an identifier is DISCOURAGED (penalty 500), so a list splits at its
-% commas and only an identifier longer than the remaining measure is split
-% at all -- never \allowbreak (= penalty 0), which makes the mid-identifier
-% break equally attractive, and never a bare \textunderscore, which is the
-% opposite extreme: no break inside an id at all, the one that can go
-% overfull. The penalty-tuned form sits between them. The trailing \relax is
-% load-bearing: after a <dimen> TeX scans the keywords `plus' and `minus' of
-% \hskip, and an identifier that begins -- right after the underscore --
-% with the letters `minus' or `plus' would be eaten as that keyword
-% ("Missing number ... Illegal unit of measure"). \relax is not a letter, so
-% both keyword scans push it back and the id prints whole.
+% commas and only an identifier longer than the remaining measure is split at
+% all -- never \allowbreak (= penalty 0), which makes the mid-identifier break
+% equally attractive, and never a bare \textunderscore (the old form of this
+% manuscript), which is the opposite extreme: no break inside an id at all,
+% the one that can go overfull.  The penalty-tuned form sits between them.
+% The trailing \relax is load-bearing: after a <dimen> TeX scans the keywords
+% `plus' and `minus' of \hskip, and an identifier that begins -- right after
+% the underscore -- with the letters `minus' or `plus' would be eaten as that
+% keyword ("Missing number ... Illegal unit of measure").  \relax is not a
+% letter, so both keyword scans push it back and the id prints whole.
 \DeclareRobustCommand{\brk@us}{\textunderscore\penalty500\hskip0pt\relax}
 \ExplSyntaxOn
 \tl_new:N \l__tier_src_tl
@@ -54,7 +91,9 @@
 \tl_new:N \l__tier_uso_tl  \tl_set:Nx \l__tier_uso_tl { \char_generate:nn { 95 } { 12 } }
 % \tierids{<arbitrary string>}: \_ and a raw _ (any category code) both
 % become the breakable typewriter underscore; every other token of the
-% argument passes through unchanged.
+% argument passes through unchanged.  \tl_replace_all does not descend
+% into brace groups, so every wrapper applies the normalisation to its own
+% argument.
 \cs_new_protected:Npn \tierids #1
   {
     \tl_set:Nn \l__tier_src_tl {#1}
@@ -65,7 +104,90 @@
     \tl_use:N \l__tier_src_tl
   }
 \ExplSyntaxOff
+% THE TEST ANCHOR (docs/witness-contract.md §6.1 "P and N, with \testref as
+% the test anchor" and §6.5 rule 4): the name of the test of this suite that
+% checks the number the mark sits on, folded into the tag as
+% \witness[<a \testref anchor>]{N}.  It normalises its own argument at its own
+% level -- \tierids above does not descend into brace groups, so the group
+% this macro wraps is left to it -- and prints in the same small tt as the
+% other ids of a bracket.
 \providecommand{\testref}[1]{{\upshape\small\ttfamily\tierids{#1}}}
+% The character-shape grammar of the contract (docs/witness-contract.md
+% §6.4: a \testref, or raw names with \_ or ',', anything else an error) is
+% NOT installed here, and no longer needs to be: it rejected the ids this
+% body still carries (18 id parts — 12 Lean declaration names of
+% lean/CW6_complete_v2.lean and 6 ellipsis placeholders in gloss
+% sentences), which remain work items to rewrite in snake_case.
+% The argument is read as an arbitrary string instead, and the
+% citation-key rule is measured by the suite, where the key set exists; the
+% \cite guard below is the check this manuscript runs at run time.
+% THE MARK -- ONE name, placement-driven (contract §6.12 S7): the shape
+% follows the position of the call in the source, never the class.
+%   own paragraph (\ifvmode)  -> the block, flush right, \medskip above and
+%                               below, indent 0, no terminal punctuation
+%                               (S2-S5);
+%   mid-line in the source
+%   (\ifhmode)               -> the mark inside the sentence: no \par, no
+%                               indent, no space is eaten, the paragraph
+%                               does not break.
+% ONE argument order for both branches: \witness[ids]{X} — the ids first,
+% in the optional argument, the class second; a mark with no ids prints the
+% class-pure bracket [X] (contract §6.1).  The body selects its own font
+% (\normalfont ... \mdseries\upshape), so an enclosing \itshape (amsthm's
+% plain theorem style) cannot print the mark bold italic; colour is ONE
+% branch for the whole mark (S6), the letter and the ids in the class
+% colour; the sizes are the family rule 13/15 (CVR-001 TYP-4): the letter
+% in \footnotesize, the ids in \small tt, upright.
+% \witness@text keeps a mark written inside $...$ a TEXT mark (contract
+% §6.12 S7).  It replaces the \mbox the inline macro wrapped its mark in: a
+% \mbox freezes a long id list and defeats the S8 break policy.
+\def\witness@text#1{\ifmmode\text{#1}\else#1\fi}
+\def\witness@mark#1#2{%
+  \ifx\relax#1\relax
+    {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
+  \else
+    {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\tierids{#1}]}}%
+  \fi}
+\newcommand{\witness}[2][]{%
+  \ifvmode
+    \par\medskip\noindent\hfill
+    \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft\witness@mark{#1}{#2}}%
+    \par\medskip
+  \else
+    \in@{\cite}{#1}\ifin@
+      \PackageError{witness}{the optional argument of \string\witness\space holds internal ids only}
+      {An external source is a \string\cite\space set next to the tag, never its key;}%
+    \else
+      \witness@text{\witness@mark{#1}{#2}}%
+    \fi
+  \fi}
+% ---------------------------------------------------------------------------
+% THE BLOCK -- the own-line mark with the scope note that belongs to it
+% (contract §6.12 S10, the own-line multi-id form, with the note folded in).
+% Same box as the \ifvmode branch of \witness, and the note
+% (#3) is set inside it, in \small: a mark followed by a fragment that names
+% what its ids cover ("(i), (ii) from Mathlib", "on the counting law of the
+% corpus") was printing that fragment as a body paragraph indented under the
+% box.  An empty #3 renders exactly the plain block.
+\newcommand{\witnessblock}[3][]{\par\medskip\noindent\hfill
+  \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
+    \normalfont\footnotesize\bfseries\markcol{#2}#2%
+    \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\tierids{#1}]}\fi
+    \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small\normalcolor #3}\fi}%
+  \par\medskip}
+\makeatother
+% RETIRED IN W1 (WIT-001 §7.5, wave W1 of the migration map): the legacy
+% mark macro \newcommand{\tier}[1]{\textsf{[#1]}} is gone.  The name survives
+% only as a compatibility alias to the ported macro above, so the 65 body
+% sites keep resolving while waves W2-W5 rewrite them one at a time -- the
+% family retires this definition together with the last of its call sites
+% (03-crystalline-worldsheet 685bb84 "retire the tier name from the body"
+% deletes \newcommand{\tier} and converts the body in one commit), and W1's
+% own row in §9 carries 0 mark rows.  Routing every remaining mark through
+% \witness is also what puts the \normalfont/\upshape guard of the port on
+% every mark, which is this wave's G-10 expectation ("no SFBI/SFIT face").
+\let\tier\witness
+
 % The page-1 dates never come from the wall clock: `Last modified` is printed
 % from \builddate, defined in build/builddate.tex by scripts/tasks/compile.ts
 % from the same content epoch that stamps the PDF (scripts/utils/git.ts).

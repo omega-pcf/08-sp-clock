@@ -33,7 +33,7 @@ Ids carried by `N` marks: **0 ids over 0 distinct**.
 | `\leanline` | 0 |
 | `\code` | 0 |
 | `\testref` | 50 |
-| `\witness` | 0 |
+| `\witness` | 2 |
 | `\witnessblock` | 0 |
 
 ## Gates measured here
