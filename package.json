@@ -1,6 +1,6 @@
 {
   "name": "@omega-pcf/08-sp-clock",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower",
   "metadata": {
     "citationKey": "Gonzalez2026SuperpositionClock",

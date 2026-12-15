@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/omega-pcf/08-sp-clock/compare/v0.2.0...v0.3.0) (2026-12-15)
+
+### Features
+
+* **frontmatter:** print the Zenodo concept DOI on page 1 ([cee8880](https://github.com/omega-pcf/08-sp-clock/commit/cee888045cf8ad65633fbc97a25b209cc9992337))
+* **identity:** carry the concept DOI of the first deposit ([dbc10f6](https://github.com/omega-pcf/08-sp-clock/commit/dbc10f6e080a8447bd6982b6d626073134eaa4aa))
+
+### Bug Fixes
+
+* **paper:** cite the tests from the manuscript and close the script's prose ([078cd8a](https://github.com/omega-pcf/08-sp-clock/commit/078cd8a9f24fdb1436988679601024406760dd92))
+* **paper:** move the two stray testrefs inside their parentheticals ([02c655a](https://github.com/omega-pcf/08-sp-clock/commit/02c655a1a4b070e0a76e2eef89a5b4e684321d2b))
+* **paper:** print the V1 agreement at the decimals the suite computes ([2bcc5a8](https://github.com/omega-pcf/08-sp-clock/commit/2bcc5a831e0777d53197752715f8a15543fa6546))
+
 ## 0.2.0 (2026-12-15)
 
 ### Features

@@ -3,7 +3,7 @@ message: If you use this software, please cite it using these metadata.
 title: "The lifetime of a superposition as the clock of a level: Penrose's
   criteria for state reduction on the golden tower"
 type: software
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-15
 authors:
   - family-names: González García
