@@ -9,17 +9,17 @@ authors:
   - family-names: González García
     given-names: Jorge Armando
     orcid: https://orcid.org/0009-0000-2845-5486
-    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division,
-      Naucalpan de Juárez, State of Mexico, Mexico
+    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+      Division, Naucalpan de Juárez, State of Mexico, Mexico
   - family-names: García Ordóñez
     given-names: Luz María
-    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division,
-      Naucalpan de Juárez, State of Mexico, Mexico
+    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+      Division, Naucalpan de Juárez, State of Mexico, Mexico
   - family-names: González García
     given-names: Víctor Manuel
     orcid: https://orcid.org/0009-0009-0935-2954
-    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division,
-      Naucalpan de Juárez, State of Mexico, Mexico
+    affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+      Division, Naucalpan de Juárez, State of Mexico, Mexico
   - family-names: Dressler Pérez
     given-names: Itzel Marion
     affiliation: Independent Researcher
@@ -34,20 +34,959 @@ keywords:
   - Quantum Darwinism
   - De Sitter space
   - Golden ratio
-abstract: "Penrose has argued that the principle of equivalence and the principle of
-  superposition are in conflict, that the conflict gives a superposition of
-  two placements of a mass a lifetime τ ≈ ħ/E_G, and that the theory to
-  which this estimate belongs is missing. We take the conditions that his
-  analysis imposes on such a theory as criteria, and build a theory of the
-  scale of the reduction that meets them on one object: the vacuum as a
-  geometry of tensor type, represented via a throat that accumulates
-  localised information of the vacuum itself, whose localised accumulations,
-  the observers-particles, have mass and keep time, and which places the
-  observer in de Sitter space without the choice of a vacuum. Its levels
-  hold the entropy S(σ)=πφ^σ, measured with the golden ratio φ and π. On it
-  the phase that separates the two descriptions of a falling particle is the
-  clock of its mass, the lifetime is the orthogonalisation time πħ/E_G, the
-  energy E_G is an entropy at a temperature and the square root of a Fisher
-  information, and a body has a clock-level, which belongs to the tower
-  above its saturation if and only if the two placements differ by at least
-  half a cell, π/2 bits."
+abstract: "Penrose has argued that the principle of equivalence and the
+  principle of superposition are in conflict, that the conflict gives a
+  superposition of two placements of a mass a lifetime τ ≈ ħ/E_G, and that the
+  theory to which this estimate belongs is missing. We take the conditions that
+  his analysis imposes on such a theory as criteria, and build a theory of the
+  scale of the reduction that meets them on one object: the vacuum as a geometry
+  of tensor type, represented via a throat that accumulates localised
+  information of the vacuum itself, whose localised accumulations, the
+  observers-particles, have mass and keep time, and which places the observer in
+  de Sitter space without the choice of a vacuum. Its levels hold the entropy
+  S(σ)=πφ^σ, measured with the golden ratio φ and π. On it the phase that
+  separates the two descriptions of a falling particle is the clock of its mass,
+  the lifetime is the orthogonalisation time πħ/E_G, the energy E_G is an
+  entropy at a temperature and the square root of a Fisher information, and a
+  body has a clock-level, which belongs to the tower above its saturation if and
+  only if the two placements differ by at least half a cell, π/2 bits."
+references:
+  - type: article
+    title: One object instead of a choice of vacuum to put the observer in de Sitter
+      space
+    authors:
+      - family-names: González García
+        given-names: J. A.
+    year: 2026
+  - authors:
+      - family-names: Almheiri
+        given-names: A.
+      - family-names: Marolf
+        given-names: D.
+      - family-names: Polchinski
+        given-names: J.
+      - family-names: Sully
+        given-names: J.
+    doi: 10.1007/JHEP02(2013)062
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP02(2013)062
+      - type: url
+        value: https://arxiv.org/abs/1207.3123
+    title: "Black holes: complementarity or firewalls?"
+    url: https://arxiv.org/abs/1207.3123
+    date-published: 2013-01-01
+    year: 2013
+    journal: Journal of High Energy Physics
+    start: "062"
+    type: article
+    volume: "02"
+  - authors:
+      - family-names: Banks
+        given-names: T.
+    doi: 10.3389/fphy.2020.00111
+    identifiers:
+      - type: doi
+        value: 10.3389/fphy.2020.00111
+      - type: url
+        value: https://doi.org/10.3389/fphy.2020.00111
+    title: Holographic space-time and quantum information
+    url: https://doi.org/10.3389/fphy.2020.00111
+    date-published: 2020-01-01
+    year: 2020
+    journal: Frontiers in Physics
+    notes: arXiv:2001.08205
+    start: "111"
+    type: article
+    volume: "8"
+  - authors:
+      - family-names: Braunstein
+        given-names: S. L.
+      - family-names: Caves
+        given-names: C. M.
+    doi: 10.1103/PhysRevLett.72.3439
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.72.3439
+    title: Statistical distance and the geometry of quantum states
+    date-published: 1994-01-01
+    year: 1994
+    issue: "22"
+    journal: Physical Review Letters
+    start: "3439"
+    end: "3443"
+    type: article
+    volume: "72"
+  - authors:
+      - family-names: Bose
+        given-names: S.
+      - family-names: Mazumdar
+        given-names: A.
+      - family-names: Morley
+        given-names: G. W.
+      - family-names: Ulbricht
+        given-names: H.
+      - family-names: Toroš
+        given-names: M.
+      - family-names: Paternostro
+        given-names: M.
+      - family-names: Geraci
+        given-names: A. A.
+      - family-names: Barker
+        given-names: P. F.
+      - family-names: Kim
+        given-names: M. S.
+      - family-names: Milburn
+        given-names: G.
+    doi: 10.1103/PhysRevLett.119.240401
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.119.240401
+    title: Spin entanglement witness for quantum gravity
+    date-published: 2017-01-01
+    year: 2017
+    issue: "24"
+    journal: Physical Review Letters
+    notes: The bibliography entry also cites the companion paper C. Marletto and V.
+      Vedral, "Gravitationally induced entanglement between two massive
+      particles is sufficient evidence of quantum effects in gravity", Phys.
+      Rev. Lett. 119 (2017) 240402, doi:10.1103/PhysRevLett.119.240402.
+    start: "240401"
+    type: article
+    volume: "119"
+  - authors:
+      - family-names: Birrell
+        given-names: N. D.
+      - family-names: Davies
+        given-names: P. C. W.
+    doi: 10.1017/CBO9780511622632
+    identifiers:
+      - type: doi
+        value: 10.1017/CBO9780511622632
+    title: Quantum Fields in Curved Space
+    date-published: 1982-01-01
+    year: 1982
+    publisher:
+      name: Cambridge University Press
+    type: book
+  - authors:
+      - family-names: Bisognano
+        given-names: J. J.
+      - family-names: Wichmann
+        given-names: E. H.
+    doi: 10.1063/1.522898
+    identifiers:
+      - type: doi
+        value: 10.1063/1.522898
+    title: On the duality condition for quantum fields
+    date-published: 1976-01-01
+    year: 1976
+    issue: "3"
+    journal: Journal of Mathematical Physics
+    start: "303"
+    end: "321"
+    type: article
+    volume: "17"
+  - authors:
+      - family-names: Colella
+        given-names: R.
+      - family-names: Overhauser
+        given-names: A. W.
+      - family-names: Werner
+        given-names: S. A.
+    doi: 10.1103/PhysRevLett.34.1472
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.34.1472
+    title: Observation of gravitationally induced quantum interference
+    date-published: 1975-01-01
+    year: 1975
+    issue: "23"
+    journal: Physical Review Letters
+    start: "1472"
+    end: "1474"
+    type: article
+    volume: "34"
+  - authors:
+      - family-names: González García
+        given-names: Jorge Armando
+      - family-names: González García
+        given-names: Víctor Manuel
+      - family-names: García Ordóñez
+        given-names: Luz María
+      - family-names: Dressler Pérez
+        given-names: Itzel Marion
+    doi: 10.5281/zenodo.21343602
+    identifiers:
+      - type: doi
+        value: 10.5281/zenodo.21343602
+      - type: url
+        value: https://doi.org/10.5281/zenodo.21343602
+    title: "The Crystalline Worldsheet: A String Theoretical Framework based on 𝔽₁
+      for the de Sitter observer problem"
+    url: https://doi.org/10.5281/zenodo.21343602
+    date-published: 2026-01-01
+    year: 2026
+    journal: Zenodo
+    notes: Preprint, version 1.3.0, issued 2026-11-27.
+    type: article
+  - authors:
+      - family-names: Deser
+        given-names: S.
+      - family-names: Levin
+        given-names: O.
+    doi: 10.1088/0264-9381/14/9/003
+    identifiers:
+      - type: doi
+        value: 10.1088/0264-9381/14/9/003
+    title: Accelerated detectors and temperature in (anti-) de Sitter spaces
+    date-published: 1997-01-01
+    year: 1997
+    issue: "9"
+    journal: Classical and Quantum Gravity
+    start: L163
+    end: L168
+    type: article
+    volume: "14"
+  - authors:
+      - family-names: de Broglie
+        given-names: L.
+    doi: 10.1051/anphys/192510030022
+    identifiers:
+      - type: doi
+        value: 10.1051/anphys/192510030022
+    title: Recherches sur la théorie des quanta
+    date-published: 1925-01-01
+    year: 1925
+    issue: "3"
+    journal: Annales de Physique
+    start: "22"
+    end: "128"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Diósi
+        given-names: L.
+    doi: 10.1016/0375-9601(87)90681-5
+    identifiers:
+      - type: doi
+        value: 10.1016/0375-9601(87)90681-5
+    title: A universal master equation for the gravitational violation of quantum
+      mechanics
+    date-published: 1987-01-01
+    year: 1987
+    issue: "8"
+    journal: Physics Letters A
+    start: "377"
+    end: "381"
+    type: article
+    volume: "120"
+  - authors:
+      - family-names: Diósi
+        given-names: L.
+    doi: 10.1103/PhysRevA.40.1165
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevA.40.1165
+      - type: url
+        value: https://doi.org/10.1103/PhysRevA.40.1165
+    title: Models for universal reduction of macroscopic quantum fluctuations
+    url: https://doi.org/10.1103/PhysRevA.40.1165
+    date-published: 1989-01-01
+    year: 1989
+    issue: "3"
+    journal: Physical Review A
+    start: "1165"
+    end: "1174"
+    type: article
+    volume: "40"
+  - authors:
+      - family-names: Donadi
+        given-names: S.
+      - family-names: Piscicchia
+        given-names: K.
+      - family-names: Curceanu
+        given-names: C.
+      - family-names: Diósi
+        given-names: L.
+      - family-names: Laubenstein
+        given-names: M.
+      - family-names: Bassi
+        given-names: A.
+    doi: 10.1038/s41567-020-1008-4
+    identifiers:
+      - type: doi
+        value: 10.1038/s41567-020-1008-4
+    title: Underground test of gravity-related wave function collapse
+    date-published: 2021-01-01
+    year: 2021
+    issue: "1"
+    journal: Nature Physics
+    start: "74"
+    end: "78"
+    type: article
+    volume: "17"
+  - authors:
+      - family-names: Penrose
+        given-names: R.
+    doi: 10.1515/9781400880287
+    identifiers:
+      - type: doi
+        value: 10.1515/9781400880287
+    title: Fashion, Faith, and Fantasy in the New Physics of the Universe
+    date-published: 2016-01-01
+    year: 2016
+    publisher:
+      name: Princeton University Press
+    type: book
+  - authors:
+      - family-names: Giacomini
+        given-names: F.
+      - family-names: Brukner
+        given-names: Č.
+    doi: 10.1116/5.0070018
+    identifiers:
+      - type: doi
+        value: 10.1116/5.0070018
+    title: Quantum superposition of spacetimes obeys Einstein's equivalence principle
+    date-published: 2022-01-01
+    year: 2022
+    issue: "1"
+    journal: AVS Quantum Science
+    start: "015601"
+    type: article
+    volume: "4"
+  - authors:
+      - family-names: Gibbons
+        given-names: G. W.
+      - family-names: Hawking
+        given-names: S. W.
+    doi: 10.1103/PhysRevD.15.2738
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.15.2738
+    title: Cosmological event horizons, thermodynamics, and particle creation
+    date-published: 1977-01-01
+    year: 1977
+    journal: Physical Review D
+    start: "2738"
+    type: article
+    volume: "15"
+  - authors:
+      - family-names: Howl
+        given-names: Richard
+      - family-names: Penrose
+        given-names: Roger
+      - family-names: Fuentes
+        given-names: Ivette
+    doi: 10.1088/1367-2630/ab104a
+    identifiers:
+      - type: doi
+        value: 10.1088/1367-2630/ab104a
+      - type: url
+        value: https://doi.org/10.1088/1367-2630/ab104a
+    title: Exploring the unification of quantum theory and general relativity with a
+      Bose–Einstein condensate
+    url: https://doi.org/10.1088/1367-2630/ab104a
+    date-published: 2019-01-01
+    year: 2019
+    issue: "4"
+    journal: New Journal of Physics
+    start: "043047"
+    type: article
+    volume: "21"
+  - authors:
+      - family-names: Hawking
+        given-names: S. W.
+    doi: 10.1103/PhysRevD.37.904
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.37.904
+      - type: url
+        value: https://doi.org/10.1103/PhysRevD.37.904
+    title: Wormholes in spacetime
+    url: https://doi.org/10.1103/PhysRevD.37.904
+    date-published: 1988-01-01
+    year: 1988
+    issue: "4"
+    journal: Physical Review D
+    start: "904"
+    end: "910"
+    type: article
+    volume: "37"
+  - authors:
+      - family-names: Hawking
+        given-names: S. W.
+    doi: 10.1103/PhysRevD.72.084013
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.72.084013
+      - type: url
+        value: https://doi.org/10.1103/PhysRevD.72.084013
+    title: Information loss in black holes
+    url: https://doi.org/10.1103/PhysRevD.72.084013
+    date-published: 2005-01-01
+    year: 2005
+    issue: "8"
+    journal: Physical Review D
+    start: "084013"
+    type: article
+    volume: "72"
+  - authors:
+      - family-names: Jacobson
+        given-names: T.
+    doi: 10.1103/PhysRevLett.75.1260
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.75.1260
+      - type: url
+        value: https://arxiv.org/abs/gr-qc/9504004
+    title: "Thermodynamics of spacetime: the Einstein equation of state"
+    url: https://arxiv.org/abs/gr-qc/9504004
+    date-published: 1995-01-01
+    year: 1995
+    issue: "7"
+    journal: Physical Review Letters
+    start: "1260"
+    end: "1263"
+    type: article
+    volume: "75"
+  - authors:
+      - family-names: Joos
+        given-names: E.
+      - family-names: Zeh
+        given-names: H. D.
+    doi: 10.1007/BF01725541
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01725541
+      - type: url
+        value: https://doi.org/10.1007/BF01725541
+    title: The emergence of classical properties through interaction with the
+      environment
+    url: https://doi.org/10.1007/BF01725541
+    date-published: 1985-01-01
+    year: 1985
+    issue: "2"
+    journal: Zeitschrift für Physik B Condensed Matter
+    start: "223"
+    end: "243"
+    type: article
+    volume: "59"
+  - authors:
+      - family-names: Kiely
+        given-names: A.
+      - family-names: Chisholm
+        given-names: D. A.
+      - family-names: Touil
+        given-names: A.
+      - family-names: Deffner
+        given-names: S.
+      - family-names: Landi
+        given-names: G. T.
+      - family-names: Campbell
+        given-names: S.
+    doi: 10.1103/hn78-7xx3
+    identifiers:
+      - type: doi
+        value: 10.1103/hn78-7xx3
+    title: Metrological approach to the emergence of classical objectivity
+    date-published: 2026-01-01
+    year: 2026
+    issue: "2"
+    journal: Physical Review A
+    start: "022403"
+    type: article
+    volume: "113"
+  - authors:
+      - family-names: Krátký
+        given-names: Matěj
+      - family-names: Read
+        given-names: James
+    doi: 10.31389/pop.100
+    identifiers:
+      - type: doi
+        value: 10.31389/pop.100
+    title: On functional freedom and Penrose's critiques of string theory
+    date-published: 2024-01-01
+    year: 2024
+    issue: "1"
+    journal: Philosophy of Physics
+    notes: Preprint also posted as arXiv:2509.21515
+    type: article
+    volume: "2"
+  - authors:
+      - family-names: Klebanov
+        given-names: I. R.
+      - family-names: Strassler
+        given-names: M. J.
+    doi: 10.1088/1126-6708/2000/08/052
+    identifiers:
+      - type: doi
+        value: 10.1088/1126-6708/2000/08/052
+    title: "Supergravity and a confining gauge theory: duality cascades and
+      χSB-resolution of naked singularities"
+    date-published: 2000-01-01
+    year: 2000
+    journal: Journal of High Energy Physics
+    start: "052"
+    type: article
+    volume: "08"
+  - authors:
+      - family-names: Kovachy
+        given-names: T.
+      - family-names: Asenbaum
+        given-names: P.
+      - family-names: Overstreet
+        given-names: C.
+      - family-names: Donnelly
+        given-names: C. A.
+      - family-names: Dickerson
+        given-names: S. M.
+      - family-names: Sugarbaker
+        given-names: A.
+      - family-names: Hogan
+        given-names: J. M.
+      - family-names: Kasevich
+        given-names: M. A.
+    doi: 10.1038/nature16155
+    identifiers:
+      - type: doi
+        value: 10.1038/nature16155
+      - type: url
+        value: https://doi.org/10.1038/nature16155
+    title: Quantum superposition at the half-metre scale
+    url: https://doi.org/10.1038/nature16155
+    date-published: 2015-01-01
+    year: 2015
+    issue: "7583"
+    journal: Nature
+    start: "530"
+    end: "533"
+    type: article
+    volume: "528"
+  - authors:
+      - family-names: Lan
+        given-names: Shau-Yu
+      - family-names: Kuan
+        given-names: Pei-Chen
+      - family-names: Estey
+        given-names: Brian
+      - family-names: English
+        given-names: Damon
+      - family-names: Brown
+        given-names: Justin M.
+      - family-names: Hohensee
+        given-names: Michael A.
+      - family-names: Müller
+        given-names: Holger
+    doi: 10.1126/science.1230767
+    identifiers:
+      - type: doi
+        value: 10.1126/science.1230767
+      - type: url
+        value: https://doi.org/10.1126/science.1230767
+    title: A clock directly linking time to a particle's mass
+    url: https://doi.org/10.1126/science.1230767
+    date-published: 2013-01-01
+    year: 2013
+    issue: "6119"
+    journal: Science
+    start: "554"
+    end: "557"
+    type: article
+    volume: "339"
+  - authors:
+      - family-names: Maldacena
+        given-names: Juan
+    doi: 10.4310/ATMP.1998.v2.n2.a1
+    identifiers:
+      - type: doi
+        value: 10.4310/ATMP.1998.v2.n2.a1
+      - type: url
+        value: https://doi.org/10.4310/ATMP.1998.v2.n2.a1
+    title: The large N limit of superconformal field theories and supergravity
+    url: https://doi.org/10.4310/ATMP.1998.v2.n2.a1
+    date-published: 1998-01-01
+    year: 1998
+    issue: "2"
+    journal: Advances in Theoretical and Mathematical Physics
+    start: "231"
+    end: "252"
+    type: article
+    volume: "2"
+  - authors:
+      - family-names: Kaltenbaek
+        given-names: Rainer
+      - family-names: Hechenblaikner
+        given-names: Gerald
+      - family-names: Kiesel
+        given-names: Nikolai
+      - family-names: Romero-Isart
+        given-names: Oriol
+      - family-names: Schwab
+        given-names: Keith C.
+      - family-names: Johann
+        given-names: Ulrich
+      - family-names: Aspelmeyer
+        given-names: Markus
+    doi: 10.1007/s10686-012-9292-3
+    identifiers:
+      - type: doi
+        value: 10.1007/s10686-012-9292-3
+    title: Macroscopic quantum resonators (MAQRO)
+    date-published: 2012-01-01
+    year: 2012
+    issue: "2"
+    journal: Experimental Astronomy
+    notes: "Preprint: arXiv:1201.4756"
+    start: "123"
+    end: "164"
+    type: article
+    volume: "34"
+  - authors:
+      - family-names: Margolus
+        given-names: Norman
+      - family-names: Levitin
+        given-names: Lev B.
+    doi: 10.1016/S0167-2789(98)00054-2
+    identifiers:
+      - type: doi
+        value: 10.1016/S0167-2789(98)00054-2
+    title: The maximum speed of dynamical evolution
+    date-published: 1998-01-01
+    year: 1998
+    issue: 1-2
+    journal: "Physica D: Nonlinear Phenomena"
+    start: "188"
+    end: "195"
+    type: article
+    volume: "120"
+  - authors:
+      - family-names: Maldacena
+        given-names: J.
+      - family-names: Susskind
+        given-names: L.
+    doi: 10.1002/prop.201300020
+    identifiers:
+      - type: doi
+        value: 10.1002/prop.201300020
+      - type: url
+        value: https://arxiv.org/abs/1306.0533
+    title: Cool horizons for entangled black holes
+    url: https://arxiv.org/abs/1306.0533
+    date-published: 2013-01-01
+    year: 2013
+    issue: "9"
+    journal: Fortschritte der Physik
+    start: "781"
+    end: "811"
+    type: article
+    volume: "61"
+  - authors:
+      - family-names: Mandelstam
+        given-names: L.
+      - family-names: Tamm
+        given-names: I.
+    title: The uncertainty relation between energy and time in non-relativistic
+      quantum mechanics
+    date-published: 1945-01-01
+    year: 1945
+    journal: Journal of Physics USSR
+    notes: No DOI for the 1945 article (Crossref lists only a 1991 Springer reprint)
+    start: "249"
+    end: "254"
+    type: article
+    volume: "9"
+  - authors:
+      - family-names: Narnhofer
+        given-names: H.
+      - family-names: Peter
+        given-names: I.
+      - family-names: Thirring
+        given-names: W.
+    doi: 10.1142/S0217979296000611
+    identifiers:
+      - type: doi
+        value: 10.1142/S0217979296000611
+      - type: url
+        value: https://doi.org/10.1142/S0217979296000611
+    title: How hot is the de Sitter space?
+    url: https://doi.org/10.1142/S0217979296000611
+    date-published: 1996-01-01
+    year: 1996
+    journal: International Journal of Modern Physics B
+    start: "1507"
+    end: "1520"
+    type: article
+    volume: "10"
+  - authors:
+      - family-names: Page
+        given-names: Don N.
+    doi: 10.1103/PhysRevLett.71.1291
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.71.1291
+    title: Average entropy of a subsystem
+    date-published: 1993-01-01
+    year: 1993
+    issue: "9"
+    journal: Physical Review Letters
+    start: "1291"
+    end: "1294"
+    type: article
+    volume: "71"
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    doi: 10.1007/BF02105068
+    identifiers:
+      - type: doi
+        value: 10.1007/BF02105068
+    title: On gravity's role in quantum state reduction
+    date-published: 1996-01-01
+    year: 1996
+    issue: "5"
+    journal: General Relativity and Gravitation
+    start: "581"
+    end: "600"
+    type: article
+    volume: "28"
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    doi: 10.1007/s10701-013-9770-0
+    identifiers:
+      - type: doi
+        value: 10.1007/s10701-013-9770-0
+    title: "On the gravitization of quantum mechanics 1: quantum state reduction"
+    date-published: 2014-01-01
+    year: 2014
+    issue: "5"
+    journal: Foundations of Physics
+    start: "557"
+    end: "575"
+    type: article
+    volume: "44"
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    doi: 10.1007/s10701-013-9763-z
+    identifiers:
+      - type: doi
+        value: 10.1007/s10701-013-9763-z
+    title: "On the gravitization of quantum mechanics 2: conformal cyclic cosmology"
+    date-published: 2014-01-01
+    year: 2014
+    issue: "8"
+    journal: Foundations of Physics
+    start: "873"
+    end: "890"
+    type: article
+    volume: "44"
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    title: On the instability of extra space dimensions
+    date-published: 2003-01-01
+    year: 2003
+    editors:
+      - family-names: Gibbons
+        given-names: G. W.
+      - family-names: Shellard
+        given-names: E. P. S.
+      - family-names: Rankin
+        given-names: S. J.
+    journal: The Future of Theoretical Physics and Cosmology
+    publisher:
+      name: Cambridge University Press
+    start: "185"
+    end: "201"
+    type: generic
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    doi: 10.1088/1742-6596/3189/1/012003
+    identifiers:
+      - type: doi
+        value: 10.1088/1742-6596/3189/1/012003
+    title: On the curiously retro-causal effects of quantum state reduction in
+      quantum reality
+    date-published: 2026-01-01
+    year: 2026
+    issue: "1"
+    journal: "Journal of Physics: Conference Series"
+    start: "012003"
+    type: article
+    volume: "3189"
+  - authors:
+      - family-names: Pikovski
+        given-names: Igor
+      - family-names: Zych
+        given-names: Magdalena
+      - family-names: Costa
+        given-names: Fabio
+      - family-names: Brukner
+        given-names: Časlav
+    doi: 10.1038/nphys3366
+    identifiers:
+      - type: doi
+        value: 10.1038/nphys3366
+    title: Universal decoherence due to gravitational time dilation
+    date-published: 2015-01-01
+    year: 2015
+    issue: "8"
+    journal: Nature Physics
+    start: "668"
+    end: "672"
+    type: article
+    volume: "11"
+  - authors:
+      - family-names: Penrose
+        given-names: Roger
+    title: "The Road to Reality: A Complete Guide to the Laws of the Universe"
+    date-published: 2004-01-01
+    year: 2004
+    publisher:
+      name: Jonathan Cape
+    type: book
+  - authors:
+      - family-names: Randall
+        given-names: Lisa
+      - family-names: Sundrum
+        given-names: Raman
+    doi: 10.1103/PhysRevLett.83.3370
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.83.3370
+    title: Large mass hierarchy from a small extra dimension
+    date-published: 1999-01-01
+    year: 1999
+    issue: "17"
+    journal: Physical Review Letters
+    start: "3370"
+    end: "3373"
+    type: article
+    volume: "83"
+  - authors:
+      - family-names: Riedel
+        given-names: C. Jess
+      - family-names: Zurek
+        given-names: Wojciech H.
+    doi: 10.1103/PhysRevLett.105.020404
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.105.020404
+    title: "Quantum Darwinism in an everyday environment: huge redundancy in
+      scattered photons"
+    date-published: 2010-01-01
+    year: 2010
+    issue: "2"
+    journal: Physical Review Letters
+    notes: arXiv:1001.3419
+    start: "020404"
+    type: article
+    volume: "105"
+  - authors:
+      - family-names: Schlosshauer
+        given-names: Maximilian
+    doi: 10.1103/RevModPhys.76.1267
+    identifiers:
+      - type: doi
+        value: 10.1103/RevModPhys.76.1267
+    title: Decoherence, the measurement problem, and interpretations of quantum
+      mechanics
+    date-published: 2005-01-01
+    year: 2005
+    issue: "4"
+    journal: Reviews of Modern Physics
+    start: "1267"
+    end: "1305"
+    type: article
+    volume: "76"
+  - authors:
+      - family-names: Saad
+        given-names: Phil
+      - family-names: Shenker
+        given-names: Stephen H.
+      - family-names: Stanford
+        given-names: Douglas
+    doi: 10.48550/arXiv.1903.11115
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.1903.11115
+      - type: url
+        value: https://arxiv.org/abs/1903.11115
+    title: JT gravity as a matrix integral
+    url: https://arxiv.org/abs/1903.11115
+    date-published: 2019-01-01
+    year: 2019
+    journal: arXiv
+    type: article
+  - authors:
+      - family-names: Susskind
+        given-names: L.
+      - family-names: Witten
+        given-names: Edward
+    doi: 10.48550/arXiv.hep-th/9805114
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.hep-th/9805114
+      - type: url
+        value: https://arxiv.org/abs/hep-th/9805114
+    title: The holographic bound in anti-de Sitter space
+    url: https://arxiv.org/abs/hep-th/9805114
+    date-published: 1998-01-01
+    year: 1998
+    journal: arXiv
+    type: article
+  - authors:
+      - family-names: Tolman
+        given-names: Richard C.
+      - family-names: Ehrenfest
+        given-names: Paul
+    doi: 10.1103/PhysRev.36.1791
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRev.36.1791
+    title: Temperature equilibrium in a static gravitational field
+    date-published: 1930-01-01
+    year: 1930
+    issue: "12"
+    journal: Physical Review
+    start: "1791"
+    end: "1798"
+    type: article
+    volume: "36"
+  - authors:
+      - family-names: Unruh
+        given-names: W. G.
+    doi: 10.1103/PhysRevD.14.870
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.14.870
+    title: Notes on black-hole evaporation
+    date-published: 1976-01-01
+    year: 1976
+    issue: "4"
+    journal: Physical Review D
+    start: "870"
+    end: "892"
+    type: article
+    volume: "14"
+  - authors:
+      - family-names: Zurek
+        given-names: Wojciech Hubert
+    doi: 10.1038/nphys1202
+    identifiers:
+      - type: doi
+        value: 10.1038/nphys1202
+    title: Quantum Darwinism
+    date-published: 2009-01-01
+    year: 2009
+    issue: "3"
+    journal: Nature Physics
+    start: "181"
+    end: "188"
+    type: article
+    volume: "5"
