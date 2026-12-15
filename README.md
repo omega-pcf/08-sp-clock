@@ -1,6 +1,7 @@
 # The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower
 
 <!-- selfcite:begin id="badge" -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25225157.svg)](https://doi.org/10.5281/zenodo.25225157)
 <!-- selfcite:end id="badge" -->
 
 ## Authors
@@ -21,7 +22,7 @@ Penrose has argued that the principle of equivalence and the principle of superp
 <!-- selfcite:begin id="citation" -->
 ## Citation
 
-González García, J. A., García Ordóñez, L. M., González García, V. M., & Dressler Pérez, I. M. (2026). *The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower*. Preprint. Repository: [omega-pcf/08-sp-clock](https://github.com/omega-pcf/08-sp-clock).
+González García, J. A., García Ordóñez, L. M., González García, V. M., & Dressler Pérez, I. M. (2026). *The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower*. Preprint. DOI: [10.5281/zenodo.25225157](https://doi.org/10.5281/zenodo.25225157).
 
 ```bibtex
 @article{Gonzalez2026SuperpositionClock,
@@ -29,7 +30,8 @@ González García, J. A., García Ordóñez, L. M., González García, V. M., & 
   title   = {The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower},
   journal = {Preprint},
   year    = {2026},
-  url     = {https://github.com/omega-pcf/08-sp-clock}
+  doi     = {10.5281/zenodo.25225157},
+  url     = {https://doi.org/10.5281/zenodo.25225157}
 }
 ```
 <!-- selfcite:end id="citation" -->
