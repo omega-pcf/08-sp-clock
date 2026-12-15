@@ -99,4 +99,5 @@ evidence and the method.>
 
 | id | title | status | date | file |
 |---|---|---|---|---|
+| `SCF-001` | Scaffold of 08-sp-clock: donor, method, layout and gate status | applied | 2026-12-14 | [20261214_SCF-001_scaffold_and_gate_status.md](20261214_SCF-001_scaffold_and_gate_status.md) |
 
