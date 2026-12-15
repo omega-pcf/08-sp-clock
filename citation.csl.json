@@ -1,0 +1,1422 @@
+[
+  {
+    "id": "ART9",
+    "type": "manuscript",
+    "title": "One object instead of a choice of vacuum to put the observer in de Sitter space",
+    "author": [
+      {
+        "family": "González García",
+        "given": "J. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "note": "In preparation (2026); cited as \"et al.\" in the bibliography, so the remaining authors are not stated. No external record exists — a title search found no preprint or publication."
+  },
+  {
+    "id": "AMPS13",
+    "type": "article-journal",
+    "title": "Black holes: complementarity or firewalls?",
+    "author": [
+      {
+        "family": "Almheiri",
+        "given": "A."
+      },
+      {
+        "family": "Marolf",
+        "given": "D."
+      },
+      {
+        "family": "Polchinski",
+        "given": "J."
+      },
+      {
+        "family": "Sully",
+        "given": "J."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "container-title": "Journal of High Energy Physics",
+    "container-title-short": "JHEP",
+    "volume": "02",
+    "page": "062",
+    "DOI": "10.1007/JHEP02(2013)062",
+    "URL": "https://arxiv.org/abs/1207.3123"
+  },
+  {
+    "id": "Ban20",
+    "type": "article-journal",
+    "title": "Holographic space-time and quantum information",
+    "author": [
+      {
+        "family": "Banks",
+        "given": "T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020
+        ]
+      ]
+    },
+    "container-title": "Frontiers in Physics",
+    "volume": "8",
+    "page": "111",
+    "DOI": "10.3389/fphy.2020.00111",
+    "URL": "https://doi.org/10.3389/fphy.2020.00111",
+    "note": "arXiv:2001.08205"
+  },
+  {
+    "id": "BC94",
+    "type": "article-journal",
+    "title": "Statistical distance and the geometry of quantum states",
+    "author": [
+      {
+        "family": "Braunstein",
+        "given": "S. L."
+      },
+      {
+        "family": "Caves",
+        "given": "C. M."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "72",
+    "issue": "22",
+    "page": "3439-3443",
+    "DOI": "10.1103/PhysRevLett.72.3439"
+  },
+  {
+    "id": "Bos17",
+    "type": "article-journal",
+    "title": "Spin entanglement witness for quantum gravity",
+    "author": [
+      {
+        "family": "Bose",
+        "given": "S."
+      },
+      {
+        "family": "Mazumdar",
+        "given": "A."
+      },
+      {
+        "family": "Morley",
+        "given": "G. W."
+      },
+      {
+        "family": "Ulbricht",
+        "given": "H."
+      },
+      {
+        "family": "Toroš",
+        "given": "M."
+      },
+      {
+        "family": "Paternostro",
+        "given": "M."
+      },
+      {
+        "family": "Geraci",
+        "given": "A. A."
+      },
+      {
+        "family": "Barker",
+        "given": "P. F."
+      },
+      {
+        "family": "Kim",
+        "given": "M. S."
+      },
+      {
+        "family": "Milburn",
+        "given": "G."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "119",
+    "issue": "24",
+    "page": "240401",
+    "DOI": "10.1103/PhysRevLett.119.240401",
+    "note": "The bibliography entry also cites the companion paper C. Marletto and V. Vedral, \"Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity\", Phys. Rev. Lett. 119 (2017) 240402, doi:10.1103/PhysRevLett.119.240402."
+  },
+  {
+    "id": "BD82",
+    "type": "book",
+    "title": "Quantum Fields in Curved Space",
+    "author": [
+      {
+        "family": "Birrell",
+        "given": "N. D."
+      },
+      {
+        "family": "Davies",
+        "given": "P. C. W."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1982
+        ]
+      ]
+    },
+    "publisher": "Cambridge University Press",
+    "publisher-place": "Cambridge",
+    "DOI": "10.1017/CBO9780511622632"
+  },
+  {
+    "id": "BW76",
+    "type": "article-journal",
+    "title": "On the duality condition for quantum fields",
+    "author": [
+      {
+        "family": "Bisognano",
+        "given": "J. J."
+      },
+      {
+        "family": "Wichmann",
+        "given": "E. H."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "container-title": "Journal of Mathematical Physics",
+    "volume": "17",
+    "issue": "3",
+    "page": "303-321",
+    "DOI": "10.1063/1.522898"
+  },
+  {
+    "id": "COW75",
+    "type": "article-journal",
+    "title": "Observation of gravitationally induced quantum interference",
+    "author": [
+      {
+        "family": "Colella",
+        "given": "R."
+      },
+      {
+        "family": "Overhauser",
+        "given": "A. W."
+      },
+      {
+        "family": "Werner",
+        "given": "S. A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1975
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "34",
+    "issue": "23",
+    "page": "1472-1474",
+    "DOI": "10.1103/PhysRevLett.34.1472"
+  },
+  {
+    "id": "CW6",
+    "type": "article",
+    "title": "The Crystalline Worldsheet: A String Theoretical Framework based on 𝔽₁ for the de Sitter observer problem",
+    "author": [
+      {
+        "given": "Jorge Armando",
+        "family": "González García"
+      },
+      {
+        "given": "Víctor Manuel",
+        "family": "González García"
+      },
+      {
+        "given": "Luz María",
+        "family": "García Ordóñez"
+      },
+      {
+        "given": "Itzel Marion",
+        "family": "Dressler Pérez"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "container-title": "Zenodo",
+    "DOI": "10.5281/zenodo.21343602",
+    "URL": "https://doi.org/10.5281/zenodo.21343602",
+    "note": "Preprint, version 1.3.0, issued 2026-11-27."
+  },
+  {
+    "id": "DL97",
+    "type": "article-journal",
+    "title": "Accelerated detectors and temperature in (anti-) de Sitter spaces",
+    "author": [
+      {
+        "family": "Deser",
+        "given": "S."
+      },
+      {
+        "family": "Levin",
+        "given": "O."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1997
+        ]
+      ]
+    },
+    "container-title": "Classical and Quantum Gravity",
+    "volume": "14",
+    "issue": "9",
+    "page": "L163-L168",
+    "DOI": "10.1088/0264-9381/14/9/003"
+  },
+  {
+    "id": "dB25",
+    "type": "article-journal",
+    "title": "Recherches sur la théorie des quanta",
+    "author": [
+      {
+        "family": "de Broglie",
+        "given": "L."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1925
+        ]
+      ]
+    },
+    "container-title": "Annales de Physique",
+    "volume": "10",
+    "issue": "3",
+    "page": "22-128",
+    "DOI": "10.1051/anphys/192510030022"
+  },
+  {
+    "id": "Dio87",
+    "type": "article-journal",
+    "title": "A universal master equation for the gravitational violation of quantum mechanics",
+    "author": [
+      {
+        "family": "Diósi",
+        "given": "L."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "container-title": "Physics Letters A",
+    "volume": "120",
+    "issue": "8",
+    "page": "377-381",
+    "DOI": "10.1016/0375-9601(87)90681-5"
+  },
+  {
+    "id": "Dio89",
+    "type": "article-journal",
+    "title": "Models for universal reduction of macroscopic quantum fluctuations",
+    "author": [
+      {
+        "family": "Diósi",
+        "given": "L."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1989
+        ]
+      ]
+    },
+    "container-title": "Physical Review A",
+    "volume": "40",
+    "issue": "3",
+    "page": "1165-1174",
+    "DOI": "10.1103/PhysRevA.40.1165",
+    "URL": "https://doi.org/10.1103/PhysRevA.40.1165"
+  },
+  {
+    "id": "Don21",
+    "type": "article-journal",
+    "title": "Underground test of gravity-related wave function collapse",
+    "author": [
+      {
+        "family": "Donadi",
+        "given": "S."
+      },
+      {
+        "family": "Piscicchia",
+        "given": "K."
+      },
+      {
+        "family": "Curceanu",
+        "given": "C."
+      },
+      {
+        "family": "Diósi",
+        "given": "L."
+      },
+      {
+        "family": "Laubenstein",
+        "given": "M."
+      },
+      {
+        "family": "Bassi",
+        "given": "A."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2021
+        ]
+      ]
+    },
+    "container-title": "Nature Physics",
+    "volume": "17",
+    "issue": "1",
+    "page": "74-78",
+    "DOI": "10.1038/s41567-020-1008-4"
+  },
+  {
+    "id": "FFF16",
+    "type": "book",
+    "title": "Fashion, Faith, and Fantasy in the New Physics of the Universe",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "R."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "publisher": "Princeton University Press",
+    "publisher-place": "Princeton",
+    "DOI": "10.1515/9781400880287"
+  },
+  {
+    "id": "GB22",
+    "type": "article-journal",
+    "title": "Quantum superposition of spacetimes obeys Einstein's equivalence principle",
+    "author": [
+      {
+        "family": "Giacomini",
+        "given": "F."
+      },
+      {
+        "family": "Brukner",
+        "given": "Č."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "container-title": "AVS Quantum Science",
+    "volume": "4",
+    "issue": "1",
+    "page": "015601",
+    "DOI": "10.1116/5.0070018"
+  },
+  {
+    "id": "GH77",
+    "type": "article-journal",
+    "title": "Cosmological event horizons, thermodynamics, and particle creation",
+    "author": [
+      {
+        "family": "Gibbons",
+        "given": "G. W."
+      },
+      {
+        "family": "Hawking",
+        "given": "S. W."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1977
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "container-title-short": "Phys. Rev. D",
+    "volume": "15",
+    "page": "2738",
+    "DOI": "10.1103/PhysRevD.15.2738"
+  },
+  {
+    "id": "HPF19",
+    "type": "article-journal",
+    "title": "Exploring the unification of quantum theory and general relativity with a Bose–Einstein condensate",
+    "author": [
+      {
+        "given": "Richard",
+        "family": "Howl"
+      },
+      {
+        "given": "Roger",
+        "family": "Penrose"
+      },
+      {
+        "given": "Ivette",
+        "family": "Fuentes"
+      }
+    ],
+    "container-title": "New Journal of Physics",
+    "volume": "21",
+    "issue": "4",
+    "page": "043047",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.1088/1367-2630/ab104a",
+    "URL": "https://doi.org/10.1088/1367-2630/ab104a"
+  },
+  {
+    "id": "Haw88",
+    "type": "article-journal",
+    "title": "Wormholes in spacetime",
+    "author": [
+      {
+        "given": "S. W.",
+        "family": "Hawking"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "37",
+    "issue": "4",
+    "page": "904-910",
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.37.904",
+    "URL": "https://doi.org/10.1103/PhysRevD.37.904"
+  },
+  {
+    "id": "Haw05",
+    "type": "article-journal",
+    "title": "Information loss in black holes",
+    "author": [
+      {
+        "given": "S. W.",
+        "family": "Hawking"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "72",
+    "issue": "8",
+    "page": "084013",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.72.084013",
+    "URL": "https://doi.org/10.1103/PhysRevD.72.084013"
+  },
+  {
+    "id": "Jac95",
+    "type": "article-journal",
+    "title": "Thermodynamics of spacetime: the Einstein equation of state",
+    "author": [
+      {
+        "given": "T.",
+        "family": "Jacobson"
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "75",
+    "issue": "7",
+    "page": "1260-1263",
+    "issued": {
+      "date-parts": [
+        [
+          1995
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.75.1260",
+    "URL": "https://arxiv.org/abs/gr-qc/9504004"
+  },
+  {
+    "id": "JZ85",
+    "type": "article-journal",
+    "title": "The emergence of classical properties through interaction with the environment",
+    "author": [
+      {
+        "given": "E.",
+        "family": "Joos"
+      },
+      {
+        "given": "H. D.",
+        "family": "Zeh"
+      }
+    ],
+    "container-title": "Zeitschrift für Physik B Condensed Matter",
+    "volume": "59",
+    "issue": "2",
+    "page": "223-243",
+    "issued": {
+      "date-parts": [
+        [
+          1985
+        ]
+      ]
+    },
+    "DOI": "10.1007/BF01725541",
+    "URL": "https://doi.org/10.1007/BF01725541"
+  },
+  {
+    "id": "Kie26",
+    "type": "article-journal",
+    "title": "Metrological approach to the emergence of classical objectivity",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Kiely"
+      },
+      {
+        "given": "D. A.",
+        "family": "Chisholm"
+      },
+      {
+        "given": "A.",
+        "family": "Touil"
+      },
+      {
+        "given": "S.",
+        "family": "Deffner"
+      },
+      {
+        "given": "G. T.",
+        "family": "Landi"
+      },
+      {
+        "given": "S.",
+        "family": "Campbell"
+      }
+    ],
+    "container-title": "Physical Review A",
+    "volume": "113",
+    "issue": "2",
+    "page": "022403",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1103/hn78-7xx3"
+  },
+  {
+    "id": "KR24",
+    "type": "article-journal",
+    "title": "On functional freedom and Penrose's critiques of string theory",
+    "author": [
+      {
+        "given": "Matěj",
+        "family": "Krátký"
+      },
+      {
+        "given": "James",
+        "family": "Read"
+      }
+    ],
+    "container-title": "Philosophy of Physics",
+    "volume": "2",
+    "issue": "1",
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.31389/pop.100",
+    "note": "Preprint also posted as arXiv:2509.21515"
+  },
+  {
+    "id": "KS00",
+    "type": "article-journal",
+    "title": "Supergravity and a confining gauge theory: duality cascades and χSB-resolution of naked singularities",
+    "author": [
+      {
+        "given": "I. R.",
+        "family": "Klebanov"
+      },
+      {
+        "given": "M. J.",
+        "family": "Strassler"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "08",
+    "page": "052",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "DOI": "10.1088/1126-6708/2000/08/052"
+  },
+  {
+    "id": "Kov15",
+    "type": "article-journal",
+    "title": "Quantum superposition at the half-metre scale",
+    "author": [
+      {
+        "given": "T.",
+        "family": "Kovachy"
+      },
+      {
+        "given": "P.",
+        "family": "Asenbaum"
+      },
+      {
+        "given": "C.",
+        "family": "Overstreet"
+      },
+      {
+        "given": "C. A.",
+        "family": "Donnelly"
+      },
+      {
+        "given": "S. M.",
+        "family": "Dickerson"
+      },
+      {
+        "given": "A.",
+        "family": "Sugarbaker"
+      },
+      {
+        "given": "J. M.",
+        "family": "Hogan"
+      },
+      {
+        "given": "M. A.",
+        "family": "Kasevich"
+      }
+    ],
+    "container-title": "Nature",
+    "volume": "528",
+    "issue": "7583",
+    "page": "530-533",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "DOI": "10.1038/nature16155",
+    "URL": "https://doi.org/10.1038/nature16155"
+  },
+  {
+    "id": "Lan13",
+    "type": "article-journal",
+    "title": "A clock directly linking time to a particle's mass",
+    "author": [
+      {
+        "given": "Shau-Yu",
+        "family": "Lan"
+      },
+      {
+        "given": "Pei-Chen",
+        "family": "Kuan"
+      },
+      {
+        "given": "Brian",
+        "family": "Estey"
+      },
+      {
+        "given": "Damon",
+        "family": "English"
+      },
+      {
+        "given": "Justin M.",
+        "family": "Brown"
+      },
+      {
+        "given": "Michael A.",
+        "family": "Hohensee"
+      },
+      {
+        "given": "Holger",
+        "family": "Müller"
+      }
+    ],
+    "container-title": "Science",
+    "volume": "339",
+    "issue": "6119",
+    "page": "554-557",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1126/science.1230767",
+    "URL": "https://doi.org/10.1126/science.1230767"
+  },
+  {
+    "id": "Mal98",
+    "type": "article-journal",
+    "title": "The large N limit of superconformal field theories and supergravity",
+    "author": [
+      {
+        "given": "Juan",
+        "family": "Maldacena"
+      }
+    ],
+    "container-title": "Advances in Theoretical and Mathematical Physics",
+    "volume": "2",
+    "issue": "2",
+    "page": "231-252",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.4310/ATMP.1998.v2.n2.a1",
+    "URL": "https://doi.org/10.4310/ATMP.1998.v2.n2.a1"
+  },
+  {
+    "id": "MAQRO",
+    "type": "article-journal",
+    "title": "Macroscopic quantum resonators (MAQRO)",
+    "author": [
+      {
+        "given": "Rainer",
+        "family": "Kaltenbaek"
+      },
+      {
+        "given": "Gerald",
+        "family": "Hechenblaikner"
+      },
+      {
+        "given": "Nikolai",
+        "family": "Kiesel"
+      },
+      {
+        "given": "Oriol",
+        "family": "Romero-Isart"
+      },
+      {
+        "given": "Keith C.",
+        "family": "Schwab"
+      },
+      {
+        "given": "Ulrich",
+        "family": "Johann"
+      },
+      {
+        "given": "Markus",
+        "family": "Aspelmeyer"
+      }
+    ],
+    "container-title": "Experimental Astronomy",
+    "volume": "34",
+    "issue": "2",
+    "page": "123-164",
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "DOI": "10.1007/s10686-012-9292-3",
+    "note": "Preprint: arXiv:1201.4756"
+  },
+  {
+    "id": "ML98",
+    "type": "article-journal",
+    "title": "The maximum speed of dynamical evolution",
+    "author": [
+      {
+        "given": "Norman",
+        "family": "Margolus"
+      },
+      {
+        "given": "Lev B.",
+        "family": "Levitin"
+      }
+    ],
+    "container-title": "Physica D: Nonlinear Phenomena",
+    "volume": "120",
+    "issue": "1-2",
+    "page": "188-195",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1016/S0167-2789(98)00054-2"
+  },
+  {
+    "id": "MS13",
+    "type": "article-journal",
+    "title": "Cool horizons for entangled black holes",
+    "author": [
+      {
+        "given": "J.",
+        "family": "Maldacena"
+      },
+      {
+        "given": "L.",
+        "family": "Susskind"
+      }
+    ],
+    "container-title": "Fortschritte der Physik",
+    "volume": "61",
+    "issue": "9",
+    "page": "781-811",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1002/prop.201300020",
+    "URL": "https://arxiv.org/abs/1306.0533"
+  },
+  {
+    "id": "MT45",
+    "type": "article-journal",
+    "title": "The uncertainty relation between energy and time in non-relativistic quantum mechanics",
+    "author": [
+      {
+        "given": "L.",
+        "family": "Mandelstam"
+      },
+      {
+        "given": "I.",
+        "family": "Tamm"
+      }
+    ],
+    "container-title": "Journal of Physics USSR",
+    "volume": "9",
+    "page": "249-254",
+    "issued": {
+      "date-parts": [
+        [
+          1945
+        ]
+      ]
+    },
+    "note": "No DOI for the 1945 article (Crossref lists only a 1991 Springer reprint)"
+  },
+  {
+    "id": "NPT96",
+    "type": "article-journal",
+    "title": "How hot is the de Sitter space?",
+    "author": [
+      {
+        "given": "H.",
+        "family": "Narnhofer"
+      },
+      {
+        "given": "I.",
+        "family": "Peter"
+      },
+      {
+        "given": "W.",
+        "family": "Thirring"
+      }
+    ],
+    "container-title": "International Journal of Modern Physics B",
+    "volume": "10",
+    "page": "1507-1520",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "DOI": "10.1142/S0217979296000611",
+    "URL": "https://doi.org/10.1142/S0217979296000611"
+  },
+  {
+    "id": "Pag93",
+    "type": "article-journal",
+    "title": "Average entropy of a subsystem",
+    "author": [
+      {
+        "family": "Page",
+        "given": "Don N."
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "71",
+    "issue": "9",
+    "page": "1291-1294",
+    "issued": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.71.1291"
+  },
+  {
+    "id": "Pen96",
+    "type": "article-journal",
+    "title": "On gravity's role in quantum state reduction",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "container-title": "General Relativity and Gravitation",
+    "volume": "28",
+    "issue": "5",
+    "page": "581-600",
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "DOI": "10.1007/BF02105068"
+  },
+  {
+    "id": "Pen14",
+    "type": "article-journal",
+    "title": "On the gravitization of quantum mechanics 1: quantum state reduction",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "container-title": "Foundations of Physics",
+    "volume": "44",
+    "issue": "5",
+    "page": "557-575",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/s10701-013-9770-0"
+  },
+  {
+    "id": "Pen14b",
+    "type": "article-journal",
+    "title": "On the gravitization of quantum mechanics 2: conformal cyclic cosmology",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "container-title": "Foundations of Physics",
+    "volume": "44",
+    "issue": "8",
+    "page": "873-890",
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "DOI": "10.1007/s10701-013-9763-z"
+  },
+  {
+    "id": "Pen03",
+    "type": "chapter",
+    "title": "On the instability of extra space dimensions",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "editor": [
+      {
+        "family": "Gibbons",
+        "given": "G. W."
+      },
+      {
+        "family": "Shellard",
+        "given": "E. P. S."
+      },
+      {
+        "family": "Rankin",
+        "given": "S. J."
+      }
+    ],
+    "container-title": "The Future of Theoretical Physics and Cosmology",
+    "page": "185-201",
+    "publisher": "Cambridge University Press",
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    }
+  },
+  {
+    "id": "Pen26",
+    "type": "article-journal",
+    "title": "On the curiously retro-causal effects of quantum state reduction in quantum reality",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "container-title": "Journal of Physics: Conference Series",
+    "volume": "3189",
+    "issue": "1",
+    "page": "012003",
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "DOI": "10.1088/1742-6596/3189/1/012003"
+  },
+  {
+    "id": "PZCB15",
+    "type": "article-journal",
+    "title": "Universal decoherence due to gravitational time dilation",
+    "author": [
+      {
+        "family": "Pikovski",
+        "given": "Igor"
+      },
+      {
+        "family": "Zych",
+        "given": "Magdalena"
+      },
+      {
+        "family": "Costa",
+        "given": "Fabio"
+      },
+      {
+        "family": "Brukner",
+        "given": "Časlav"
+      }
+    ],
+    "container-title": "Nature Physics",
+    "volume": "11",
+    "issue": "8",
+    "page": "668-672",
+    "issued": {
+      "date-parts": [
+        [
+          2015
+        ]
+      ]
+    },
+    "DOI": "10.1038/nphys3366"
+  },
+  {
+    "id": "RR04",
+    "type": "book",
+    "title": "The Road to Reality: A Complete Guide to the Laws of the Universe",
+    "author": [
+      {
+        "family": "Penrose",
+        "given": "Roger"
+      }
+    ],
+    "publisher": "Jonathan Cape",
+    "publisher-place": "London",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    }
+  },
+  {
+    "id": "RS99",
+    "type": "article-journal",
+    "title": "Large mass hierarchy from a small extra dimension",
+    "author": [
+      {
+        "given": "Lisa",
+        "family": "Randall"
+      },
+      {
+        "given": "Raman",
+        "family": "Sundrum"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "83",
+    "issue": "17",
+    "page": "3370-3373",
+    "DOI": "10.1103/PhysRevLett.83.3370"
+  },
+  {
+    "id": "RZ10",
+    "type": "article-journal",
+    "title": "Quantum Darwinism in an everyday environment: huge redundancy in scattered photons",
+    "author": [
+      {
+        "given": "C. Jess",
+        "family": "Riedel"
+      },
+      {
+        "given": "Wojciech H.",
+        "family": "Zurek"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "container-title": "Physical Review Letters",
+    "volume": "105",
+    "issue": "2",
+    "page": "020404",
+    "DOI": "10.1103/PhysRevLett.105.020404",
+    "note": "arXiv:1001.3419"
+  },
+  {
+    "id": "Sch05",
+    "type": "article-journal",
+    "title": "Decoherence, the measurement problem, and interpretations of quantum mechanics",
+    "author": [
+      {
+        "family": "Schlosshauer",
+        "given": "Maximilian"
+      }
+    ],
+    "container-title": "Reviews of Modern Physics",
+    "volume": "76",
+    "issue": "4",
+    "page": "1267-1305",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "DOI": "10.1103/RevModPhys.76.1267"
+  },
+  {
+    "id": "SSS19",
+    "type": "article",
+    "title": "JT gravity as a matrix integral",
+    "author": [
+      {
+        "given": "Phil",
+        "family": "Saad"
+      },
+      {
+        "given": "Stephen H.",
+        "family": "Shenker"
+      },
+      {
+        "given": "Douglas",
+        "family": "Stanford"
+      }
+    ],
+    "container-title": "arXiv",
+    "issued": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "DOI": "10.48550/arXiv.1903.11115",
+    "URL": "https://arxiv.org/abs/1903.11115"
+  },
+  {
+    "id": "SW98",
+    "type": "article",
+    "title": "The holographic bound in anti-de Sitter space",
+    "author": [
+      {
+        "family": "Susskind",
+        "given": "L."
+      },
+      {
+        "family": "Witten",
+        "given": "Edward"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "container-title": "arXiv",
+    "DOI": "10.48550/arXiv.hep-th/9805114",
+    "URL": "https://arxiv.org/abs/hep-th/9805114"
+  },
+  {
+    "id": "TE30",
+    "type": "article-journal",
+    "title": "Temperature equilibrium in a static gravitational field",
+    "author": [
+      {
+        "family": "Tolman",
+        "given": "Richard C."
+      },
+      {
+        "family": "Ehrenfest",
+        "given": "Paul"
+      }
+    ],
+    "container-title": "Physical Review",
+    "volume": "36",
+    "issue": "12",
+    "page": "1791-1798",
+    "issued": {
+      "date-parts": [
+        [
+          1930
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRev.36.1791"
+  },
+  {
+    "id": "Unr76",
+    "type": "article-journal",
+    "title": "Notes on black-hole evaporation",
+    "author": [
+      {
+        "family": "Unruh",
+        "given": "W. G."
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "14",
+    "issue": "4",
+    "page": "870-892",
+    "issued": {
+      "date-parts": [
+        [
+          1976
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.14.870"
+  },
+  {
+    "id": "Zur09",
+    "type": "article-journal",
+    "title": "Quantum Darwinism",
+    "author": [
+      {
+        "family": "Zurek",
+        "given": "Wojciech Hubert"
+      }
+    ],
+    "container-title": "Nature Physics",
+    "volume": "5",
+    "issue": "3",
+    "page": "181-188",
+    "issued": {
+      "date-parts": [
+        [
+          2009
+        ]
+      ]
+    },
+    "DOI": "10.1038/nphys1202"
+  }
+]
