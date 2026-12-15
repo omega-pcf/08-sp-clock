@@ -98,7 +98,7 @@ _B1_FIGURE_AT = re.compile(r"\$([\d.]+)\$ at \$\\sigma=(\d+)\$")
 # Its tail: "at $\sigma=\log_\golden(\Mpcf/\pi)=6.39$ (result B1)".
 _B1_CROSS_FIGURE = re.compile(r"=(\d+\.\d+)\$")
 _B1_SENTENCE_START = "The bridge carries the ratio of the clocks"
-_B1_SENTENCE_END = "(result B1)"
+_B1_SENTENCE_END = "(result B1"
 
 
 def test_bridge_ratio_is_a_cocycle_and_round_trip():

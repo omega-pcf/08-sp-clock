@@ -155,7 +155,7 @@ def test_mutual_pair_ratio_matches_phi_power_d_over_2():
     ).groups()
     theories = anchor(
         r"\\golden\^\{d/2\}=([\d.]+)\$, \$([\d.]+)\$ and \$([\d.]+)\$ "
-        r"\(result V2\)",
+        r"\(result V2,",
         tex,
     ).groups()
 
