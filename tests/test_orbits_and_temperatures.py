@@ -11,8 +11,8 @@ slicing of static observers
 Assertion styles (plan section 2):
 
 * **A** (parse-the-manuscript anchor) — E3 (six printed figures of
-  main.tex:704-706) and E8 (the printed lag and proper time of
-  main.tex:737-738);
+  main.tex:744-746) and E8 (the printed lag and proper time of
+  main.tex:777-778);
 * **B** (pure value/identity) — E1, E2, E4, E5, E6 and E7: the citing
   sentences carry no standalone arabic figure, so each test asserts
   the round's own rule with no tex parse (sympy, as the plan's ``sy``
@@ -21,16 +21,16 @@ Assertion styles (plan section 2):
 Manuscript sites covered (line numbers of the current ``main.tex``,
 refreshed against the file at the time of writing):
 
-* ``main.tex:691`` ("(result E1)") — E1;
-* ``main.tex:674`` and ``main.tex:1158`` ("(result E2)") — E2;
-* ``main.tex:704-706`` (``1.8\times10^{10}``, ``5.6\times10^{-11}``,
+* ``main.tex:731`` ("(result E1)") — E1;
+* ``main.tex:714`` and ``main.tex:1198`` ("(result E2)") — E2;
+* ``main.tex:744-746`` (``1.8\times10^{10}``, ``5.6\times10^{-11}``,
   ``-98.1``, ``9.2\times10^{15}``, ``4.0\times10^{-20}``,
   ``2.2\times10^{-30}``) — E3;
-* ``main.tex:668`` and ``main.tex:1158`` ("(result E4)") — E4;
-* ``main.tex:660`` ("(result E7)") — E7;
-* ``main.tex:737-738`` (``2.1\times10^{-20}``~s, ``\tau=0.049``~s) — E8;
-* ``main.tex:791`` ("(result E5)") — E5;
-* ``main.tex:1238`` ("(result E6)") — E6.
+* ``main.tex:708`` and ``main.tex:1198`` ("(result E4)") — E4;
+* ``main.tex:700`` ("(result E7)") — E7;
+* ``main.tex:777-778`` (``2.1\times10^{-20}``~s, ``\tau=0.049``~s) — E8;
+* ``main.tex:831`` ("(result E5)") — E5;
+* ``main.tex:1278`` ("(result E6)") — E6.
 
 No test here imports the delivered script: every computation is the
 round's own formula, ported literally (reconciliation rule 2).
@@ -62,11 +62,11 @@ sympy id of this group at ≤ 0.48 s (E2 0.48, E4 0.22, E1, E5 ≤ 0.05),
 and the marker follows the measurement.
 
 Reconciliation (plan section 6.1): ``2.2\times10^{-30}`` is also
-printed at main.tex:1100 for N1 — different claims (N1 owns the text
+printed at main.tex:1140 for N1 — different claims (N1 owns the text
 figures of that site, this module anchors the figure of E3's own
-sentence at main.tex:706), each test parses its own site and keeps its
+sentence at main.tex:746), each test parses its own site and keeps its
 own assertion; the same holds for ``0.049``~s (E8's input at
-main.tex:738, N1's lifetime row at main.tex:1110). The shared numbers
+main.tex:778, N1's lifetime row at main.tex:1150). The shared numbers
 themselves (``SIGMA_OBS``) live once in ``spclock.constants``.
 """
 from __future__ import annotations
@@ -98,7 +98,7 @@ G_EARTH = 9.80665
 def test_time_translation_keeps_the_static_radius():
     """E1 (script :557): the observer's time translation is the patch's dilatation.
 
-    Style B (plan row 63): main.tex:691 cites "(result E1)" and carries
+    Style B (plan row 63): main.tex:731 cites "(result E1)" and carries
     no standalone arabic figure, so the round's own symbolic rule
     (:552-556) asserts itself, exactly (sympy, as the plan's ``sy``
     column marks this row): in the planar slicing of the patch
@@ -122,7 +122,7 @@ def test_time_translation_keeps_the_static_radius():
 def test_accelerated_orbit_is_the_boost_orbit_of_the_patch():
     """E2 (script :576): the constant-acceleration orbit is the patch's boost orbit.
 
-    Style B (plan row 64): main.tex:674 (and main.tex:1158) cite
+    Style B (plan row 64): main.tex:714 (and main.tex:1198) cite
     "(result E2)" with no standalone figure, so the round's own rule
     (:558-576) asserts itself, exactly (sympy): for the helix of
     constant acceleration ``a`` on the sphere of radius ``R`` the four
@@ -187,7 +187,7 @@ def test_accelerated_orbit_is_the_boost_orbit_of_the_patch():
 def test_accelerated_observer_temperatures_and_shift():
     """E3 (script :583): the Earth-accelerated orbit's temperatures and level shift.
 
-    Style A (plan row 65). Anchors (main.tex:704-706): ``1.8\\times
+    Style A (plan row 65). Anchors (main.tex:744-746): ``1.8\\times
     10^{10}`` (a/H), ``5.6\\times10^{-11}`` (χ), ``-98.1`` (Δσ),
     ``9.2\\times10^{15}``~m (c²/g), ``4.0\\times10^{-20}``~K (Unruh)
     and ``2.2\\times10^{-30}``~K (Gibbons-Hawking of the geodesic
@@ -242,7 +242,7 @@ def test_accelerated_observer_temperatures_and_shift():
 def test_interval_is_rindler_and_two_point_is_periodic():
     """E4 (script :597): the interval along the orbit and its KMS period.
 
-    Style B (plan row 66): main.tex:668 (and main.tex:1158) cite
+    Style B (plan row 66): main.tex:708 (and main.tex:1198) cite
     "(result E4)" with no standalone figure, so the round's own rule
     (:588-598) asserts itself, exactly (sympy): along the boosted orbit
     the interval between points of proper time ``s`` apart is
@@ -303,7 +303,7 @@ def test_interval_is_rindler_and_two_point_is_periodic():
 def test_phase_terms_are_dilation_and_height_shift():
     """E7 (script :602): the cubic phase term is the dilation g^2 t^3/6c^2.
 
-    Style B (plan row 67): main.tex:660 cites "(result E7)" with no
+    Style B (plan row 67): main.tex:700 cites "(result E7)" with no
     standalone figure, so the round's own rule (:602-603) asserts
     itself, exactly (sympy): integrating the squared velocity over the
     clock ``int_0^t (g t')^2/2c^2 dt'`` gives ``g^2 t^3/6c^2``, the
@@ -319,7 +319,7 @@ def test_phase_terms_are_dilation_and_height_shift():
 def test_clock_reading_difference_is_g2_tau3_over_6c2():
     """E8 (script :608): the laboratory/falling-frame reading difference g^2 t^3/6c^2.
 
-    Style A (plan row 68): main.tex:737-738 print ``2.1\\times10^{-20}``~s
+    Style A (plan row 68): main.tex:777-778 print ``2.1\\times10^{-20}``~s
     for ``\\tau=0.049``~s. The proper time is the round's input (:606
     uses 0.049 s) — parsed from the sentence here, never retyped — and
     the recomputed difference asserts against the printed lag at the
@@ -341,7 +341,7 @@ def test_clock_reading_difference_is_g2_tau3_over_6c2():
 def test_energy_equals_the_temperature_variance_form():
     """E5 (script :619): E_G in temperature form and the ball's 3/5 per branch.
 
-    Style B (plan row 69): main.tex:791 cites "(result E5)" with no
+    Style B (plan row 69): main.tex:831 cites "(result E5)" with no
     standalone arabic figure, so the round's own three rules
     (:611-620) assert themselves, exactly (sympy): the substitution
     ``a = 2 pi c k_B T/hbar`` turns the first form of E_G into
@@ -388,7 +388,7 @@ def test_energy_equals_the_temperature_variance_form():
 def test_static_observers_share_the_time_slicing():
     """E6 (script :627): static observers of a patch share its simultaneity.
 
-    Style B (plan row 70): main.tex:1238 cites "(result E6)" with no
+    Style B (plan row 70): main.tex:1278 cites "(result E6)" with no
     standalone figure, so the round's own rule (:623-626) asserts
     itself, exactly (sympy): the four-velocity of every static observer
     at radius ``r`` — ``u = (1/chi, 0, 0, 0)`` in the static metric

@@ -12,7 +12,7 @@ Assertion styles (plan section 2):
 * **A** (parse-the-manuscript anchor) — H1 (the printed mode count
   ``3,8,16,29,50,84,140``), H3 (the printed Kretschmann ``40``) and
   D7 (the two printed ``=6`` constants and ``G_N = 1/2``);
-* **B** (pure value/identity) — H2: main.tex:1059-1060 cites
+* **B** (pure value/identity) — H2: main.tex:1099-1100 cites
   "(results H2 and H3)" and carries no standalone arabic figure for
   the Einstein condition, so the round's own symbolic rule asserts
   itself (sympy, as the plan's ``sy`` column marks rows 51 and 59).
@@ -20,15 +20,15 @@ Assertion styles (plan section 2):
 Manuscript sites covered (line numbers of the current ``main.tex``,
 refreshed against the file at the time of writing):
 
-* ``main.tex:1032`` (the telescoping equation), ``main.tex:1038``
-  ("(result H1)") and ``main.tex:1044`` (the figure ``3,8,16,29,50,
+* ``main.tex:1072`` (the telescoping equation), ``main.tex:1078``
+  ("(result H1)") and ``main.tex:1084`` (the figure ``3,8,16,29,50,
   84,140``) — H1;
-* ``main.tex:1049`` (the proposition's ``R_AB t^A t^B = 4``) and
-  ``main.tex:1059-1060`` ("(results H2 and H3)") — H2;
-* ``main.tex:295`` (``eq:intro-r7``) and ``main.tex:1051`` — both
+* ``main.tex:1089`` (the proposition's ``R_AB t^A t^B = 4``) and
+  ``main.tex:1099-1100`` ("(results H2 and H3)") — H2;
+* ``main.tex:335`` (``eq:intro-r7``) and ``main.tex:1091`` — both
   printed occurrences of ``R_{ABCD}R^{ABCD}=40`` — H3;
-* ``main.tex:560`` (both ``=6`` figures), ``main.tex:561``
-  (``G_N=\tfrac12``, "(result D7)") and ``main.tex:1075-1076`` (the
+* ``main.tex:600`` (both ``=6`` figures), ``main.tex:601``
+  (``G_N=\tfrac12``, "(result D7)") and ``main.tex:1115-1116`` (the
   second site of the claim, which repeats the two expressions without
   a figure) — D7. The plan's site note ``d=4`` has no literal in
   main.tex (measured: zero matches): the manuscript writes "four
@@ -51,9 +51,9 @@ no decimal literal is typed at any site.
 No ``slow`` marker: the plan's measurement (section 3) puts H2 at
 0.06 s and H3 at 0.18 s, and the marker follows the measurement.
 
-Reconciliation (plan section 6.1): the mode count of main.tex:1044 is
-asserted only here (H1 owns it), the ``=6`` constants of main.tex:560
-only here (D7 owns them), and the Kretschmann figure of main.tex:295
+Reconciliation (plan section 6.1): the mode count of main.tex:1084 is
+asserted only here (H1 owns it), the ``=6`` constants of main.tex:600
+only here (D7 owns them), and the Kretschmann figure of main.tex:335
 and :1051 only here (H3 owns it); no other module asserts any of
 these numbers.
 """
@@ -67,15 +67,15 @@ import sympy as sp
 from spclock.constants import SLACK_D7, SLACK_H1
 from spclock.harness import S, anchor, read_manuscript
 
-# Both printed occurrences of the Kretschmann figure (main.tex:295 in
-# eq:intro-r7 and main.tex:1051 in the proof of prop:converge).
+# Both printed occurrences of the Kretschmann figure (main.tex:335 in
+# eq:intro-r7 and main.tex:1091 in the proof of prop:converge).
 _KRETSCHMANN = re.compile(r"R_\{ABCD\}R\^\{ABCD\}=(\d+)")
 
 
 def test_bulk_below_a_level_fits_the_area_count():
     """H1 (script :403): the bulk below a level sums to S(k+2) - S(1).
 
-    Style A (plan row 50). Anchor: main.tex:1044 prints the accumulated
+    Style A (plan row 50). Anchor: main.tex:1084 prints the accumulated
     modes of matter ``3,8,16,29,50,84,140`` up to level 6 — the round's
     own count (:401) asserted against it with equality, the list being
     exact integers the manuscript prints as such. The identity of
@@ -83,7 +83,7 @@ def test_bulk_below_a_level_fits_the_area_count():
     ``S(k+2) - S(1)``, the area count of level k+2) asserts at the slack
     the round declares for this id, ``SLACK_H1`` relative to ``S(k+2)``
     (:400) — the site never types the product. Manuscript sites:
-    main.tex:1032 (the equation), main.tex:1038 ("(result H1)").
+    main.tex:1072 (the equation), main.tex:1078 ("(result H1)").
     """
     tex = read_manuscript()
     modes_figure = anchor(r"modes of matter are \$([\d,]+)\$", tex).group(1)
@@ -102,7 +102,7 @@ def test_bulk_below_a_level_fits_the_area_count():
 def test_throat_metric_satisfies_the_einstein_condition():
     """H2 (script :425): the throat obeys R_AB = -4 g_AB with R(t,t) = 4.
 
-    Style B (plan row 51): main.tex:1059-1060 cites "(results H2 and
+    Style B (plan row 51): main.tex:1099-1100 cites "(results H2 and
     H3)" and prints no standalone arabic figure for the condition, so
     the round's own symbolic rule (:407-426) asserts itself, exactly
     (sympy, as the plan's ``sy`` column marks this row): for the AdS5
@@ -112,8 +112,8 @@ def test_throat_metric_satisfies_the_einstein_condition():
     ``R(t,t) = 4 > 0`` (the temporal convergence Penrose's theorem
     needs) and the null direction ``R(k,k) = 0``.
 
-    Manuscript sites: main.tex:1049 (the proposition: ``R_AB t^A t^B
-    = 4``) and main.tex:1059-1060 (the cite).
+    Manuscript sites: main.tex:1089 (the proposition: ``R_AB t^A t^B
+    = 4``) and main.tex:1099-1100 (the cite).
     """
     w, t_, x1, x2, x3 = sp.symbols("w t x1 x2 x3", real=True)
     coords = [w, t_, x1, x2, x3]
@@ -173,8 +173,8 @@ def test_throat_metric_satisfies_the_einstein_condition():
 def test_throat_has_constant_curvature_and_finite_affine_reach():
     """H3 (script :516): constant curvature (Kretschmann 40), affine 1/E.
 
-    Style A (plan row 59). Anchors: main.tex:295 (``eq:intro-r7``) and
-    main.tex:1051 both print ``R_{ABCD}R^{ABCD}=40`` — every printed
+    Style A (plan row 59). Anchors: main.tex:335 (``eq:intro-r7``) and
+    main.tex:1091 both print ``R_{ABCD}R^{ABCD}=40`` — every printed
     occurrence is asserted against the round's Kretschmann of :512,
     ``2n(n-1)`` at ``n = 5``, with equality: the manuscript prints an
     exact integer and exactness is asserted exactly (no tolerance, no
@@ -183,7 +183,7 @@ def test_throat_has_constant_curvature_and_finite_affine_reach():
     and the two integrals of :513-514 (a radial null geodesic reaches
     the centre at affine ``1/E`` while the proper distance diverges)
     assert exactly in sympy, as the plan's ``sy`` column marks this
-    row. Manuscript site of the cite: main.tex:1059-1060.
+    row. Manuscript site of the cite: main.tex:1099-1100.
     """
     tex = read_manuscript()
     kretschmann_figures = _KRETSCHMANN.findall(tex)
@@ -253,11 +253,11 @@ def test_throat_has_constant_curvature_and_finite_affine_reach():
 def test_patch_and_throat_constants_agree_only_in_four_dimensions():
     r"""D7 (script :531): Lambda(0) = 3/G_N = 6 and |Lambda_5| = 6 only at d = 4.
 
-    Style A (plan row 61). Anchors: main.tex:560 prints both constants
+    Style A (plan row 61). Anchors: main.tex:600 prints both constants
     as ``=6`` (the patch ``\Lambda(0)=3/G_N=6`` and the throat
-    ``|\Lambda_5|=d(d-1)/2=6``), main.tex:561 prints ``G_N=\tfrac12``
+    ``|\Lambda_5|=d(d-1)/2=6``), main.tex:601 prints ``G_N=\tfrac12``
     — the value the recomputation reads, never retyped — and
-    main.tex:1075-1076 is the second site of the claim (result D7),
+    main.tex:1115-1116 is the second site of the claim (result D7),
     which repeats the expressions without a figure. The round's own
     rule (:532) is ``SLACK_D7`` on ``|3/G_N - 6|``; the combinatorial
     figure and the agreement of the two constants are exact integer

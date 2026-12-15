@@ -3,7 +3,7 @@ ids I.4a (three cases, ``slow``) and I.4b (mapping rows 7-10 of the
 port plan).
 
 Assertion styles (plan §2): both tests are **B** — the citing sentence
-(``main.tex:575-576``, "results I.4 of the script of §ssec:repro")
+(``main.tex:615-616``, "results I.4 of the script of §ssec:repro")
 carries no standalone arabic figure, so each test asserts the round's
 own rule with no tex parse: the space quadrature and the Monte Carlo
 estimate against the closed form ``EG_sphere``, at the slacks the
@@ -96,7 +96,7 @@ def test_field_quadrature_matches_the_closed_form():
     ``EG_sphere(lambda)`` at each lambda; the script's own check
     declares the slack ``SLACK_I4A`` (line 144), inherited verbatim.
 
-    Manuscript site: ``main.tex:575-576`` ("results I.4").
+    Manuscript site: ``main.tex:615-616`` ("results I.4").
 
     Measured ≈ 19.2 s for the three cases together → ``slow`` (plan §3;
     re-measured after the port).
@@ -118,7 +118,7 @@ def test_monte_carlo_energy_matches_the_closed_form():
     ball A2) and the seeded stream are kept exactly, so the estimate
     reproduces the shipped number (determinism rule).
 
-    Manuscript site: ``main.tex:575-576`` ("results I.4"). Measured
+    Manuscript site: ``main.tex:615-616`` ("results I.4"). Measured
     0.69 s — not slow.
     """
     rng = np.random.default_rng(SEED_I4B)

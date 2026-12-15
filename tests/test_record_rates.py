@@ -10,10 +10,10 @@ Ownership of ``tab:records`` is split by row (plan §6.1): this module
 asserts the photon rows through R5.2, the dilation rows through R8.1 and
 the two lifetime rows through N1 — never two tests on one row.
 
-Site lines are of the current manuscript — 1086 (``4×10⁻¹⁰`` s), 1111-
-1112 (``6.4×10⁻¹²``, ``1.5×10⁷``), 1113-1114 (``1.8×10²``, ``1.4×10⁴``),
-1109-1110 (``0.084``, ``0.049``), 868 (``-168.0``), 1100
-(``2.2×10⁻³⁰``), 1001 (``1.3×10⁻⁴``, ``2×10⁻¹⁰``), 1095 (result D3) —
+Site lines are of the current manuscript — 1126 (``4×10⁻¹⁰`` s), 1151-
+1152 (``6.4×10⁻¹²``, ``1.5×10⁷``), 1153-1154 (``1.8×10²``, ``1.4×10⁴``),
+1149-1150 (``0.084``, ``0.049``), 908 (``-168.0``), 1140
+(``2.2×10⁻³⁰``), 1041 (``1.3×10⁻⁴``, ``2×10⁻¹⁰``), 1135 (result D3) —
 and move with a prose edit: the wave that touches the sentence updates
 the pattern in the same pass (reconciliation rule 5).
 
@@ -76,7 +76,7 @@ def _cell_figure(cells: list[str] | None) -> str:
 def test_rubidium_phase_is_not_a_record():
     """R5.1 (script :249): πħ/mgd for rubidium at 54 cm is a phase, not a record.
 
-    Style A (plan row 30): main.tex:1086 prints ``4\\times10^{-10}``~s
+    Style A (plan row 30): main.tex:1126 prints ``4\\times10^{-10}``~s
     for πħ/mgd. The round's own rule (:250) is the band
     ``SLACK_R5_1_LO < x < SLACK_R5_1_HI``; the anchor additionally holds
     at the figure's printed precision (1e-10), so both admissible
@@ -95,7 +95,7 @@ def test_rubidium_phase_is_not_a_record():
 def test_thermal_photon_times_match_table_records():
     """R5.2 (script :255): the photon rows of tab:records.
 
-    Style A (plan row 31): main.tex:1111-1112 print ``6.4\\times10^{-12}``~s
+    Style A (plan row 31): main.tex:1151-1152 print ``6.4\\times10^{-12}``~s
     (300 K) and ``1.5\\times10^{7}``~s (2.725 K) — the photon rows this
     test owns (plan §6.1: N1 owns the lifetime rows, R8.1 the dilation
     rows). The round's own rule (:256) is the two relative slacks named
@@ -130,7 +130,7 @@ def test_thermal_photon_times_match_table_records():
 def test_time_dilation_times_match_table_records():
     """R8.1 (script :305): the dilation rows of tab:records.
 
-    Style A (plan row 39): main.tex:1113-1114 print ``1.8\\times10^{2}``~s
+    Style A (plan row 39): main.tex:1153-1154 print ``1.8\\times10^{2}``~s
     (300 K) and ``1.4\\times10^{4}``~s (4 K) — the dilation rows this
     test owns (plan §6.1). Both assert at their printed precision (10 s
     and 10³ s): the script's own 0.01 relatives and its ratio sub-check
@@ -161,7 +161,7 @@ def test_time_dilation_times_match_table_records():
 def test_relative_dilation_phase_is_the_clock_term():
     """D3 (script :379): the relative dilation phase is the clock's gtz term.
 
-    Style B (plan row 47): main.tex:1095 cites the result and prints no
+    Style B (plan row 47): main.tex:1135 cites the result and prints no
     standalone arabic figure, so no tex is parsed and the round's own
     rule (:379) asserts itself — with ``mc² -> E_int`` the difference of
     the two clock phases simplifies to ``E_int g Δx t /(ħ c²)``, exactly
@@ -185,15 +185,15 @@ def test_text_figures_match_their_recomputations():
     """N1 (script :547): every figure the prose prints for the text.
 
     Style A (plan row 62). Anchors: the two lifetime rows of
-    tab:records (main.tex:1109-1110, ``0.084`` and ``0.049`` — the rows
-    this test owns, plan §6.1), the nucleon level main.tex:868
-    (``-168.0``), main.tex:1100 (``2.2\\times10^{-30}``) and
-    main.tex:1001 (``1.3\\times10^{-4}``, ``2\\times10^{-10}``). Every
+    tab:records (main.tex:1149-1150, ``0.084`` and ``0.049`` — the rows
+    this test owns, plan §6.1), the nucleon level main.tex:908
+    (``-168.0``), main.tex:1140 (``2.2\\times10^{-30}``) and
+    main.tex:1041 (``1.3\\times10^{-4}``, ``2\\times10^{-10}``). Every
     figure asserts at its printed precision; the round's own rule
     (:548-549) additionally asserts the four slacks whose center the
     manuscript prints. ``SLACK_N1_TC`` and ``SLACK_N1_D35`` are not
     asserted: the script centers them on 0.0835 and 2.2e-10, which
-    nothing prints (main.tex:1109 prints 0.084, main.tex:1001 prints
+    nothing prints (main.tex:1149 prints 0.084, main.tex:1041 prints
     2e-10 — both anchored above at printed precision), and retyping an
     unprinted figure is what the parse rule exists to prevent.
     """

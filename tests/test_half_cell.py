@@ -6,10 +6,10 @@ discussion saturation (line 374). Styles: R6.1, R6.3 and D2 anchor a
 figure ``main.tex`` prints (A); R6.2 and R6.4 assert the round's own
 identity (B).
 
-Site lines are of the current manuscript — 850 (``eq:halfcell``), 854
-(``7.69`` μg, ``r_s >= ℓ/2``), 858-859 (the proof cites R6.1 and R6.2),
-870-871 (``312.76``, ``0.34``%), 493 (``M = 313.84``), 1098 (result
-R6.4), 558-559 (``-1.4404``, ``S = π/2``, ``z = ϱ = ½``) — and move with
+Site lines are of the current manuscript — 890 (``eq:halfcell``), 894
+(``7.69`` μg, ``r_s >= ℓ/2``), 898-899 (the proof cites R6.1 and R6.2),
+910-911 (``312.76``, ``0.34``%), 533 (``M = 313.84``), 1138 (result
+R6.4), 598-599 (``-1.4404``, ``S = π/2``, ``z = ϱ = ½``) — and move with
 a prose edit: the wave that touches the sentence updates the pattern in
 the same pass (reconciliation rule 5).
 
@@ -20,7 +20,7 @@ script's own check declares, named in ``spclock.constants``
 R6.2 and D2 are *not* named there, so those two sites type no literal:
 they assert the identity exactly, and exactness implies the bound.
 
-Reconciliation (plan §6.1): the ``-1.4404`` of main.tex:558 is asserted
+Reconciliation (plan §6.1): the ``-1.4404`` of main.tex:598 is asserted
 here once, by R6.1 (the threshold claim); D2 repeats no decimal anchor
 and keeps only its own ``z = ϱ = ½`` figure.
 """
@@ -56,8 +56,8 @@ M_PROTON_MEV = 938.272
 def test_horizon_saturates_the_area_law_at_planck_over_2sqrt2():
     """R6.1 (script :261): the horizon sits on the saturation iff m >= m_P/2√2.
 
-    Style A (plan row 32). Anchors: main.tex:854 prints the threshold
-    mass ``7.69`` μg and the bound ``r_s >= ℓ/2``; main.tex:558 prints
+    Style A (plan row 32). Anchors: main.tex:894 prints the threshold
+    mass ``7.69`` μg and the bound ``r_s >= ℓ/2``; main.tex:598 prints
     ``σ_sat = -1.4404`` (this test owns that decimal — plan §6.1, D2
     does not repeat it). The round's own rule is the three slacks of
     :262 named in constants: ``SLACK_R6_1_UG`` on the mass,
@@ -84,8 +84,8 @@ def test_horizon_saturates_the_area_law_at_planck_over_2sqrt2():
 def test_half_cell_threshold_is_pi_over_two_bits():
     """R6.2 (script :263): ΔS >= M_PCF·ε0/2 = π/2 — the half cell.
 
-    Style B (plan row 33): main.tex:850 (``ΔS >= M_PCF ε0/2 = π/2``) and
-    main.tex:558 (``S = π/2``) carry no standalone arabic figure, so no
+    Style B (plan row 33): main.tex:890 (``ΔS >= M_PCF ε0/2 = π/2``) and
+    main.tex:598 (``S = π/2``) carry no standalone arabic figure, so no
     tex is parsed and the round's own rule (:263) asserts itself:
     ``M_PCF·ε0/2`` and ``π/2`` are the same float here (difference
     0.0), strictly inside the script's declared ``|diff| < 1e-12`` —
@@ -98,8 +98,8 @@ def test_half_cell_threshold_is_pi_over_two_bits():
 def test_bit_mass_is_the_constituent_mass():
     """R6.3 (script :268): the mass of a bit is the constituent mass m_p/3.
 
-    Style A (plan row 34). Anchors: main.tex:870 prints ``m_p/3 =
-    312.76`` MeV, main.tex:871 prints ``0.34``% and main.tex:493 prints
+    Style A (plan row 34). Anchors: main.tex:910 prints ``m_p/3 =
+    312.76`` MeV, main.tex:911 prints ``0.34``% and main.tex:533 prints
     ``M = 313.84`` MeV. The round's own rule (:269) is ``SLACK_R6_3``
     on the percentage deviation, asserted against the parsed figure; the
     two mass figures assert at their printed precision (0.01 MeV).
@@ -121,7 +121,7 @@ def test_bit_mass_is_the_constituent_mass():
 def test_newtonian_hamiltonian_separates_the_centre_of_mass():
     """R6.4 (script :276): the Newtonian H separates the centre of mass.
 
-    Style B (plan row 35): main.tex:1098 cites the result and prints no
+    Style B (plan row 35): main.tex:1138 cites the result and prints no
     figure, so the round's own rule (:276) is asserted directly — the
     internal Hamiltonian, rewritten around the centre of mass, equals
     ``P²/4m + p_r²/m + k r²/2`` (sympy, exact).
@@ -146,11 +146,11 @@ def test_newtonian_hamiltonian_separates_the_centre_of_mass():
 def test_area_law_saturates_at_z_one_half():
     """D2 (script :374): 2πz² >= πz iff z >= 1/2, and z = ϱ = 1/2 at σ_sat.
 
-    Style A (plan row 46): main.tex:559 prints ``z = ϱ = ½`` — the
+    Style A (plan row 46): main.tex:599 prints ``z = ϱ = ½`` — the
     figure this test parses and the two radii are asserted against,
     exactly, the way the script's own :374 solve does (sympy, as the
     plan's ``sy`` column marks this row). The ``-1.4404`` of
-    main.tex:558 belongs to R6.1 (plan §6.1, one owner per claim), so no
+    main.tex:598 belongs to R6.1 (plan §6.1, one owner per claim), so no
     decimal is asserted twice here. The script's 1e-12 bounds behind
     :374 are not named in ``spclock.constants``: the exact identities
     imply them, so no literal is typed.

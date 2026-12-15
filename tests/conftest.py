@@ -19,5 +19,11 @@ def pytest_collection_modifyitems(config, items):
 
     Collection is complete before any test runs, so no ordering is
     needed; the attribute is read through ``request.config``.
+
+    The list is COPIED: pytest filters ``items`` in place when ``-m`` or
+    ``-k`` deselects, and the contract must see the whole collection — a
+    citation to the ``slow`` test has to resolve while ``pnpm run
+    validate`` runs the suite with ``-m 'not slow'`` (probe: the live
+    object holds 2 of 3 items under that filter, the copy holds 3).
     """
-    config._spclock_items = items
+    config._spclock_items = list(items)

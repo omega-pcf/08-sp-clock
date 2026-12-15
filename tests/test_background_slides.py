@@ -15,13 +15,13 @@ Assertion styles (plan §2):
 Manuscript sites covered (line numbers of the current ``main.tex``,
 refreshed against the file at the time of writing):
 
-* ``main.tex:647-648`` — the two slide rules of I.1c;
-* ``main.tex:652`` — "Both steps are verified symbolically (results
+* ``main.tex:687-688`` — the two slide rules of I.1c;
+* ``main.tex:692`` — "Both steps are verified symbolically (results
   I.1 and I.2)" (I.1a, I.1b and I.2; the limit of ``eq:clockphase``
-  itself is at ``main.tex:641``);
-* ``main.tex:730`` (``eq:tau``, ``tau = pi hbar / E_G``) and
-  ``main.tex:736`` — "(results I.3 and C2)" (I.3);
-* ``main.tex:132`` and ``main.tex:454`` — the printed ``67.846`` (I.6).
+  itself is at ``main.tex:681``);
+* ``main.tex:770`` (``eq:tau``, ``tau = pi hbar / E_G``) and
+  ``main.tex:776`` — "(results I.3 and C2)" (I.3);
+* ``main.tex:172`` and ``main.tex:494`` — the printed ``67.846`` (I.6).
 
 No test here imports the delivered script: every computation is the
 round's own formula, ported literally (reconciliation rule 2). The
@@ -43,7 +43,7 @@ from spclock.harness import printed_precision, read_manuscript
 
 # A-style anchor (I.6): both printed occurrences of M_PCF carry the
 # definition "6\sqrt3\,\pi/\log\golden=" followed by the figure
-# (main.tex:132 in the notation table, main.tex:454 in imp:tower).
+# (main.tex:172 in the notation table, main.tex:494 in imp:tower).
 _MPCF_FIGURE = re.compile(r"6\\sqrt3\\,\\pi/\\log\\golden=(\d+\.\d+)")
 
 
@@ -56,7 +56,7 @@ def test_free_falling_frame_wave_solves_free_schrodinger():
     equation: the residual ``i hbar d_T Psi + hbar^2/(2m) d_ZZ Psi``
     simplifies to zero (the round's own symbolic rule, script line 104).
 
-    Manuscript site: ``main.tex:652`` ("Both steps are verified
+    Manuscript site: ``main.tex:692`` ("Both steps are verified
     symbolically (results I.1 and I.2)").
     """
     m, hb, s0 = sp.symbols("m hbar s", positive=True)
@@ -79,7 +79,7 @@ def test_newton_potential_wave_solves_the_drifting_equation():
     downwards): the residual divided by ``psi`` simplifies to zero
     (the round's own symbolic rule, script lines 105-107).
 
-    Manuscript site: ``main.tex:652`` ("results I.1 and I.2").
+    Manuscript site: ``main.tex:692`` ("results I.1 and I.2").
     """
     z, t, g, m, hb, s0 = sp.symbols("z t g m hbar s", positive=True)
     Zs, Ts = sp.symbols("Z T")
@@ -105,10 +105,10 @@ def test_phase_derivatives_give_the_two_slide_rules():
     ``phi = (m/hbar)(g^2 t^3/6 - g t z)``:
     ``hbar d phi/dt = -m g z + m (g t)^2 / 2`` and
     ``hbar d phi/dz = -m g t`` — the identities the proof of
-    ``main.tex:647-648`` uses, asserted exactly as the round asserts
+    ``main.tex:687-688`` uses, asserted exactly as the round asserts
     them (simplified difference ``== 0``, script line 112).
 
-    Manuscript site: ``main.tex:647-648`` (the proof rules).
+    Manuscript site: ``main.tex:687-688`` (the proof rules).
     """
     z, t, g, m, hb = sp.symbols("z t g m hbar", positive=True)
     phase = (m / hb) * (g ** 2 * t ** 3 / 6 - g * t * z)
@@ -127,8 +127,8 @@ def test_minkowski_time_limit_is_the_penrose_phase():
     the Penrose phase with z upwards (the slide phase with ``z -> -z``),
     asserted as a simplified difference ``== 0`` (script line 120).
 
-    Manuscript sites: ``main.tex:641`` (``eq:clockphase``, the limit)
-    and ``main.tex:652`` ("results I.1 and I.2").
+    Manuscript sites: ``main.tex:681`` (``eq:clockphase``, the limit)
+    and ``main.tex:692`` ("results I.1 and I.2").
     """
     z, t, g, m, hb = sp.symbols("z t g m hbar", positive=True)
     c_ = sp.symbols("c", positive=True)
@@ -145,12 +145,12 @@ def test_orthogonalisation_time_is_pi_hbar_over_gap():
 
     Two weights (1-p, p) with energy gap E = 1 in the round's units
     (hbar = 1, so the minimum time t = pi is exactly the Mandelstam–Tamm
-    bound ``tau = pi hbar / E_G`` of ``main.tex:730``): the overlap
+    bound ``tau = pi hbar / E_G`` of ``main.tex:770``): the overlap
     ``|(1-p) + p e^{-i t}|`` sampled on the round's own grid (400001
     points on [0, 2 pi], script line 124) has its minimum at the grid
     point nearest ``t = pi``, and the minimum value is ``|1 - 2p|`` —
     only the equal superposition reaches zero overlap (the claim of
-    ``main.tex:735-736``: "Only the superposition of equal weights
+    ``main.tex:775-776``: "Only the superposition of equal weights
     reaches a distinguishable state, and it does so in that time
     (results I.3 and C2)").
 
@@ -180,8 +180,8 @@ def test_mpcf_is_67846_and_epsilon_zero_times_mpcf_is_pi():
     """I.6 (script line 164), style A: the figure is parsed out of main.tex.
 
     ``M_PCF = 6 sqrt(3) pi / log phi`` is printed by the manuscript as
-    ``67.846`` at ``main.tex:132`` (notation table) and
-    ``main.tex:454`` (imported statement ``imp:tower``); every printed
+    ``67.846`` at ``main.tex:172`` (notation table) and
+    ``main.tex:494`` (imported statement ``imp:tower``); every printed
     occurrence is asserted against the recomputed value of
     ``spclock.constants`` at the figure's printed precision (width of
     the last printed digit, read by ``printed_precision`` — no decimal
@@ -194,7 +194,7 @@ def test_mpcf_is_67846_and_epsilon_zero_times_mpcf_is_pi():
     is not part of the round's budget (``spclock.constants`` names none
     for I.6) and the exact identity needs none.
 
-    Manuscript sites: ``main.tex:132`` and ``main.tex:454``.
+    Manuscript sites: ``main.tex:172`` and ``main.tex:494``.
     """
     figures = _MPCF_FIGURE.findall(read_manuscript())
     assert figures, r"main.tex no longer prints M_PCF = 6\sqrt3\,\pi/\log\golden=<figure>"

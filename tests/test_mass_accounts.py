@@ -5,12 +5,12 @@ Plan section 2, rows 45, 49, 57 and 58: ids ``D1``, ``D4``, ``D5`` and
 488-491 and 492-498). All four are style A: each anchors a figure
 ``main.tex`` prints.
 
-Site lines are of the current manuscript — 1198 (``m_x = 6.7\\times10^{10}``
-kg in ``eq:counts``), 1201-1202 (``7\\times10^{24}`` for the 1 um ball,
-``10^{-14}`` for the Earth, and the cite of D1), 830 (``93.737+8.044``,
-repeated at 1184, and the cite of D4 at 1204), 476 (``u/M_PCF = 68.18``
-keV), 1120 (``Delta S = 6\\times10^{-19}`` bits), 868 (``sigma*_u =
--89.5``), with D5 and D6 cited together at 980 — and move with a prose
+Site lines are of the current manuscript — 1238 (``m_x = 6.7\\times10^{10}``
+kg in ``eq:counts``), 1241-1242 (``7\\times10^{24}`` for the 1 um ball,
+``10^{-14}`` for the Earth, and the cite of D1), 870 (``93.737+8.044``,
+repeated at 1224, and the cite of D4 at 1244), 516 (``u/M_PCF = 68.18``
+keV), 1160 (``Delta S = 6\\times10^{-19}`` bits), 908 (``sigma*_u =
+-89.5``), with D5 and D6 cited together at 1020 — and move with a prose
 edit: the wave that touches the sentence updates the pattern in the same
 pass (reconciliation rule 5).
 
@@ -31,10 +31,10 @@ Those figures assert at their printed precision instead; the round's
 three relatives pass when evaluated (measured: 3.6e-4, 1.5e-3, 4.2e-3)
 and are stated here, not asserted against a figure that does not exist.
 
-Reconciliation (plan section 6.1): ``M = 313.84`` MeV of main.tex:493 is
+Reconciliation (plan section 6.1): ``M = 313.84`` MeV of main.tex:533 is
 asserted by R6.3 (``test_half_cell.py``) and is not repeated here — D5
 reads the temperature ``u/M_PCF`` alone; the unit shift ``101.78`` of
-main.tex:825 is V3's figure (``test_decoherence_and_units.py``), and D6
+main.tex:865 is V3's figure (``test_decoherence_and_units.py``), and D6
 does not assert it — see that test's docstring for why the round's own
 identity cannot run against the printed constant.
 """
@@ -74,8 +74,8 @@ EARTH_MASS = 5.972e24
 def test_the_two_mass_accounts_agree_at_one_mass():
     """D1 (script :354-361): the mode count and the area count agree at m_x.
 
-    Style A (plan row 45). Anchors: main.tex:1198 (``eq:counts``) prints
-    ``m_x = 6.7\\times10^{10}`` kg, main.tex:1201-1202 prints
+    Style A (plan row 45). Anchors: main.tex:1238 (``eq:counts``) prints
+    ``m_x = 6.7\\times10^{10}`` kg, main.tex:1241-1242 prints
     ``7\\times10^{24}`` for the 1 um ball and ``10^{-14}`` for the
     Earth. Each figure asserts at its printed precision — 1e9, 1e24 and
     1e-14, the width of the last digit the manuscript prints (the
@@ -117,10 +117,10 @@ def test_the_two_mass_accounts_agree_at_one_mass():
 def test_coincidence_mass_is_planck_times_the_cell_number():
     """D4 (script :391-394): m_x = m_P (M_Pl/M)/4 pi — the open cell number.
 
-    Style A (plan row 49). Anchors: main.tex:830 prints the shift split
+    Style A (plan row 49). Anchors: main.tex:870 prints the shift split
     ``93.737+8.044``, whose first term is ``log_phi(M_Pl/M)``, the
-    number of cells this claim is about (repeated standalone at 1184;
-    the cite of D4 is at 1204). The round's own rule (:394) is asserted
+    number of cells this claim is about (repeated standalone at 1224;
+    the cite of D4 is at 1244). The round's own rule (:394) is asserted
     with both of its declared tolerances against the parsed figure:
     ``SLACK_D4_LOG`` (2e-3, the round's bound) and the figure's printed
     precision (1e-3), plus ``SLACK_D4_REL`` on the coincidence itself —
@@ -144,14 +144,14 @@ def test_coincidence_mass_is_planck_times_the_cell_number():
 def test_temperature_per_bit_is_6818_kev():
     """D5 (script :488-491): T = u/M_PCF = 68.18 keV and M T = u^2.
 
-    Style A (plan row 57). Anchors: main.tex:476 prints
-    ``u/M_PCF = 68.18`` keV (the cite of D5 and D6 is at 980). The
+    Style A (plan row 57). Anchors: main.tex:516 prints
+    ``u/M_PCF = 68.18`` keV (the cite of D5 and D6 is at 1020). The
     figure asserts at its printed precision (0.01) and the round's own
     rule (:491) asserts ``SLACK_D5_TU`` against the same parsed figure —
     the two bounds coincide here, as they do for N1's ``0.049`` row in
     ``test_record_rates.py`` — plus ``SLACK_D5_IDENTITY`` on the
     identity ``M T = u^2``, whose sides are all computed quantities.
-    ``M = 313.84`` MeV of main.tex:493 belongs to R6.3
+    ``M = 313.84`` MeV of main.tex:533 belongs to R6.3
     (``test_half_cell.py``, plan section 6.1) and is not asserted here.
     """
     tex = read_manuscript()
@@ -167,9 +167,9 @@ def test_temperature_per_bit_is_6818_kev():
 def test_delta_s_bits_match_the_shifted_level():
     """D6 (script :492-498): Delta S = E_G/T = S(sigma* + 101.78), -89.5.
 
-    Style A (plan row 58). Anchors: main.tex:1120 prints
-    ``Delta S = 6\\times10^{-19}`` bits and main.tex:868 prints
-    ``sigma*_u = -89.5`` (D5 and D6 are cited together at 980). The
+    Style A (plan row 58). Anchors: main.tex:1160 prints
+    ``Delta S = 6\\times10^{-19}`` bits and main.tex:908 prints
+    ``sigma*_u = -89.5`` (D5 and D6 are cited together at 1020). The
     round's own rule (:498) is asserted on its computed sides:
     ``SLACK_D6_RATIO`` on the identity Delta S against the shifted level
     of the tower, and ``SLACK_D6_SIGMA`` against the parsed ``-89.5`` —

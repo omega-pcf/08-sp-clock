@@ -5,9 +5,8 @@ the suite's structure (testref resolution, no-import)" — and it pins the
 rules that are true of the repository today and re-checked on every run:
 
 1. **Every ``\testref{...}`` of ``main.tex`` names a collected test.**
-   The manuscript carries no testref yet (zero occurrences), so the
-   check passes vacuously today and becomes real the moment wave 3
-   cites its tests; a citation is the tail of a pytest node id (a bare
+   The manuscript carries 50 citations over 47 distinct ids (wave 3);
+   a citation is the tail of a pytest node id (a bare
    test name, or the name with its ``[param]``), resolved against the
    items stashed by the collection hook of ``tests/conftest.py`` —
    the argument is written with ``\_`` in the tex so the macro can allow
@@ -29,18 +28,20 @@ rules that are true of the repository today and re-checked on every run:
    (reconciliation rule 2).
 4. **No numbered ``section~N`` citation** — the old contract the family
    replaced by ``\testref``, absent from this manuscript (zero hits).
+5. **The manuscript never names the delivered script.** The guard
+   ``penrose\\?[_ ]?torre`` matches the entry point's own name in any
+   of its tex spellings (``penrose_torre``, ``penrose\_torre``,
+   ``penrose torre``); plan §4.1 removed the §repro line that carried
+   it, so the rule is green from wave 3 on — a regression that
+   reintroduces the filename fails here instead of passing as prose.
 
-Owed and NOT asserted here (reported by the foundation wave): rule 5 of
-plan §1.3, ``test_the_manuscript_does_not_name_the_script``, whose guard
-``penrose\\?[_ ]?torre`` MATCHES ``main.tex`` today — the §repro line
-``\code{penrose\_torre\_demostraciones.py}`` is exactly the entry point
-it pins, at line 624 (the plan's own cross-check: one lowercase
-``penrose`` hit). The test cannot be green until plan §4.1 removes that
-line, which wave 3 does while owning both ``main.tex`` and this file
-and landing the pair in one pass. Wave 0 must be committed green before
-any worker runs, and ``pnpm run validate`` executes this suite through
-``verify:py``, so the guard lands with the edit it guards rather than
-red for three waves.
+The contract is read against the WHOLE collection: ``tests/conftest.py``
+stashes a copy of the collected items, so a citation to the ``slow``
+test resolves while ``pnpm run validate`` runs ``-m 'not slow'``. A run
+targeting ``tests/test_contract.py`` alone collects only this file's
+items and cannot resolve 47 citations — the cheap form of the gate is
+``uv run pytest tests/ -q -m section`` (collection over ``tests/``,
+only the contract's own tests executed).
 """
 from __future__ import annotations
 
@@ -66,7 +67,57 @@ SCRIPT_PATH = (REPO_ROOT / f"{SCRIPT}.py").resolve()
 # fills it in wave 3 together with the tex insertions, taking the node
 # ids from ``uv run pytest --collect-only -q`` and never from a plan,
 # a docstring or a report row.
-PINNED_TESTREFS: frozenset[str] = frozenset()
+PINNED_TESTREFS: frozenset[str] = frozenset(
+    {
+        "test_accelerated_observer_temperatures_and_shift",
+        "test_accelerated_orbit_is_the_boost_orbit_of_the_patch",
+        "test_bit_mass_is_the_constituent_mass",
+        "test_bridge_carries_the_clock_ratio_from_sigma_639",
+        "test_bulk_below_a_level_fits_the_area_count",
+        "test_clock_level_energy_equals_shifted_epsilon",
+        "test_clock_reading_difference_is_g2_tau3_over_6c2",
+        "test_coincidence_mass_is_planck_times_the_cell_number",
+        "test_colour_gap_over_temperature_is_level_independent",
+        "test_delta_s_bits_match_the_shifted_level",
+        "test_energy_equals_the_temperature_variance_form",
+        "test_energy_is_quadratic_at_small_displacement",
+        "test_field_quadrature_matches_the_closed_form",
+        "test_fisher_information_of_two_branches_is_4p1_minus_p",
+        "test_fisher_maximum_is_one_at_equal_weights",
+        "test_gap_ratio_equals_two_pi_squared_over_root_mpcf",
+        "test_golden_partition_gives_the_record_to_the_larger",
+        "test_half_cell_threshold_is_pi_over_two_bits",
+        "test_half_the_environment_records_at_tau_d",
+        "test_horizon_saturates_the_area_law_at_planck_over_2sqrt2",
+        "test_interval_is_rindler_and_two_point_is_periodic",
+        "test_kiely_fisher_is_four_times_distinguishability",
+        "test_minkowski_time_limit_is_the_penrose_phase",
+        "test_monte_carlo_energy_matches_the_closed_form",
+        "test_mutual_pair_ratio_matches_phi_power_d_over_2",
+        "test_newton_potential_wave_solves_the_drifting_equation",
+        "test_newtonian_hamiltonian_separates_the_centre_of_mass",
+        "test_orthogonalisation_time_is_pi_hbar_over_gap",
+        "test_page_entropy_matches_the_exact_formula",
+        "test_patch_and_throat_constants_agree_only_in_four_dimensions",
+        "test_phase_terms_are_dilation_and_height_shift",
+        "test_redundancy_is_floor_of_2t2_over_tau_d2",
+        "test_relative_dilation_phase_is_the_clock_term",
+        "test_rubidium_phase_is_not_a_record",
+        "test_separated_branches_energy_is_three_fifths_tr_sbh",
+        "test_size_level_energy_is_three_fifths_tgh_s",
+        "test_smaller_mode_reaches_maximal_mixedness",
+        "test_spin_star_tau_matches_tau_d_over_root_2f",
+        "test_static_observers_share_the_time_slicing",
+        "test_temperature_per_bit_is_6818_kev",
+        "test_the_two_mass_accounts_agree_at_one_mass",
+        "test_thermal_photon_times_match_table_records",
+        "test_throat_has_constant_curvature_and_finite_affine_reach",
+        "test_throat_metric_satisfies_the_einstein_condition",
+        "test_time_dilation_times_match_table_records",
+        "test_time_translation_keeps_the_static_radius",
+        "test_unit_shift_is_101_78_levels",
+    }
+)
 
 
 def _cited() -> set[str]:
@@ -176,3 +227,18 @@ def test_no_section_number_citation():
     assert not re.search(r"section~\d", read_manuscript()), (
         "main.tex cites a numbered section; the suite's contract is \\testref"
     )
+
+
+def test_the_manuscript_does_not_name_the_script():
+    r"""main.tex never names the delivered script (plan §1.3 rule 5).
+
+    The guard matches the entry point's own name in any of its tex
+    spellings — ``penrose_torre``, ``penrose\_torre``, ``penrose
+    torre`` — and nothing else: the manuscript legitimately carries the
+    word ``penrose`` inside a test id (``..._penrose_phase``), which
+    this pattern does not touch. Wave 3 rewrote §repro so the paper
+    cites its tests instead of the script; a regression that puts the
+    filename back fails here.
+    """
+    hits = re.findall(r"penrose\\?[_ ]?torre", read_manuscript())
+    assert not hits, f"main.tex names the delivered script: {hits}"

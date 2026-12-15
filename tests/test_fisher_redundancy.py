@@ -6,8 +6,8 @@ the round's own rule with no tex read (B — their sentences carry no
 standalone arabic figure); U5 parses the two crossing times the
 manuscript prints (A).
 
-Site lines are of the current manuscript — 975-976 (result U1), 952-953
-(result U2), 971-972 (result U3), 954-955 (result U4), 966-968
+Site lines are of the current manuscript — 1015-1016 (result U1), 992-993
+(result U2), 1011-1012 (result U3), 994-995 (result U4), 1006-1008
 (``0.8995``, ``1.1441``, result U5) — and move with a prose edit: the
 wave that touches the sentence updates the pattern in the same pass
 (reconciliation rule 5).
@@ -28,7 +28,7 @@ its own draws and recomputes exactly the instance the delivered run
 verified. U1 and U5 read no random state.
 
 Reconciliation (rule 1): every U id is owned by this module; the
-``4p(1-p)E^2/hbar^2`` of main.tex:975 backs U1's maximum here, while
+``4p(1-p)E^2/hbar^2`` of main.tex:1015 backs U1's maximum here, while
 C2's temporal-Fisher identity lives in
 ``test_decoherence_and_units.py`` — two claims, one assertion each.
 """
@@ -68,7 +68,7 @@ def tau_d_of(couplings):
 def test_fisher_maximum_is_one_at_equal_weights():
     """U1 (script :432): ``4p(1-p) <= 1`` with equality only at ``p = 1/2``.
 
-    Style B (plan row 52): main.tex:975-976 cites the result beside the
+    Style B (plan row 52): main.tex:1015-1016 cites the result beside the
     formula ``4p(1-p)E^2/hbar^2`` and prints no standalone arabic
     figure, so the round's own rule asserts itself on its grid of
     100001 weights: the argmax sits at ``p = 1/2``, the maximum is 1,
@@ -99,7 +99,7 @@ def test_fisher_maximum_is_one_at_equal_weights():
 def test_kiely_fisher_is_four_times_distinguishability():
     """U2 (script :441): ``F_K = 4(1 - |r_K|^2)`` — the Kiely Fisher form.
 
-    Style B (plan row 53): main.tex:952-953 states the identity beside
+    Style B (plan row 53): main.tex:992-993 states the identity beside
     "(result U2)" and prints no standalone figure, so the round's own
     rule (:442) asserts itself verbatim — ``np.allclose`` of the
     fragment's Fisher information against ``4(1 - r_K^2)`` with the
@@ -135,7 +135,7 @@ def test_kiely_fisher_is_four_times_distinguishability():
 def test_half_the_environment_records_at_tau_d():
     """U3 (script :460): the half of the environment holds the record at ``tau_D``.
 
-    Style B (plan row 54): main.tex:971-972 cites the simulation — "as
+    Style B (plan row 54): main.tex:1011-1012 cites the simulation — "as
     the simulation confirms for Gaussian, uniform and exponential
     couplings (result U3)" — and prints no standalone figure, so the
     round's own rule (:459) asserts itself: for each of the three
@@ -181,7 +181,7 @@ def test_half_the_environment_records_at_tau_d():
 def test_redundancy_is_floor_of_2t2_over_tau_d2():
     """U4 (script :476): ``R(t) = floor(2 (t/tau_D)^2)`` disjoint fragments.
 
-    Style B (plan row 55): main.tex:954-955 states the bound and its
+    Style B (plan row 55): main.tex:994-995 states the bound and its
     attainment ("there are at most $2t^2/\\tau_D^2$ of them, and
     fragments of equal fraction reach that number (result U4)") with no
     standalone figure, so the round's own rule asserts itself: at each
@@ -236,7 +236,7 @@ def test_redundancy_is_floor_of_2t2_over_tau_d2():
 def test_golden_partition_gives_the_record_to_the_larger():
     """U5 (script :481): the golden partition — only the larger is before ``tau_D``.
 
-    Style A (plan row 56): main.tex:966-968 prints the two crossing
+    Style A (plan row 56): main.tex:1006-1008 prints the two crossing
     times — the larger "at $0.8995\\,\\tau_D$" and the smaller "at
     $1.1441\\,\\tau_D$" — both parsed out of that sentence and the
     recomputed crossings asserted at their printed precision (1e-4;

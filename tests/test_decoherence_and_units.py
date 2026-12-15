@@ -6,10 +6,10 @@ Ids served (plan section 2, rows 26-29, 36 and 37): ``V1``, ``V2``,
 prints for them (A); C2 and C3 assert the round's own rule with no tex
 read (B — neither sentence carries a standalone arabic figure).
 
-Site lines are of the current manuscript — 962 (``0.2\%``), 963-964
-(``1.282, 1.632, 3.334`` against ``1.272, 1.618, 3.330``), 813 and 825
-(``101.78``, ``203.56``), 841-842 (``583.79``, ``1.62\times10^{26}``),
-736 (results I.3 and C2), 577-578 (the thin-shell law) — and move with
+Site lines are of the current manuscript — 1002 (``0.2\%``), 1003-1004
+(``1.282, 1.632, 3.334`` against ``1.272, 1.618, 3.330``), 853 and 865
+(``101.78``, ``203.56``), 881-882 (``583.79``, ``1.62\times10^{26}``),
+776 (results I.3 and C2), 617-618 (the thin-shell law) — and move with
 a prose edit: the wave that touches the sentence updates the pattern in
 the same pass (reconciliation rule 5).
 
@@ -89,7 +89,7 @@ def gauss_tau(times, coherence):
 def test_spin_star_tau_matches_tau_d_over_root_2f():
     """V1 (script :231): ``tau_F = tau_D/sqrt(2f)`` for the spin star.
 
-    Style A (plan row 26): main.tex:962 states the agreement "to
+    Style A (plan row 26): main.tex:1002 states the agreement "to
     $0.2\\%$ at $f=\\tfrac12$, $1/\\golden$, $1/\\golden^2$ and $0.9$
     (result V1)" and this test parses the figure out of that sentence.
     The round recomputes the four dephasing times on ``SEED_V1``
@@ -136,7 +136,7 @@ def test_spin_star_tau_matches_tau_d_over_root_2f():
 def test_mutual_pair_ratio_matches_phi_power_d_over_2():
     """V2 (script :238): the pair ratio is ``sqrt(N_B/N_A) ~ phi^(d/2)``.
 
-    Style A (plan row 27): main.tex:963-964 prints the three simulated
+    Style A (plan row 27): main.tex:1003-1004 prints the three simulated
     ratios "``1.282``, ``1.632`` and ``3.334``" against "``1.272``,
     ``1.618`` and ``3.330``" for the level pairs (5,6), (5,7), (8,13) —
     both triples parsed out of that sentence, each recomputed value
@@ -186,8 +186,8 @@ def test_mutual_pair_ratio_matches_phi_power_d_over_2():
 def test_unit_shift_is_101_78_levels():
     """V3 (script :241): the unit shift is 101.78 levels, half of 203.56.
 
-    Style A (plan row 28): main.tex:813 (the proposition) prints
-    ``$\\sigma^*_u=\\sigma^*+101.78$`` and main.tex:825 (the proof)
+    Style A (plan row 28): main.tex:853 (the proposition) prints
+    ``$\\sigma^*_u=\\sigma^*+101.78$`` and main.tex:865 (the proof)
     repeats it — "which is $101.78$, half of the $203.56$ levels".
     The shift is recomputed from the physical constants
     (``E_l = hbar c/(sqrt(2) lP)`` in eV, ``log(E_l/u)/log(phi)``,
@@ -237,7 +237,7 @@ def test_unit_shift_is_101_78_levels():
 def test_observer_radius_from_the_printed_shift():
     """V3b (script :242): ``sigma_obs = 583.79`` gives ``R_dS = 1.62e26`` m.
 
-    Style A (plan row 29): main.tex:841-842 states "the radius of
+    Style A (plan row 29): main.tex:881-882 states "the radius of
     de~Sitter space at the level of the observer, $583.79$, comes out
     as $1.62\\times10^{26}$~m" — both figures parsed out of that
     sentence. The level asserts against the shared ``SIGMA_OBS``
@@ -279,7 +279,7 @@ def test_observer_radius_from_the_printed_shift():
 def test_fisher_information_of_two_branches_is_4p1_minus_p():
     """C2 (script :285): the two branches carry ``F_t = 4p(1-p)``.
 
-    Style B (plan row 36): main.tex:736 cites the result beside the
+    Style B (plan row 36): main.tex:776 cites the result beside the
     display ``E_G = hbar sqrt(F_t) at p = 1/2`` and prints no
     standalone arabic figure, so the round's own rule asserts itself:
     for each weight the round checks (``p`` = 1/2, 0.3, 0.1, :282),
@@ -305,7 +305,7 @@ def test_fisher_information_of_two_branches_is_4p1_minus_p():
 def test_thin_shell_energy_is_the_israel_jump():
     """C3 (script :292): the thin shell's ``E_G(d=6R)`` is the Israel jump.
 
-    Style B (plan row 37): main.tex:577-578 states the thin-shell law
+    Style B (plan row 37): main.tex:617-618 states the thin-shell law
     "$\\EG=Gm^2/R-Gm^2/d$ for $d\\ge2R$" with no standalone figure, so
     no tex is parsed: the round's own rule asserts itself — the same
     shell integral the round runs (``dblquad`` over [-L, L] x [0, L]
