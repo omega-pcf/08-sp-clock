@@ -15,8 +15,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/omega-pcf/06-law-instrument.git
-cd 06-law-instrument
+git clone https://github.com/omega-pcf/08-sp-clock.git
+cd 08-sp-clock
 pnpm install
 ```
 

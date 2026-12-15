@@ -1,12 +1,11 @@
 {
-  "name": "@omega-pcf/06-law-instrument",
-  "version": "0.4.0",
-  "description": "The Law of the Instrument in Theoretical Physics: Outline of a research program on the problems of quantum gravity",
+  "name": "@omega-pcf/08-sp-clock",
+  "version": "0.1.0",
+  "description": "The lifetime of a superposition as the clock of a level: Penrose's criteria for state reduction on the golden tower",
   "metadata": {
-    "citationKey": "Gonzalez2026LawInstrument",
-    "abstract": "Could the resolution of the problems of quantum gravity be hindered by the man-with-a-hammer syndrome? That is, could it be the representational limitations of the mathematical tools the discipline uses that make its problems hard to solve? In this article we review the relevant literature qualitatively and quantitatively, and we outline a research program supported by preliminary evidence. The procedure and the data are published so that the analysis can be reproduced.",
-    "doi": "10.5281/zenodo.24850819",
-    "keywordsPrinted": "quantum gravity; string theory; representation; critical realism; epistemic fallacy; law of the instrument; Kant; digital humanities",
+    "citationKey": "Gonzalez2026SuperpositionClock",
+    "abstract": "Penrose has argued that the principle of equivalence and the principle of superposition are in conflict, that the conflict gives a superposition of two placements of a mass a lifetime τ ≈ ħ/E_G, and that the theory to which this estimate belongs is missing. We take the conditions that his analysis imposes on such a theory as criteria, and build a theory of the scale of the reduction that meets them on one object: the vacuum as a geometry of tensor type, represented via a throat that accumulates localised information of the vacuum itself, whose localised accumulations, the observers-particles, have mass and keep time, and which places the observer in de Sitter space without the choice of a vacuum. Its levels hold the entropy S(σ)=πφ^σ, measured with the golden ratio φ and π. On it the phase that separates the two descriptions of a falling particle is the clock of its mass, the lifetime is the orthogonalisation time πħ/E_G, the energy E_G is an entropy at a temperature and the square root of a Fisher information, and a body has a clock-level, which belongs to the tower above its saturation if and only if the two placements differ by at least half a cell, π/2 bits.",
+    "keywordsPrinted": "quantum state reduction; equivalence principle; gravitational self-energy; quantum speed limit; quantum Fisher information; quantum Darwinism; de Sitter space; golden ratio",
     "language": "eng",
     "resourceType": "preprint",
     "dataverseSubject": "Mathematical Sciences",
@@ -20,6 +19,11 @@
         "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico"
       },
       {
+        "family-names": "García Ordóñez",
+        "given-names": "Luz María",
+        "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico"
+      },
+      {
         "family-names": "González García",
         "given-names": "Víctor Manuel",
         "orcid": "https://orcid.org/0009-0009-0935-2954",
@@ -29,11 +33,6 @@
         "family-names": "Dressler Pérez",
         "given-names": "Itzel Marion",
         "affiliation": "Independent Researcher"
-      },
-      {
-        "family-names": "García Ordóñez",
-        "given-names": "Luz María",
-        "affiliation": "TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development Division, Naucalpan de Juárez, State of Mexico, Mexico"
       }
     ]
   },
@@ -44,8 +43,7 @@
     "generate:figures": "uv run python scripts/figures/main.py",
     "generate:figures:list": "uv run python scripts/figures/main.py --list",
     "generate:types": "pnpm exec tsx scripts/generate_types.ts",
-    "verify:py": "uv run pytest tests/ -q -m 'not slow'",
-    "verify": "pnpm run type-check && pnpm run test:build && pnpm run verify:py",
+    "verify": "pnpm run type-check && pnpm run test:build",
     "test:build": "pnpm exec tsx --test scripts/tests/dev-identifier.test.ts scripts/tests/build-date.test.ts scripts/tests/atomic-pdf-swap.test.ts scripts/tests/preprint-notes.test.ts scripts/tests/keywords-parity.test.ts scripts/tests/identity-parity.test.ts scripts/tests/release-config.test.ts",
     "selfcitations": "pnpm exec tsx scripts/tasks/selfcitations.ts",
     "selfcitations:check": "pnpm exec tsx scripts/tasks/selfcitations.ts --check",
@@ -61,7 +59,6 @@
     "preprint-notes": "pnpm exec tsx scripts/tasks/preprint-notes.ts",
     "preprint-notes:check": "pnpm exec tsx scripts/tasks/preprint-notes.ts --check",
     "validate": "pnpm run selfcitations:check && pnpm exec tsx scripts/tasks/parity.ts && pnpm run counts:check && pnpm run inventory:check && pnpm run manifest:check && pnpm run csl:check && pnpm run verify",
-    "test": "uv run pytest tests/ -q",
     "build": "pnpm exec tsx scripts/build.ts",
     "build:cleanup": "pnpm exec tsx scripts/tasks/cleanup.ts",
     "build:full": "pnpm run generate:figures && pnpm run build",
@@ -101,17 +98,17 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/omega-pcf/06-law-instrument.git"
+    "url": "https://github.com/omega-pcf/08-sp-clock.git"
   },
   "keywords": [
-    "Quantum gravity",
-    "String theory",
-    "Representation",
-    "Critical realism",
-    "Epistemic fallacy",
-    "Law of the instrument",
-    "Kant",
-    "Digital humanities"
+    "Quantum state reduction",
+    "Equivalence principle",
+    "Gravitational self-energy",
+    "Quantum speed limit",
+    "Quantum Fisher information",
+    "Quantum Darwinism",
+    "De Sitter space",
+    "Golden ratio"
   ],
   "license": "CC-BY-4.0"
 }
