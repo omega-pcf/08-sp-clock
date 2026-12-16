@@ -613,9 +613,19 @@ statement taken from~\cite{gonzalez26cw,gonzalez26ds} is given in full; those th
 
 \noindent\emph{Witnesses.} \witness{P} marks a statement whose proof is checked symbolically,
 by a declaration of the corpus that carries it or by a test of this suite that manipulates its
-symbols; \witness{N} marks a statement verified numerically. A \witness{P} mark claims a
-proof, in the article or in the source cited at it; it does not claim a Lean certificate, and
-no mark of this article carries one.
+symbols; \witness{N} marks a statement verified numerically. This article has no Lean development of its own; where a statement is
+taken from~\cite{gonzalez26cw,gonzalez26ds}, its proof lives in the
+Lean~4 corpus of that paper and is named exactly --- the declaration in
+the bracket, the citation at the mark. Such a proof is a
+representation of the sentence beside it: the formal statement is that
+sentence written in the language of Lean~4, and the derivation its
+kernel has checked certifies that statement. The correspondence is not
+inferred but exhibited: the statement is given in full, every term of
+the formula carries the physical meaning assigned to it above, and the
+bracket names the declaration that restates its terms. The certificate
+carries the formal statement together with its derivation, and this
+article claims the two to be one and the same statement, in the
+notation defined here.
 
 \begin{imported}[The levels and their representation; \cite{gonzalez26cw}]\label{imp:tower}
 The levels are labelled by $\sigma\in\mathbb R$. With $\epsz=\log\golden/(6\sqrt3)$ and
