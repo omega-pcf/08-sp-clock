@@ -105,4 +105,5 @@ evidence and the method.>
 | `WIT-001` | Tiers → witness migration map: census of the 65 marks, the L/R alphabet consequence, the id supply and the wave plan | map — nothing applied | 2026-12-15 | [20261215_WIT-001_tiers_to_witness_migration_map.md](20261215_WIT-001_tiers_to_witness_migration_map.md) |
 | `DEC-001` | The operator's rulings on the 18 judgement rows of WIT-001, with the one interpretation they add | ruled — to be applied by W5 | 2026-12-15 | [20261215_DEC-001_wit001_author_rulings.md](20261215_DEC-001_wit001_author_rulings.md) |
 | `WIT-002` | The cite-id reconciliation, the imported declaration names with coverage verdicts and the artifact class of every P site | report — 3 renames proposed, 7 keys flagged, 10 sites listed for a class ruling | 2026-12-15 | [20261215_WIT-002_witness_names_and_cite_ids.md](20261215_WIT-002_witness_names_and_cite_ids.md) |
+| `HAND-001` | The ten numeric P sites become N with the test named — handoff to the main author | ruled — to be applied by W5 | 2026-12-15 | [20261215_HAND-001_numeric_p_sites_witness_N.md](20261215_HAND-001_numeric_p_sites_witness_N.md) |
 

@@ -62,9 +62,10 @@ yields three dispositions, none of which changes a claim:
 | prose | any site with no owning artifact, or a coverage verdict below `COVERS` | mark dropped, its adjacent `\cite` kept, sentence grammatical |
 
 A site whose only artifact is **numeric** would need a class change to be named, and a
-class change is exactly what A.3 forbids without asking — so those sites are **listed for
-the operator**, not decided here. WIT-002 (in flight) produces the per-site artifact
-class that makes this table concrete.
+class change is exactly what A.3 forbids without asking — so those sites were **listed
+for the operator**. WIT-002 produced the per-site artifact class, and the operator ruled
+the same day: **the ten numeric sites become `N` with the test named in the bracket**,
+recorded in `HAND-001`, which supersedes this deferral.
 
 ## 3. What these rulings unblock
 
@@ -78,9 +79,10 @@ class that makes this table concrete.
 - **W5** — applies the rows of §1 above in one editing pass and rewrites WIT-001's gate
   table with the ticks.
 
-Still open and not ruled here: the commit type of W1 (`feat(paper)` vs `fix(paper)`, the
-map's one-word question), and the `P` sites whose coverage verdict comes back below
-`COVERS`.
+Closed since this record was written: W1's commit type was declared `feat(paper)` by
+the wave (the port adds macro content); the `P` sites below `COVERS` go to prose by the
+table of §2; the ten numeric sites were ruled `N` in `HAND-001`; and the seven flagged
+cite keys were answered by the operator (Puerta A of 2026-12-15).
 
 ## Related documents
 
