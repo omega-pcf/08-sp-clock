@@ -106,4 +106,5 @@ evidence and the method.>
 | `DEC-001` | The operator's rulings on the 18 judgement rows of WIT-001, with the one interpretation they add | ruled — to be applied by W5 | 2026-12-15 | [20261215_DEC-001_wit001_author_rulings.md](20261215_DEC-001_wit001_author_rulings.md) |
 | `WIT-002` | The cite-id reconciliation, the imported declaration names with coverage verdicts and the artifact class of every P site | report — 3 renames proposed, 7 keys flagged, 10 sites listed for a class ruling | 2026-12-15 | [20261215_WIT-002_witness_names_and_cite_ids.md](20261215_WIT-002_witness_names_and_cite_ids.md) |
 | `HAND-001` | The ten numeric P sites become N with the test named — handoff to the main author | ruled — to be applied by W5 | 2026-12-15 | [20261215_HAND-001_numeric_p_sites_witness_N.md](20261215_HAND-001_numeric_p_sites_witness_N.md) |
+| `WIT-003` | The binding reading for every bracket W5 prints: verdicts, chosen ids, pin delta and post-W5 counters | report — 10 OK, 14 PART, 1 BAD; pins 47 → 52 | 2026-12-15 | [20261215_WIT-003_binding_readings.md](20261215_WIT-003_binding_readings.md) |
 
