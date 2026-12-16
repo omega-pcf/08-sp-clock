@@ -176,17 +176,20 @@
     \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small\normalcolor #3}\fi}%
   \par\medskip}
 \makeatother
-% RETIRED IN W1 (WIT-001 §7.5, wave W1 of the migration map): the legacy
-% mark macro \newcommand{\tier}[1]{\textsf{[#1]}} is gone.  The name survives
-% only as a compatibility alias to the ported macro above, so the 65 body
-% sites keep resolving while waves W2-W5 rewrite them one at a time -- the
-% family retires this definition together with the last of its call sites
-% (03-crystalline-worldsheet 685bb84 "retire the tier name from the body"
-% deletes \newcommand{\tier} and converts the body in one commit), and W1's
-% own row in §9 carries 0 mark rows.  Routing every remaining mark through
-% \witness is also what puts the \normalfont/\upshape guard of the port on
-% every mark, which is this wave's G-10 expectation ("no SFBI/SFIT face").
-\let\tier\witness
+% RETIRED (WIT-001 §7.5, waves W1-W5 of the migration map): the legacy mark
+% macro \newcommand{\tier}[1]{\textsf{[#1]}} is gone, and so is the
+% compatibility alias \let\tier\witness that W1 left behind while the 65
+% body sites were still being rewritten one wave at a time.  The tier name
+% no longer resolves at all: every body site now calls \witness directly
+% (W5 converted the last four, the same one-commit move
+% 03-crystalline-worldsheet 685bb84 "retire the tier name from the body"
+% made), so nothing
+% routes through the old name and there is nothing left to alias.  The
+% surviving \tierids is a different macro -- the donor's own id-breaking
+% block that \witness and \testref both call -- not a tier mark.  Routing
+% every mark through \witness is also what puts the \normalfont/\upshape
+% guard of the port on every mark, which is this wave's G-10 expectation
+% ("no SFBI/SFIT face").
 
 % The page-1 dates never come from the wall clock: `Last modified` is printed
 % from \builddate, defined in build/builddate.tex by scripts/tasks/compile.ts
@@ -738,7 +741,7 @@ integral~\eqref{eq:EG} is
   \end{cases}
 \end{equation}
 which we checked against the direct integration of the first form of~\eqref{eq:EG} and, by a Monte
-Carlo sampling, against the second (results I.4, \testref{test\_field\_quadrature\_matches\_the\_closed\_form}, \testref{test\_monte\_carlo\_energy\_matches\_the\_closed\_form}) \tier{N}. For a
+Carlo sampling, against the second (results I.4, \testref{test\_field\_quadrature\_matches\_the\_closed\_form}, \testref{test\_monte\_carlo\_energy\_matches\_the\_closed\_form}) \witness{N}. For a
 thin shell, whose field vanishes inside and jumps at $R$, the same integral gives
 $\EG=Gm^2/R-Gm^2/d$ for $d\ge2R$ \witness[\testref{test\_thin\_shell\_energy\_is\_the\_israel\_jump}]{N}. The limit of widely separated branches of the ball,
 $\EG^{\infty}=\tfrac65\,Gm^2/R$, is used below; at contact, $d=2R$, it is $\tfrac7{10}\,Gm^2/R$.
@@ -983,8 +986,8 @@ the two placements are
   \Delta S=\frac{\Mpcf\,\EG^{\infty}}{u}=\frac{\EG^{\infty}}{T}=S(\sigma^*_u),\qquad
   \Delta S\,\tau=\pi\Mpcf\,\frac{\hbar}{u},
 \end{equation}
-with $T=u/\Mpcf$ the temperature of Imported statement~\ref{imp:tower}. \witness[\testref{test\_delta\_s\_bits\_match\_the\_shifted\_level}]{N}; the shift is
-\tier{N}.
+with $T=u/\Mpcf$ the temperature of Imported statement~\ref{imp:tower}; the shift is
+\witness[\testref{test\_delta\_s\_bits\_match\_the\_shifted\_level}, \testref{test\_unit\_shift\_is\_101\_78\_levels}]{N}.
 \end{proposition}
 \begin{proof}
 Equate~\eqref{eq:twolevelform} with $\epsz\golden^{\sigma^*}$ and use~\eqref{eq:three}; in the
@@ -1041,7 +1044,7 @@ is K4.
 \emph{Confinement.} In~\cite{gonzalez26cw} confinement is the condensation of the bridges of Imported
 statement~\ref{imp:bridge}: by the electric--magnetic duality at the self-dual point, the monopoles
 that condense are those bridges, read as a fluid, and their condensation confines the colour flux
-into a tube, as in the dual superconductor of 't~Hooft and Mandelstam \tier{N} in~\cite{gonzalez26cw};
+into a tube, as in the dual superconductor of 't~Hooft and Mandelstam \witness{N} in~\cite{gonzalez26cw};
 the mechanism is the one of~\cite{gonzalez26cw}. The bridges of colour are thus closed into flux tubes, while those of
 $U(1)$ stay open and record (\S\ref{ssec:records}); that division is a reading. The
 confining tension is welded to the tower: it runs as
@@ -1113,7 +1116,7 @@ $r(t)=\cos^{N_B}(2gt)$, exactly, and
 \begin{equation}\label{eq:pair}
   \frac{\tau_B}{\tau_A}=\sqrt{\frac{N_B}{N_A}}\ \longrightarrow\ \golden^{(\sigma_B-\sigma_A)/2}.
 \end{equation}
-\witness[\testref{test\_redundancy\_is\_floor\_of\_2t2\_over\_tau\_d2}]{N} at short times; the form of $F_K$ is that of~\cite{Kie26}; \tier{N} for the simulation.
+\witness[\testref{test\_redundancy\_is\_floor\_of\_2t2\_over\_tau\_d2}]{N} at short times; the form of $F_K$ is that of~\cite{Kie26}; \witness{N} for the simulation.
 \end{proposition}
 \begin{proof}
 $\log|r_K|\simeq-2t^2\sum_Kg_k^2$ from~\eqref{eq:overlap}. The form of $F_K$ is that
