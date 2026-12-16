@@ -26,7 +26,7 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\EG}{E_G}
 % Verification tag colors
-\definecolor{tagP}{rgb}{0.15,0.35,0.65}  % dark blue — formal proof
+\definecolor{tagP}{rgb}{0.15,0.35,0.65}  % dark blue — proved
 \definecolor{tagN}{rgb}{0.05,0.40,0.20}  % dark green — numerical check (family palette, contract §6.12 S6)
 \definecolor{tagH}{rgb}{0.70,0.25,0.10}  % dark red — hypothesis
 % Verification witness tags — the family grammar (contract: 05-kkgt
@@ -62,7 +62,7 @@
 % amended by the heuristics u and p); the applied inventory lives in
 % docs/reports/20261116_WIT-001_criterion_sites.md.
 \makeatletter
-\@namedef{markcol@P}{\color{tagP}}   % blue  — formal proof (Lean)
+\@namedef{markcol@P}{\color{tagP}}   % blue  — proved; no Lean certificate is claimed by this mark
 \@namedef{markcol@N}{\color{tagN}}   % green — numerical check
 \@namedef{markcol@H}{\color{tagH}}   % red   — hypothesis; no H mark is printed
 % today (the class was removed, WIT-001 §4), but the key exists so that an
@@ -257,7 +257,7 @@ differ by at least half a cell, $\pi/2$ bits.
 \maketitle
 
 \medskip
-\noindent\textbf{Tiers.} \tier{P} proved; \tier{N} numerical; \tier{L} literature; \tier{R} reading.
+\noindent\textbf{Tiers.} \tier{P} proved; \tier{N} numerical; \tier{L} literature; \tier{R} reading. A $\tier{P}$ mark claims a proof, in the article or in the source cited at it; it does not claim a Lean certificate, and no mark of this article carries one.
 
 \tableofcontents
 
