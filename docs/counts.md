@@ -7,7 +7,7 @@
 
 | counter | value | measured from | quoted in |
 |---|---:|---|---|
-| `testref.occurrences` | 67 | occurrences of `\testref{` in `main.tex` | — |
+| `testref.occurrences` | 68 | occurrences of `\testref{` in `main.tex` | — |
 | `testref.distinct` | 52 | distinct ids inside `\testref{…}` in `main.tex` | — |
 | `images.files` | 0 | file inventory of `images/` | — |
 

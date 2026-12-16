@@ -12,13 +12,14 @@
 \usepackage{mathtools}
 \usepackage{booktabs,longtable,array}
 \usepackage{graphicx}
-\usepackage{xcolor}
+\usepackage{xcolor}\definecolor{linkred}{rgb}{0.78,0.08,0.12}
 \usepackage[htt]{hyphenat}
 \setlength{\emergencystretch}{3em}
 \usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,doi=true,url=true,isbn=false]{biblatex}
 \addbibresource{src/bibliography.bib}
 \AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=linkred,citecolor=blue}
 
 \newcommand{\golden}{\varphi}
 \newcommand{\Mpcf}{M_{\mathrm{PCF}}}
@@ -692,7 +693,7 @@ at every level, and $T_{\mathrm{GH}}(\sigma)$, that of the patch of the level.
 The amplitude between two levels,
 $T(\sigma_1,\sigma_2)=(1+\varepsilon(\sigma_1))/(1+\varepsilon(\sigma_2))$, satisfies
 $T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_3)=T(\sigma_1,\sigma_3)$ and
-$T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_1)=1$. In~\cite{gonzalez26cw} it is the Einstein--Rosen bridge of the
+$T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_1)=1$. It is the Einstein--Rosen bridge of the
 relation of Maldacena and Susskind between entanglement and geometry~\cite{MaldacenaSusskind13}: the entanglement
 between the two fragments of the environment of a central system, mediated by that system, is the
 bridge that joins them. \witness[er\_epr\_state\_eq\_geometry, er\_epr\_bridge]{P}~in~\cite{gonzalez26cw}.
@@ -1126,7 +1127,7 @@ $r(t)=\cos^{N_B}(2gt)$, exactly, and
 \begin{equation}\label{eq:pair}
   \frac{\tau_B}{\tau_A}=\sqrt{\frac{N_B}{N_A}}\ \longrightarrow\ \golden^{(\sigma_B-\sigma_A)/2}.
 \end{equation}
-\witness[\testref{test\_redundancy\_is\_floor\_of\_2t2\_over\_tau\_d2}]{N} at short times; the form of $F_K$ is that of~\cite{Kie26}; \witness{N} for the simulation.
+\witness[\testref{test\_redundancy\_is\_floor\_of\_2t2\_over\_tau\_d2}]{N} at short times; the form of $F_K$ is that of~\cite{Kie26}; \witness[\testref{test\_spin\_star\_tau\_matches\_tau\_d\_over\_root\_2f}]{N} for the simulation.
 \end{proposition}
 \begin{proof}
 $\log|r_K|\simeq-2t^2\sum_Kg_k^2$ from~\eqref{eq:overlap}. The form of $F_K$ is that

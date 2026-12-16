@@ -15,12 +15,12 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
 | inline `\witness[ids]{P}` | 4 |
-| inline `\witness[ids]{N}` | 8 |
+| inline `\witness[ids]{N}` | 9 |
 | inline `\witness{P}` (bare) | 1 |
-| inline `\witness{N}` (bare) | 4 |
-| `\witness[\testref{…}]{N}` marks | 12 |
+| inline `\witness{N}` (bare) | 3 |
+| `\witness[\testref{…}]{N}` marks | 13 |
 
-Ids carried by `N` marks: **17 ids over 17 distinct**.
+Ids carried by `N` marks: **18 ids over 18 distinct**.
 
 ## Decoration and accounting macros
 
@@ -32,7 +32,7 @@ Ids carried by `N` marks: **17 ids over 17 distinct**.
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 0 |
-| `\testref` | 67 |
+| `\testref` | 68 |
 | `\witness` | 22 |
 | `\witnessblock` | 0 |
 
