@@ -5,7 +5,8 @@ the suite's structure (testref resolution, no-import)" — and it pins the
 rules that are true of the repository today and re-checked on every run:
 
 1. **Every ``\testref{...}`` of ``main.tex`` names a collected test.**
-   The manuscript carries 50 citations over 47 distinct ids (wave 3);
+   The manuscript carries 66 citations over 52 distinct ids (wave 3,
+   five added by wave W5);
    a citation is the tail of a pytest node id (a bare
    test name, or the name with its ``[param]``), resolved against the
    items stashed by the collection hook of ``tests/conftest.py`` —
@@ -39,7 +40,7 @@ The contract is read against the WHOLE collection: ``tests/conftest.py``
 stashes a copy of the collected items, so a citation to the ``slow``
 test resolves while ``pnpm run validate`` runs ``-m 'not slow'``. A run
 targeting ``tests/test_contract.py`` alone collects only this file's
-items and cannot resolve 47 citations — the cheap form of the gate is
+items and cannot resolve 52 citations — the cheap form of the gate is
 ``uv run pytest tests/ -q -m section`` (collection over ``tests/``,
 only the contract's own tests executed).
 """
@@ -73,6 +74,8 @@ PINNED_TESTREFS: frozenset[str] = frozenset(
         "test_accelerated_orbit_is_the_boost_orbit_of_the_patch",
         "test_bit_mass_is_the_constituent_mass",
         "test_bridge_carries_the_clock_ratio_from_sigma_639",
+        "test_bridge_ratio_in_bits_is_the_entropy_sum",
+        "test_bridge_ratio_is_a_cocycle_and_round_trip",
         "test_bulk_below_a_level_fits_the_area_count",
         "test_clock_level_energy_equals_shifted_epsilon",
         "test_clock_reading_difference_is_g2_tau3_over_6c2",
@@ -97,6 +100,7 @@ PINNED_TESTREFS: frozenset[str] = frozenset(
         "test_newton_potential_wave_solves_the_drifting_equation",
         "test_newtonian_hamiltonian_separates_the_centre_of_mass",
         "test_orthogonalisation_time_is_pi_hbar_over_gap",
+        "test_page_condition_is_the_half_threshold",
         "test_page_entropy_matches_the_exact_formula",
         "test_patch_and_throat_constants_agree_only_in_four_dimensions",
         "test_phase_terms_are_dilation_and_height_shift",
@@ -110,7 +114,9 @@ PINNED_TESTREFS: frozenset[str] = frozenset(
         "test_static_observers_share_the_time_slicing",
         "test_temperature_per_bit_is_6818_kev",
         "test_the_two_mass_accounts_agree_at_one_mass",
+        "test_the_two_temperatures_of_the_tower_differ",
         "test_thermal_photon_times_match_table_records",
+        "test_thin_shell_energy_is_the_israel_jump",
         "test_throat_has_constant_curvature_and_finite_affine_reach",
         "test_throat_metric_satisfies_the_einstein_condition",
         "test_time_dilation_times_match_table_records",
