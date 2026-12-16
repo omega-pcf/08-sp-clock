@@ -14,10 +14,10 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 | own-line `\witness[ids]{N}` | 4 |
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
-| inline `\witness[ids]{P}` | 4 |
+| inline `\witness[ids]{P}` | 5 |
 | inline `\witness[ids]{N}` | 9 |
 | inline `\witness{P}` (bare) | 1 |
-| inline `\witness{N}` (bare) | 3 |
+| inline `\witness{N}` (bare) | 2 |
 | `\witness[\testref{…}]{N}` marks | 13 |
 
 Ids carried by `N` marks: **18 ids over 18 distinct**.
