@@ -8,20 +8,23 @@ script — the round's formulas live once in `spclock.harness`, each test
 owns its computation, and `tests/test_contract.py` enforces that on
 every run.
 
-Status: **complete through wave W6** — foundation, the 14 claim
-modules, the contract's five rules and the G0-G7 port of the 2026-12-16
-provenance (MRG-002 §4 W6) are landed: **78 tests** (72 claim tests +
-6 contract), of which **2 are marked `slow`** (the I.4a quadrature loop
-and the C3 thin shell); the fast subset is 76. The delivered script was
-retired with the port (`git rm` in the closing commit) and stays out of
-the tree by the operator's Q4 ruling — its G results are re-implemented
-in `test_g_gravity.py` from the formulas, never imported; the
-manuscript never names it. Three contract tests are red **on purpose**
-until wave W7 (MRG-002 §4): `test_testref_set_is_pinned` (the landed
-body cites only the eight G ids while the 52 pins of the replaced body
-wait for W7 to re-cite them), `test_the_manuscript_does_not_name_the_script`
-and the V2 anchor that the provenance's rewrite of that sentence moved
-(C2/C6).
+Status: **complete through wave W7, closed by W8** — foundation, the 14
+claim modules, the contract's five rules, the G0-G7 port of the 2026-12-16
+provenance (MRG-002 §4 W6) and the witness migration (§4 W7) are
+landed: **78 tests** (72 claim tests + 6 contract), of which **2 are
+marked `slow`** (the I.4a quadrature loop and the C3 thin shell); the
+fast subset is 76. The delivered script was retired with the port
+(`git rm` in the closing commit) and stays out of the tree by the
+operator's Q4 ruling — its G results are re-implemented in
+`test_g_gravity.py` from the formulas, never imported; the manuscript
+never names it. The three contract tests that were red **on purpose**
+through waves W1–W6 — `test_testref_set_is_pinned` (the 52 pins the
+provenance's body dropped), `test_the_manuscript_does_not_name_the_script`
+and the V2 anchor that the rewrite moved (C2/C6) — went green with W7
+(`c5f22a5`), which re-anchored the 52 pins, removed the script's name
+from the manuscript and re-entered the `V2` pin at `main.tex:1436`.
+Measured at the W8 close: `uv run pytest tests/ -q` = **78 passed,
+0 failed**.
 
 ## The one command
 
@@ -72,12 +75,19 @@ tests/
 └── test_orbits_and_temperatures.py  # E1 … E8
 ```
 
+The `P` brackets the manuscript carries name either a declaration of
+`lean/LifetimeSuperposition.lean` (this article's companion, landed by
+MRG-002 W4) or a test of this suite; a bracket never names an artifact
+that does not exist, and every `N` id was run before it was written
+(WIT-005 §B.4, applied by W7).
+
 ## What each module backs (waves 1–2, landed)
 
-Site lines are of the current `main.tex` (1902 lines) and must be
-refreshed after any tex edit. The waves 1-2 rows were measured on the
-1366-line manuscript and are **stale since the 2026-12-16 provenance
-landed** (W1-W4 replaced the body and moved every line); each row is
+Site lines are of the current `main.tex` (1902 lines at the W8 close,
+2026-12-17) and must be refreshed after any tex edit. The waves 1-2
+rows were measured on the 1366-line manuscript and are **stale since
+the 2026-12-16 provenance landed** (W1-W4 replaced the body, and W7
+moved every line again with the witness migration); each row is
 re-measured when its own wave next touches the sentence it anchors.
 Only the `test_g_gravity` row below was measured on the current
 manuscript (wave W6, which re-measured every G site).
@@ -129,7 +139,9 @@ uv run pytest tests/ -q -m slow --collect-only -q        → 2 tests (the two `s
 
 The claim nodes (**72 test functions over 75 ids**) are refreshed from
 the run at every wave close; the numbers above are the wave-W6
-measurement, the first after the 2026-12-16 provenance landed.
+measurement, the first after the 2026-12-16 provenance landed. Wave W7
+added no test and removed none, so the totals stand unchanged at the W8
+close: 78 collected, 78 passed.
 
 ## Rules of the suite
 
