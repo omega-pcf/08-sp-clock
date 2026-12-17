@@ -40,12 +40,18 @@
   "language": "eng",
   "doi": "10.5281/zenodo.25225157",
   "references": [
+    "Ahn, C.; Kim, C.; Linder, E. V. (2011). From asymptotic safety to dark energy. Physics Letters B. 704(1-2), 10–14. https://doi.org/10.1016/j.physletb.2011.08.075",
     "Almheiri, A.; Marolf, D.; Polchinski, J.; Sully, J. (2013). Black holes: complementarity or firewalls?. Journal of High Energy Physics. 02, 062. https://doi.org/10.1007/JHEP02(2013)062 https://arxiv.org/abs/1207.3123",
     "Banks, T. (2020). Holographic space-time and quantum information. Frontiers in Physics. 8, 111. https://doi.org/10.3389/fphy.2020.00111",
     "Birrell, N. D.; Davies, P. C. W. (1982). Quantum Fields in Curved Space. Cambridge University Press. https://doi.org/10.1017/CBO9780511622632",
     "Bisognano, J. J.; Wichmann, E. H. (1976). On the duality condition for quantum fields. Journal of Mathematical Physics. 17(3), 303–321. https://doi.org/10.1063/1.522898",
+    "Blanco, D. D.; Casini, H.; Hung, L.-Y.; Myers, R. C. (2013). Relative entropy and holography. Journal of High Energy Physics. 08, 060. https://doi.org/10.1007/JHEP08(2013)060",
+    "Bonanno, A.; Reuter, M. (2000). Renormalization group improved black hole spacetimes. Physical Review D. 62(4), 043008. https://doi.org/10.1103/PhysRevD.62.043008",
     "Bose, S.; Mazumdar, A.; Morley, G. W.; Ulbricht, H.; Toroš, M.; Paternostro, M.; Geraci, A. A.; Barker, P. F.; Kim, M. S.; Milburn, G. (2017). Spin entanglement witness for quantum gravity. Physical Review Letters. 119(24), 240401. https://doi.org/10.1103/PhysRevLett.119.240401",
     "Braunstein, S. L.; Caves, C. M. (1994). Statistical distance and the geometry of quantum states. Physical Review Letters. 72(22), 3439–3443. https://doi.org/10.1103/PhysRevLett.72.3439",
+    "Brown, J. D.; Henneaux, M. (1986). Central charges in the canonical realization of asymptotic symmetries: an example from three-dimensional gravity. Communications in Mathematical Physics. 104(2), 207–226. https://doi.org/10.1007/BF01211590",
+    "Cardy, J. L. (1986). Operator content of two-dimensional conformally invariant theories. Nuclear Physics B. 270, 186–204. https://doi.org/10.1016/0550-3213(86)90552-3",
+    "Chen, C.-M.; Mandal, R.; Ohta, N. (2025). On the cutoff scale identification of FLRW cosmology in asymptotically safe gravity. Classical and Quantum Gravity. 42(9), 095011. https://doi.org/10.1088/1361-6382/adcdba",
     "Colella, R.; Overhauser, A. W.; Werner, S. A. (1975). Observation of gravitationally induced quantum interference. Physical Review Letters. 34(23), 1472–1474. https://doi.org/10.1103/PhysRevLett.34.1472",
     "de Broglie, L. (1925). Recherches sur la théorie des quanta. Annales de Physique. 10(3), 22–128. https://doi.org/10.1051/anphys/192510030022",
     "Deser, S.; Levin, O. (1997). Accelerated detectors and temperature in (anti-) de Sitter spaces. Classical and Quantum Gravity. 14(9), L163–L168. https://doi.org/10.1088/0264-9381/14/9/003",
@@ -58,6 +64,7 @@
     "González García, Jorge Armando; González García, Víctor Manuel; García Ordóñez, Luz María; Dressler Pérez, Itzel Marion (2026). The Crystalline Worldsheet: A String Theoretical Framework based on 𝔽₁ for the de Sitter observer problem. Zenodo. https://doi.org/10.5281/zenodo.21343602",
     "Hawking, S. W. (1988). Wormholes in spacetime. Physical Review D. 37(4), 904–910. https://doi.org/10.1103/PhysRevD.37.904",
     "Hawking, S. W. (2005). Information loss in black holes. Physical Review D. 72(8), 084013. https://doi.org/10.1103/PhysRevD.72.084013",
+    "Henningson, M.; Skenderis, K. (1998). The holographic Weyl anomaly. Journal of High Energy Physics. 07, 023. https://doi.org/10.1088/1126-6708/1998/07/023",
     "Howl, Richard; Penrose, Roger; Fuentes, Ivette (2019). Exploring the unification of quantum theory and general relativity with a Bose–Einstein condensate. New Journal of Physics. 21(4), 043047. https://doi.org/10.1088/1367-2630/ab104a",
     "Jacobson, T. (1995). Thermodynamics of spacetime: the Einstein equation of state. Physical Review Letters. 75(7), 1260–1263. https://doi.org/10.1103/PhysRevLett.75.1260 https://arxiv.org/abs/gr-qc/9504004",
     "Joos, E.; Zeh, H. D. (1985). The emergence of classical properties through interaction with the environment. Zeitschrift für Physik B Condensed Matter. 59(2), 223–243. https://doi.org/10.1007/BF01725541",
@@ -67,6 +74,7 @@
     "Kovachy, T.; Asenbaum, P.; Overstreet, C.; Donnelly, C. A.; Dickerson, S. M.; Sugarbaker, A.; Hogan, J. M.; Kasevich, M. A. (2015). Quantum superposition at the half-metre scale. Nature. 528(7583), 530–533. https://doi.org/10.1038/nature16155",
     "Krátký, Matěj; Read, James (2024). On functional freedom and Penrose's critiques of string theory. Philosophy of Physics. 2(1). https://doi.org/10.31389/pop.100",
     "Lan, Shau-Yu; Kuan, Pei-Chen; Estey, Brian; English, Damon; Brown, Justin M.; Hohensee, Michael A.; Müller, Holger (2013). A clock directly linking time to a particle's mass. Science. 339(6119), 554–557. https://doi.org/10.1126/science.1230767",
+    "Litim, D. F. (2004). Fixed points of quantum gravity. Physical Review Letters. 92(20), 201301. https://doi.org/10.1103/PhysRevLett.92.201301",
     "Maldacena, J.; Susskind, L. (2013). Cool horizons for entangled black holes. Fortschritte der Physik. 61(9), 781–811. https://doi.org/10.1002/prop.201300020 https://arxiv.org/abs/1306.0533",
     "Maldacena, Juan (1998). The large N limit of superconformal field theories and supergravity. Advances in Theoretical and Mathematical Physics. 2(2), 231–252. https://doi.org/10.4310/ATMP.1998.v2.n2.a1",
     "Mandelstam, L.; Tamm, I. (1945). The uncertainty relation between energy and time in non-relativistic quantum mechanics. Journal of Physics USSR. 9, 249–254.",
@@ -82,9 +90,13 @@
     "Penrose, Roger (2026). On the curiously retro-causal effects of quantum state reduction in quantum reality. Journal of Physics: Conference Series. 3189(1), 012003. https://doi.org/10.1088/1742-6596/3189/1/012003",
     "Pikovski, Igor; Zych, Magdalena; Costa, Fabio; Brukner, Časlav (2015). Universal decoherence due to gravitational time dilation. Nature Physics. 11(8), 668–672. https://doi.org/10.1038/nphys3366",
     "Randall, Lisa; Sundrum, Raman (1999). Large mass hierarchy from a small extra dimension. Physical Review Letters. 83(17), 3370–3373. https://doi.org/10.1103/PhysRevLett.83.3370",
+    "Reuter, M. (1998). Nonperturbative evolution equation for quantum gravity. Physical Review D. 57(2), 971–985. https://doi.org/10.1103/PhysRevD.57.971",
+    "Reuter, M.; Saueressig, F. (2005). From big bang to asymptotic de Sitter: complete cosmologies in a quantum gravity framework. Journal of Cosmology and Astroparticle Physics. 2005(09), 012. https://doi.org/10.1088/1475-7516/2005/09/012",
     "Riedel, C. Jess; Zurek, Wojciech H. (2010). Quantum Darwinism in an everyday environment: huge redundancy in scattered photons. Physical Review Letters. 105(2), 020404. https://doi.org/10.1103/PhysRevLett.105.020404",
     "Saad, Phil; Shenker, Stephen H.; Stanford, Douglas (2019). JT gravity as a matrix integral. arXiv. https://doi.org/10.48550/arXiv.1903.11115 https://arxiv.org/abs/1903.11115",
+    "Sakharov, A. D. (1968). Vacuum quantum fluctuations in curved space and the theory of gravitation. Soviet Physics Doklady. 12, 1040–1041.",
     "Schlosshauer, Maximilian (2005). Decoherence, the measurement problem, and interpretations of quantum mechanics. Reviews of Modern Physics. 76(4), 1267–1305. https://doi.org/10.1103/RevModPhys.76.1267",
+    "Strominger, A. (1998). Black hole entropy from near-horizon microstates. Journal of High Energy Physics. 02, 009. https://doi.org/10.1088/1126-6708/1998/02/009",
     "Susskind, L.; Witten, Edward (1998). The holographic bound in anti-de Sitter space. arXiv. https://doi.org/10.48550/arXiv.hep-th/9805114 https://arxiv.org/abs/hep-th/9805114",
     "Tolman, Richard C.; Ehrenfest, Paul (1930). Temperature equilibrium in a static gravitational field. Physical Review. 36(12), 1791–1798. https://doi.org/10.1103/PhysRev.36.1791",
     "Unruh, W. G. (1976). Notes on black-hole evaporation. Physical Review D. 14(4), 870–892. https://doi.org/10.1103/PhysRevD.14.870",
@@ -97,6 +109,11 @@
       "resource_type": "software"
     },
     {
+      "identifier": "10.1016/j.physletb.2011.08.075",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "10.1007/JHEP02(2013)062",
       "relation": "cites",
       "resource_type": "publication-article"
@@ -107,7 +124,22 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "10.1007/JHEP08(2013)060",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "10.1103/PhysRevLett.72.3439",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/BF01211590",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevD.62.043008",
       "relation": "cites",
       "resource_type": "publication-article"
     },
@@ -123,6 +155,16 @@
     },
     {
       "identifier": "10.1063/1.522898",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/0550-3213(86)90552-3",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1088/1361-6382/adcdba",
       "relation": "cites",
       "resource_type": "publication-article"
     },
@@ -192,6 +234,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "10.1088/1126-6708/1998/07/023",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "10.1103/PhysRevLett.75.1260",
       "relation": "cites",
       "resource_type": "publication-article"
@@ -223,6 +270,11 @@
     },
     {
       "identifier": "10.1126/science.1230767",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.92.201301",
       "relation": "cites",
       "resource_type": "publication-article"
     },
@@ -282,7 +334,17 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "10.1103/PhysRevD.57.971",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "10.1103/PhysRevLett.83.3370",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1088/1475-7516/2005/09/012",
       "relation": "cites",
       "resource_type": "publication-article"
     },
@@ -298,6 +360,11 @@
     },
     {
       "identifier": "10.48550/arXiv.1903.11115",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1088/1126-6708/1998/02/009",
       "relation": "cites",
       "resource_type": "publication-article"
     },

@@ -59,6 +59,26 @@ references:
         given-names: J. A.
     year: 2026
   - authors:
+      - family-names: Ahn
+        given-names: C.
+      - family-names: Kim
+        given-names: C.
+      - family-names: Linder
+        given-names: E. V.
+    doi: 10.1016/j.physletb.2011.08.075
+    identifiers:
+      - type: doi
+        value: 10.1016/j.physletb.2011.08.075
+    title: From asymptotic safety to dark energy
+    date-published: 2011-01-01
+    year: 2011
+    issue: 1-2
+    journal: Physics Letters B
+    start: "10"
+    end: "14"
+    type: article
+    volume: "704"
+  - authors:
       - family-names: Almheiri
         given-names: A.
       - family-names: Marolf
@@ -100,6 +120,26 @@ references:
     type: article
     volume: "8"
   - authors:
+      - family-names: Blanco
+        given-names: D. D.
+      - family-names: Casini
+        given-names: H.
+      - family-names: Hung
+        given-names: L.-Y.
+      - family-names: Myers
+        given-names: R. C.
+    doi: 10.1007/JHEP08(2013)060
+    identifiers:
+      - type: doi
+        value: 10.1007/JHEP08(2013)060
+    title: Relative entropy and holography
+    date-published: 2013-01-01
+    year: 2013
+    journal: Journal of High Energy Physics
+    start: "060"
+    type: article
+    volume: "08"
+  - authors:
       - family-names: Braunstein
         given-names: S. L.
       - family-names: Caves
@@ -117,6 +157,42 @@ references:
     end: "3443"
     type: article
     volume: "72"
+  - authors:
+      - family-names: Brown
+        given-names: J. D.
+      - family-names: Henneaux
+        given-names: M.
+    doi: 10.1007/BF01211590
+    identifiers:
+      - type: doi
+        value: 10.1007/BF01211590
+    title: "Central charges in the canonical realization of asymptotic symmetries:
+      an example from three-dimensional gravity"
+    date-published: 1986-01-01
+    year: 1986
+    issue: "2"
+    journal: Communications in Mathematical Physics
+    start: "207"
+    end: "226"
+    type: article
+    volume: "104"
+  - authors:
+      - family-names: Bonanno
+        given-names: A.
+      - family-names: Reuter
+        given-names: M.
+    doi: 10.1103/PhysRevD.62.043008
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.62.043008
+    title: Renormalization group improved black hole spacetimes
+    date-published: 2000-01-01
+    year: 2000
+    issue: "4"
+    journal: Physical Review D
+    start: "043008"
+    type: article
+    volume: "62"
   - authors:
       - family-names: Bose
         given-names: S.
@@ -187,6 +263,43 @@ references:
     end: "321"
     type: article
     volume: "17"
+  - authors:
+      - family-names: Cardy
+        given-names: J. L.
+    doi: 10.1016/0550-3213(86)90552-3
+    identifiers:
+      - type: doi
+        value: 10.1016/0550-3213(86)90552-3
+    title: Operator content of two-dimensional conformally invariant theories
+    date-published: 1986-01-01
+    year: 1986
+    journal: Nuclear Physics B
+    start: "186"
+    end: "204"
+    type: article
+    volume: "270"
+  - authors:
+      - family-names: Chen
+        given-names: C.-M.
+      - family-names: Mandal
+        given-names: R.
+      - family-names: Ohta
+        given-names: N.
+    doi: 10.1088/1361-6382/adcdba
+    identifiers:
+      - type: doi
+        value: 10.1088/1361-6382/adcdba
+    title: On the cutoff scale identification of FLRW cosmology in asymptotically
+      safe gravity
+    date-published: 2025-01-01
+    year: 2025
+    issue: "9"
+    journal: Classical and Quantum Gravity
+    notes: Cite key CMO24 embeds the preprint year (arXiv:2412.15288); the venue
+      published the article in 2025
+    start: "095011"
+    type: article
+    volume: "42"
   - authors:
       - family-names: Colella
         given-names: R.
@@ -433,6 +546,22 @@ references:
     type: article
     volume: "72"
   - authors:
+      - family-names: Henningson
+        given-names: M.
+      - family-names: Skenderis
+        given-names: K.
+    doi: 10.1088/1126-6708/1998/07/023
+    identifiers:
+      - type: doi
+        value: 10.1088/1126-6708/1998/07/023
+    title: The holographic Weyl anomaly
+    date-published: 1998-01-01
+    year: 1998
+    journal: Journal of High Energy Physics
+    start: "023"
+    type: article
+    volume: "07"
+  - authors:
       - family-names: Jacobson
         given-names: T.
     doi: 10.1103/PhysRevLett.75.1260
@@ -596,6 +725,21 @@ references:
     end: "557"
     type: article
     volume: "339"
+  - authors:
+      - family-names: Litim
+        given-names: D. F.
+    doi: 10.1103/PhysRevLett.92.201301
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevLett.92.201301
+    title: Fixed points of quantum gravity
+    date-published: 2004-01-01
+    year: 2004
+    issue: "20"
+    journal: Physical Review Letters
+    start: "201301"
+    type: article
+    volume: "92"
   - authors:
       - family-names: Maldacena
         given-names: Juan
@@ -843,6 +987,22 @@ references:
     type: article
     volume: "11"
   - authors:
+      - family-names: Reuter
+        given-names: M.
+    doi: 10.1103/PhysRevD.57.971
+    identifiers:
+      - type: doi
+        value: 10.1103/PhysRevD.57.971
+    title: Nonperturbative evolution equation for quantum gravity
+    date-published: 1998-01-01
+    year: 1998
+    issue: "2"
+    journal: Physical Review D
+    start: "971"
+    end: "985"
+    type: article
+    volume: "57"
+  - authors:
       - family-names: Penrose
         given-names: Roger
     title: "The Road to Reality: A Complete Guide to the Laws of the Universe"
@@ -870,6 +1030,24 @@ references:
     type: article
     volume: "83"
   - authors:
+      - family-names: Reuter
+        given-names: M.
+      - family-names: Saueressig
+        given-names: F.
+    doi: 10.1088/1475-7516/2005/09/012
+    identifiers:
+      - type: doi
+        value: 10.1088/1475-7516/2005/09/012
+    title: "From big bang to asymptotic de Sitter: complete cosmologies in a quantum
+      gravity framework"
+    date-published: 2005-01-01
+    year: 2005
+    issue: "09"
+    journal: Journal of Cosmology and Astroparticle Physics
+    start: "012"
+    type: article
+    volume: "2005"
+  - authors:
       - family-names: Riedel
         given-names: C. Jess
       - family-names: Zurek
@@ -888,6 +1066,23 @@ references:
     start: "020404"
     type: article
     volume: "105"
+  - authors:
+      - family-names: Sakharov
+        given-names: A. D.
+    title: Vacuum quantum fluctuations in curved space and the theory of gravitation
+    date-published: 1968-01-01
+    year: 1968
+    journal: Soviet Physics Doklady
+    notes: "No DOI for the 1968 translation (Crossref holds no record of it; the
+      10.1023/A:1001947813563 Gen. Rel. Grav. 32 (2000) 365-367 reprint, the
+      10.1070/PU1991v034n05ABEH002498 Sov. Phys. Usp. 34 (1991) 394 note and the
+      10.1142/9789812815941_0006 1998 book chapter were all rejected as
+      different artefacts; authority: INSPIRE literature/51356, which also
+      records Dokl. Akad. Nauk Ser. Fiz. 177 (1967) 70)"
+    start: "1040"
+    end: "1041"
+    type: article
+    volume: "12"
   - authors:
       - family-names: Schlosshauer
         given-names: Maximilian
@@ -924,6 +1119,20 @@ references:
     year: 2019
     journal: arXiv
     type: article
+  - authors:
+      - family-names: Strominger
+        given-names: A.
+    doi: 10.1088/1126-6708/1998/02/009
+    identifiers:
+      - type: doi
+        value: 10.1088/1126-6708/1998/02/009
+    title: Black hole entropy from near-horizon microstates
+    date-published: 1998-01-01
+    year: 1998
+    journal: Journal of High Energy Physics
+    start: "009"
+    type: article
+    volume: "02"
   - authors:
       - family-names: Susskind
         given-names: L.
