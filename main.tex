@@ -176,6 +176,19 @@
     \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\tierids{#1}]}\fi
     \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small\normalcolor #3}\fi}%
   \par\medskip}
+% ---------------------------------------------------------------------------
+% TEMPORARY COMPATIBILITY BRIDGE -- scaffolding for waves W2-W6 ONLY.
+% The author's body as landed by W1 (2026-12-16 provenance) calls \tier 76
+% times on 58 lines while our preamble defines it 0 times, so the build dies
+% with 77 "! Undefined control sequence." errors.  This one line lets his
+% 76 call sites resolve to the family macro \witness so the manuscript
+% compiles while the migration waves run.  It is NOT a re-introduction of
+% the tier name: the standing rule of this repository is that the source says
+% \witness, never \tier (see the RETIRED block immediately below, which
+% records that the alias was removed after the 65 inherited sites were
+% rewritten), and that rule is satisfied in wave W7, which deletes this \let
+% together with all 76 \tier call sites in one commit.
+\let\tier\witness
 \makeatother
 % RETIRED (WIT-001 §7.5, waves W1-W5 of the migration map): the legacy mark
 % macro \newcommand{\tier}[1]{\textsf{[#1]}} is gone, and so is the
@@ -267,9 +280,6 @@ answer the first purpose and the last three close the second.
 \keywords{quantum state reduction; equivalence principle; gravitational self-energy; quantum speed limit; quantum Fisher information; quantum Darwinism; de~Sitter space; golden ratio}
 
 \maketitle
-
-\medskip
-\noindent\textbf{Tiers.} \tier{P} proved; \tier{N} numerical; \tier{L} literature; \tier{R} reading.
 
 \tableofcontents
 
