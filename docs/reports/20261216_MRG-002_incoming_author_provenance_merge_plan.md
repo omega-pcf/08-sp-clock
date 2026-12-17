@@ -4,7 +4,7 @@
 |---|---|
 | **id** | `MRG-002` |
 | **title** | The 2026-12-16 author provenance (tex, reproduce script, Lean companion, ART9 note) diffed against the previous delivery, with the conflict map and the wave plan for integrating it |
-| **status** | plan — nothing applied |
+| **status** | applied — W0–W8 landed 2026-12-16/17 (§6); Q3 open, WIT-005 §G handed off |
 | **date** | 2026-12-16 |
 | **version** | 1.0 |
 
@@ -550,7 +550,221 @@ number this report quotes against the tree before anyone trusts it.
 
 ---
 
+## 6. Applied — the wave record (written by W8, 2026-12-17)
+
+§4's own rule: the applied state of this plan is written **into** it,
+never into a separate celebratory document. Each wave below names what
+landed, the commit that carried it, the gate it closed and the questions
+of §5 it answered. Nothing in §0–§5 is rewritten — §6 records, it does
+not re-plan — and no question the operator ruled is opened again.
+
+### W0 — the plan — applied, `67d439c`
+
+- **Landed:** this report and its `docs/reports/README.md` index row,
+  both in `67d439c` (so the W0 footer's "left as W0's manual step" was
+  already discharged by W0's own commit; the row is in the index today).
+- **Gate closed:** §0's numbers re-measurable from its own commands —
+  the four delivered sha256s, the `+343 −19` tex diff, the twelve new
+  references, the 978-line corpus and the numeric no-change proof of
+  §0.5 were all re-read at the close, unchanged.
+- **Questions:** none yet; W0 poses §5's ten.
+
+### W1 — land the provenance — applied, `74a1a90`
+
+- **Landed:** the delivered `main.tex` (sha256 `66977cb6…`, §0.2) with
+  our shell re-applied by hand — the **as-received** shape, per the
+  operator's **Q1** ruling; the abstract extended per **Q10** to cover
+  the two purposes and the ten results.
+- **Commit type:** `feat(paper)`, per **Q9** — the next manual release
+  is therefore a minor bump (`v0.4.0`), stated here as Q9 requires.
+- **Gate:** byte identity of the received body against §0.2's sha256,
+  recorded in the commit; the expected reds at this wave (build exit 1
+  with 77 undefined `\tier`, validate exit 1, pytest 3 failed / 67
+  passed) were reported in the commit message, never silenced.
+
+### W2 — re-apply the structural conversion — applied, `92e4bc1`
+
+- **Landed:** the `\let\tier\witness` bridge with its rationale comment,
+  the page-1 `Tiers.` legend dropped (§3.3 do-not-port #3), conflicts
+  C1/C3/C4/C5 taken as theirs (byte-identical to the delivered tex).
+- **Gate closed:** build exit 0 with `grep -c '^!' build/main.log` = 0
+  (77 undefined control sequences → 0); `counts:check` and
+  `inventory:check` green; `validate` exit 1 **with exactly the three
+  expected reds** (C2 script name, C6 pins, V2 anchor), owned by W6/W7
+  and reported as such.
+- **Questions/records:** C5's two dropped items — `\cite{ART9}` and the
+  "constant `m_0`, left free there" clause — recorded for the author:
+  **bring-up item 2**.
+
+### W3 — citations — applied, `b715b28`, `6e96adf`, `16c052b`, `5968bab`, `a6ff311`
+
+- **Landed:** the twelve new records (`feat(citation)`), then the four
+  renames as four atomic `refactor(citations)` commits — CW6 →
+  gonzalez26cw (43 cite sites), ART9 → gonzalez26ds (69), DL97 →
+  DeserLevin1997 (2), MS13 → MaldacenaSusskind13 (1) — each with its
+  non-cite token enumeration asserted unchanged.
+- **Gate closed:** `csl:check --strict` 61 items / 0 errors / 0
+  warnings; `[?]` = 0 in the PDF and zero `Citation … undefined` in
+  `build/main.log` (both re-measured at W8).
+- **Questions:** **Q7 answered** — every one of the twelve was
+  registry-confirmed against Crossref/INSPIRE before it was written;
+  `Sak68` ships without a DOI behind an honest note naming the rejected
+  surrogates, `CMO24` carries its key/venue-year note; no nulls, no
+  guessed DOIs, no `BLOCKED` row.
+
+### W4 — Lean — applied, `99e7a52`, `0e3642a`, `48cc38b`
+
+- **Landed:** the corpus (981 lines, 153 declarations, 0 sorry / 0 axiom
+  / 0 unsafe) with `lakefile.toml`, `lean-toolchain` and
+  `lake-manifest.json` on the family pin, `verify:lean` in the verify
+  chain, the two compile fixes of §1.4 (statements untouched, both
+  reasons reported), and the gloss rewritten in the same wave.
+- **Gate closed:** `pnpm run verify:lean` exit 0 ("Build completed
+  successfully (18248 jobs)"), 0 `sorry`, `#print axioms` =
+  `[propext, Classical.choice, Quot.sound]` with no `sorryAx`;
+  `grep -w sorry lean/LifetimeSuperposition.lean` = 0.
+- **Questions:** **Q2 = yes** (operator ruling: the file enters,
+  reviewed and polished first), which also fixes **Q5**'s id supply for
+  the `P` marks the corpus states, and closes **bring-up item 4**
+  (`0e3642a` named the declarations §13 actually holds instead of the
+  nonexistent `couplings`).
+
+### W5 — figures — no-op, re-measured at W8
+
+`\includegraphics` = 0 in `main.tex` (re-measured 2026-12-17),
+`images.files` = 0: no figure wave, no `FIGURE_MD5` movement, no
+`docs/figures.md` edit. A round that changed no figure is a finding; it
+still holds after the merge.
+
+### W6 — numerical port of the G results — applied, `775f1fc`
+
+- **Landed:** `tests/test_g_gravity.py` (one test per result G0–G7),
+  the eleven declared slacks of the G block in
+  `tests/src/spclock/constants.py`, the nine `\testref` sites of the
+  eight results, and the eight `PINNED_TESTREFS` additions — the four
+  surfaces in one commit, because the contract asserts exact set
+  equality.
+- **Gate closed:** the suite stood at 75 passed / 3 failed — the three
+  reds W7 closes; `counts`, `inventory:check` and `csl:check` green;
+  build exit 0 with `grep -c '^!'` = 0.
+- **Questions:** **Q4 = keep the delivered script out** (operator
+  ruling), implemented literally: no `.py` in the tree, every test
+  copies the file's formulas and cites its lines and sha256
+  (`97d4590f…`) in the docstring, so nothing imports or opens it.
+
+### W7 — witness migration — applied, `eb5b286` (the map) + `c5f22a5` (the prose)
+
+- **Landed:** WIT-005 step 1 (the map) and step 2 (the prose): 72 marks
+  dispositioned by class — 9 `L` and 17 `R` deleted with the adjacent
+  `\cite` kept, 35 `P` bracketed by a name of
+  `lean/LifetimeSuperposition.lean` or a suite test (prose with the
+  cite kept where no artifact owns the claim), 11 `N` carrying a run id
+  (the 15 marks of the `K1`–`K8` criteria table sit inside those class
+  totals and were removed whole with the header's `; tier` half, DEC-001
+  G2, §3.1 C3);
+  the 52 pins re-anchored into the sentences WIT-005 §C recovered; the
+  bridge and every `\tier` call site removed in one commit
+  (`grep -c '\tier' main.tex` = 0); `docs/counts.md` and
+  `docs/generated/witness-inventory.md` regenerated in the same commit
+  (69 occurrences, 60 distinct ids).
+- **Gate closed:** the guards this plan names are green —
+  `test_testref_set_is_pinned` (`only in tex: []`, `only pinned: []`),
+  `test_the_manuscript_does_not_name_the_script`,
+  `test_no_section_number_citation` (which never went red), plus
+  `inventory:check`, `counts:check` and the `pdftotext` sweep for a
+  stray period line; pytest 78 passed / 0 failed.
+- **Questions:** **Q5 answered** — every bracket names an artifact that
+  exists in this repository, or the mark becomes prose; no id was
+  invented. **Q6 answered** — the map was applied to the author's own
+  new marks as well, and every `L`/`R` site he may not recognise is
+  listed for his review in WIT-005 §B.1–§B.2 (9 `L` + 17 `R` in that
+  report's census of the landed body; §5's 28 counted the delivery
+  before W2).
+- **Bring-up item 1** lands here: C2 applied — our `§ssec:repro`
+  sentence stands with only his `G` delta ported, and the delivered
+  script's name is gone from the manuscript.
+
+### W8 — close — applied by this section's commit
+
+- **Landed:** `0a59439 chore(metadata)` (the two date fields restored
+  to the released 2026-12-15, every other byte of `CITATION.cff` and
+  `.zenodo.json` untouched — the 61 references and the abstract as they
+  stand); `effab04 chore(build)` (the final render); this §6, the
+  `WIT-005` index row, the `MRG-002` status row and the two README
+  refreshes (`docs(reports)`).
+- **Gates at the close:** `pnpm run validate` exit 0 twice in a row on
+  the committed tree; `uv run pytest tests/ -q` 78 passed / 0 failed;
+  `pnpm run build` exit 0, 28 pages, `grep -c '^!' build/main.log` = 0,
+  0 `Overfull`, `[?]` = 0 in the PDF; `counts` 69/60;
+  `inventory:check` green; `csl:check` 61/0/0; `verify:lean` exit 0;
+  `grep -c '\tier' main.tex` = 0; `git status --porcelain` empty.
+- **Idempotence, measured:** a second `pnpm run build` on the committed
+  tree reproduced **every tracked byte** — `build/document-v0.3.0.pdf`
+  and `checksums.txt` byte-identical (sha256 `a391c829679bc6a7c3f9d6400f42530bdc03bbdbc6457cf058df5fd61497d88a`) —
+  and moved **only** the two date fields back to the render day
+  (`CITATION.cff`, `.zenodo.json`), which are then restored per the
+  operator's ruling: the render day does not move a released record's
+  date. That two-line roll is the whole of DEC-002's open surface —
+  Option A (approved, implementation gated on its open Q4) removes it —
+  and it is why this close needed `chore(metadata)` before
+  `chore(build)`.
+- **Questions:** **Q8 measured at the close** — `git log origin/main
+  ^HEAD` is empty, a read-only `git fetch --dry-run` found nothing new,
+  and `main` sits ahead of `origin/main` with nothing pushed: no branch
+  was waiting, so no re-measurement against a newer provenance was
+  needed.
+
+### §5's ten questions, one row each
+
+| # | answered by | outcome |
+|---|---|---|
+| **Q1** | operator, applied at W1 (`74a1a90`) | **as-received**: swap the delivered tex, re-apply the shell by hand; W2–W8 were written for this shape and ran under it |
+| **Q2** | operator, applied at W4 (`99e7a52`, `48cc38b`) | **yes** — `LifetimeSuperposition.lean` enters, reviewed and polished first; the gloss sentence changed in the same wave, as the plan requires |
+| **Q3** | **not answered — still open** | the ART9 note never entered this tree: only its sha256 (`a279a9f3…`, §0.2) is recorded, consistent with its own line 5 ("el traspaso a HCP"); whether it lands in 08's `docs/reports/`, in `09-hcp`, or nowhere in git — and whether `verifica_lambda.py` is ever shipped as a file — remains the operator's call |
+| **Q4** | operator, applied at W6 (`775f1fc`) | **keep it out**: `penrose_torre_demostraciones.py` stays uncommitted (it was `git rm`'d in `518fada`); its eight new results live as tests, its sha256 in §0.2 |
+| **Q5** | W7 (`c5f22a5`), from W4's corpus | ids come from artifacts that exist **in this repository** — declarations of the Lean corpus or suite tests; where neither owns the claim the mark becomes prose with its cite; no id invented |
+| **Q6** | W7 (`c5f22a5`) | the family map applied to the author's own new marks too (mechanical), and every `L`/`R` site is listed for his review in WIT-005 §B.1–§B.2 — 9 `L` + 17 `R` in that report's census of the landed body (§5's 28 counted the delivery before W2) — he asks "where did this come from?" for every mark he does not recognise |
+| **Q7** | W3 (`b715b28`) | all twelve registry-confirmed before landing; `Sak68` carries no DOI behind an honest note; `csl:check` 61/0/0; nothing recorded `BLOCKED` |
+| **Q8** | measured at W8 | no incoming branch: `git log origin/main ^HEAD` empty, nothing fetched that changed a ref, `main` ahead and **not pushed** |
+| **Q9** | operator, applied at W1 (`74a1a90`) | `feat(paper)` — the round-integration rule; the next manual release is a minor bump (`v0.4.0`), stated here as Q9 asks |
+| **Q10** | applied at W1 (`74a1a90`) | the abstract was extended to cover the two purposes and the ten results, so it and the introduction's "ten results" claim now agree; his abstract was edited only on that ruling |
+
+### The four bring-up items, as they stand
+
+| # | item | outcome |
+|---|---|---|
+| 1 | `§ssec:repro` still says the numbers are "generated by the script"; our contract says the suite recomputes them | **closed by W7** (`c5f22a5`, C2): our sentence stands, only his `G` delta was ported, the script's name is gone — recorded here so he knows his paragraph reads differently from his own |
+| 2 | his C5 rewrite drops `\cite{ART9}` and the "constant `m_0`, left free there" clause | **recorded, not decided** (W2 `92e4bc1`): taken as his intent, listed for his review — it is a deletion of his own earlier text |
+| 3 | "The results are ten" vs the abstract | **closed by W1** (`74a1a90`, which records "the abstract extended per Q10 to cover the two purposes and the ten results") |
+| 4 | the Lean header table names `couplings`, which does not exist in the file | **closed by W4** (`0e3642a`): the §13 row now names the declarations the file actually holds (`gcoup`, `lcoup`), the author's docstring corrected in the open |
+
+### Standing handoff — the nine unresolved items of WIT-005 §G
+
+W8 closes the merge, not these. Each item is carried forward with the
+question that settles it, so nothing disappears with the close; the
+report that raised them is `20261216_WIT-005_marks_and_pins_reapplication.md`
+§G and this table is its copy at the handoff.
+
+| # | item | the question that settles it | to |
+|--:|---|---|---|
+| 1 | Six `PART` `P` rows: `774` (firewall/ensemble), `794` (rotation, nested diamonds), `817` (isometry `V†V=1`), `1254` (item (i) `k = T K`), `1299` (Poisson law, horizon radius), `1488` (no test by design) | for each row: narrow the clause, ask for a declaration in the corpus, or take prose? | operator |
+| 2 | `886` thin shell: this pass says `PART`, `WIT-003` §6(d) said `OK` (the test asserts the law at `d = 6R` only; the sentence claims all `d ≥ 2R`) | is one instance of a stated law `OK`, or `PART`? The verdict decides whether the sentence is narrowed or the test extended | operator |
+| 3 | `V1` figure `0.23\%` → `0.2\%` (his rewrite, in the same sentence as `V2`; the test passes at half the precision) | is `0.2\%` intended (then the test docstring that quotes `0.23\%` is corrected), or a rounding slip (then the figure returns)? | author |
+| 4 | `1201` confinement: `N` with no id — `WIT-004` §6 offers Option A (`\witness[colour_gap_pos]{P}~in~\cite{gonzalez26cw}`) and Option C (prose) | Option A, B or C? (the residual mismatch of A stays visible either way) | operator |
+| 5 | `794`, `817`, `1254`, `1299` — do the local declarations really own those imported claims? | confirm each bracket, or take prose until the correspondence is written down? | author |
+| 6 | `body_heat :743` is docstringed "Proposition 7 (iii)" and was mapped to `prop:local (iii)` | is `prop:local` Proposition 7? (`grep -n "prop:local" main.tex` against the built PDF settles it) | operator |
+| 7 | the corpus header table has no `Imp. 6` row (`lean/LifetimeSuperposition.lean:17-35`) | is imported statement 6 (`imp:weld`, `main.tex:821`) meant to be formalised? It decides whether `828` stays prose | author |
+| 8 | three wording rows that are not pure deletions: `1124` (`That reading is \tier{R}.` → `That is a reading.`), `1299` (the `L` clause names Jacobson with no cite), `1420` (the `L` clause lost its `Kie26`) | approve the supplied wording, or write his own? | author |
+| 9 | `k = 0` at the time of the map: the gloss promised marks carrying identifiers while none did | after step 2, does the gloss keep its promise (all marks named) or is it re-worded? | author |
+
+Four items are the operator's (1, 2, 4, 6), five the principal author's
+(3, 5, 7, 8, 9). Q3 of §5 — where the ART9 note enters — travels with
+them as the tenth open question of this round.
+
+---
+
 *Measured 2026-12-16 from `ee6a500` and the four delivered files; every count in this report is
-reproducible from the commands in §0. This report is the only repository file written; the
-`MRG-002` index row of `docs/reports/README.md` is left as W0's manual step. No git object was
-created and no source file was touched.*
+reproducible from the commands in §0. Written as W0: this report was the only repository file
+touched, and the `MRG-002` index row of `docs/reports/README.md` was left as W0's manual step —
+it landed with W0's own commit `67d439c`. §6 records what every wave did to the tree since, up
+to and including its own close on 2026-12-17. No source file was touched by W0.*
