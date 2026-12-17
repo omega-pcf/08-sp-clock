@@ -19,6 +19,37 @@
     "note": "In preparation (2026); cited as \"et al.\" in the bibliography, so the remaining authors are not stated. No external record exists — a title search found no preprint or publication."
   },
   {
+    "id": "AKL11",
+    "type": "article-journal",
+    "title": "From asymptotic safety to dark energy",
+    "author": [
+      {
+        "given": "C.",
+        "family": "Ahn"
+      },
+      {
+        "given": "C.",
+        "family": "Kim"
+      },
+      {
+        "given": "E. V.",
+        "family": "Linder"
+      }
+    ],
+    "container-title": "Physics Letters B",
+    "volume": "704",
+    "issue": "1-2",
+    "page": "10-14",
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.physletb.2011.08.075"
+  },
+  {
     "id": "AMPS13",
     "type": "article-journal",
     "title": "Black holes: complementarity or firewalls?",
@@ -79,6 +110,40 @@
     "note": "arXiv:2001.08205"
   },
   {
+    "id": "BCHM13",
+    "type": "article-journal",
+    "title": "Relative entropy and holography",
+    "author": [
+      {
+        "given": "D. D.",
+        "family": "Blanco"
+      },
+      {
+        "given": "H.",
+        "family": "Casini"
+      },
+      {
+        "given": "L.-Y.",
+        "family": "Hung"
+      },
+      {
+        "given": "R. C.",
+        "family": "Myers"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "08",
+    "page": "060",
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1007/JHEP08(2013)060"
+  },
+  {
     "id": "BC94",
     "type": "article-journal",
     "title": "Statistical distance and the geometry of quantum states",
@@ -104,6 +169,60 @@
     "issue": "22",
     "page": "3439-3443",
     "DOI": "10.1103/PhysRevLett.72.3439"
+  },
+  {
+    "id": "BH86",
+    "type": "article-journal",
+    "title": "Central charges in the canonical realization of asymptotic symmetries: an example from three-dimensional gravity",
+    "author": [
+      {
+        "given": "J. D.",
+        "family": "Brown"
+      },
+      {
+        "given": "M.",
+        "family": "Henneaux"
+      }
+    ],
+    "container-title": "Communications in Mathematical Physics",
+    "volume": "104",
+    "issue": "2",
+    "page": "207-226",
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "DOI": "10.1007/BF01211590"
+  },
+  {
+    "id": "BR00",
+    "type": "article-journal",
+    "title": "Renormalization group improved black hole spacetimes",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Bonanno"
+      },
+      {
+        "given": "M.",
+        "family": "Reuter"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "62",
+    "issue": "4",
+    "page": "043008",
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.62.043008"
   },
   {
     "id": "Bos17",
@@ -216,6 +335,60 @@
     "issue": "3",
     "page": "303-321",
     "DOI": "10.1063/1.522898"
+  },
+  {
+    "id": "Car86",
+    "type": "article-journal",
+    "title": "Operator content of two-dimensional conformally invariant theories",
+    "author": [
+      {
+        "given": "J. L.",
+        "family": "Cardy"
+      }
+    ],
+    "container-title": "Nuclear Physics B",
+    "volume": "270",
+    "page": "186-204",
+    "issued": {
+      "date-parts": [
+        [
+          1986
+        ]
+      ]
+    },
+    "DOI": "10.1016/0550-3213(86)90552-3"
+  },
+  {
+    "id": "CMO24",
+    "type": "article-journal",
+    "title": "On the cutoff scale identification of FLRW cosmology in asymptotically safe gravity",
+    "author": [
+      {
+        "given": "C.-M.",
+        "family": "Chen"
+      },
+      {
+        "given": "R.",
+        "family": "Mandal"
+      },
+      {
+        "given": "N.",
+        "family": "Ohta"
+      }
+    ],
+    "container-title": "Classical and Quantum Gravity",
+    "volume": "42",
+    "issue": "9",
+    "page": "095011",
+    "issued": {
+      "date-parts": [
+        [
+          2025
+        ]
+      ]
+    },
+    "DOI": "10.1088/1361-6382/adcdba",
+    "note": "Cite key CMO24 embeds the preprint year (arXiv:2412.15288); the venue published the article in 2025"
   },
   {
     "id": "COW75",
@@ -578,6 +751,32 @@
     "URL": "https://doi.org/10.1103/PhysRevD.72.084013"
   },
   {
+    "id": "HS98",
+    "type": "article-journal",
+    "title": "The holographic Weyl anomaly",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Henningson"
+      },
+      {
+        "given": "K.",
+        "family": "Skenderis"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "07",
+    "page": "023",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1088/1126-6708/1998/07/023"
+  },
+  {
     "id": "Jac95",
     "type": "article-journal",
     "title": "Thermodynamics of spacetime: the Einstein equation of state",
@@ -824,6 +1023,29 @@
     },
     "DOI": "10.1126/science.1230767",
     "URL": "https://doi.org/10.1126/science.1230767"
+  },
+  {
+    "id": "Lit04",
+    "type": "article-journal",
+    "title": "Fixed points of quantum gravity",
+    "author": [
+      {
+        "given": "D. F.",
+        "family": "Litim"
+      }
+    ],
+    "container-title": "Physical Review Letters",
+    "volume": "92",
+    "issue": "20",
+    "page": "201301",
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevLett.92.201301"
   },
   {
     "id": "Mal98",
@@ -1195,6 +1417,29 @@
     "DOI": "10.1038/nphys3366"
   },
   {
+    "id": "Reu98",
+    "type": "article-journal",
+    "title": "Nonperturbative evolution equation for quantum gravity",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Reuter"
+      }
+    ],
+    "container-title": "Physical Review D",
+    "volume": "57",
+    "issue": "2",
+    "page": "971-985",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1103/PhysRevD.57.971"
+  },
+  {
     "id": "RR04",
     "type": "book",
     "title": "The Road to Reality: A Complete Guide to the Laws of the Universe",
@@ -1242,6 +1487,33 @@
     "DOI": "10.1103/PhysRevLett.83.3370"
   },
   {
+    "id": "RS05",
+    "type": "article-journal",
+    "title": "From big bang to asymptotic de Sitter: complete cosmologies in a quantum gravity framework",
+    "author": [
+      {
+        "given": "M.",
+        "family": "Reuter"
+      },
+      {
+        "given": "F.",
+        "family": "Saueressig"
+      }
+    ],
+    "container-title": "Journal of Cosmology and Astroparticle Physics",
+    "volume": "2005",
+    "issue": "09",
+    "page": "012",
+    "issued": {
+      "date-parts": [
+        [
+          2005
+        ]
+      ]
+    },
+    "DOI": "10.1088/1475-7516/2005/09/012"
+  },
+  {
     "id": "RZ10",
     "type": "article-journal",
     "title": "Quantum Darwinism in an everyday environment: huge redundancy in scattered photons",
@@ -1268,6 +1540,28 @@
     "page": "020404",
     "DOI": "10.1103/PhysRevLett.105.020404",
     "note": "arXiv:1001.3419"
+  },
+  {
+    "id": "Sak68",
+    "type": "article-journal",
+    "title": "Vacuum quantum fluctuations in curved space and the theory of gravitation",
+    "author": [
+      {
+        "given": "A. D.",
+        "family": "Sakharov"
+      }
+    ],
+    "container-title": "Soviet Physics Doklady",
+    "volume": "12",
+    "page": "1040-1041",
+    "issued": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "note": "No DOI for the 1968 translation (Crossref holds no record of it; the 10.1023/A:1001947813563 Gen. Rel. Grav. 32 (2000) 365-367 reprint, the 10.1070/PU1991v034n05ABEH002498 Sov. Phys. Usp. 34 (1991) 394 note and the 10.1142/9789812815941_0006 1998 book chapter were all rejected as different artefacts; authority: INSPIRE literature/51356, which also records Dokl. Akad. Nauk Ser. Fiz. 177 (1967) 70)"
   },
   {
     "id": "Sch05",
@@ -1320,6 +1614,28 @@
     },
     "DOI": "10.48550/arXiv.1903.11115",
     "URL": "https://arxiv.org/abs/1903.11115"
+  },
+  {
+    "id": "Str98",
+    "type": "article-journal",
+    "title": "Black hole entropy from near-horizon microstates",
+    "author": [
+      {
+        "given": "A.",
+        "family": "Strominger"
+      }
+    ],
+    "container-title": "Journal of High Energy Physics",
+    "volume": "02",
+    "page": "009",
+    "issued": {
+      "date-parts": [
+        [
+          1998
+        ]
+      ]
+    },
+    "DOI": "10.1088/1126-6708/1998/02/009"
   },
   {
     "id": "SW98",
