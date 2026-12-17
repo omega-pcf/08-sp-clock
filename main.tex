@@ -867,7 +867,7 @@ is the level $L_0$ of the boundary theory is the physical side of axiom (F7) of~
 \end{imported}
 \begin{proof}
 The identity is Poisson summation with $t(2\pi/L)^2=\pi N$; $e^{-\pi\golden^{-2n}}$ is $0.301$ at
-$n=1$ and $0.632$ at $n=2$, and $H(n)=\sqrt2\,\golden^{-n/2}$ is $1.112$ and $0.874$ (result G6).
+$n=1$ and $0.632$ at $n=2$, and $H(n)=\sqrt2\,\golden^{-n/2}$ is $1.112$ and $0.874$ (result G6, \testref{test\_gaussian\_weight\_unfolds\_by\_poisson\_summation}).
 \end{proof}
 
 \subsection{The energy of a difference of placements}\label{ssec:energy}
@@ -904,7 +904,7 @@ in the unit $\ell$ unless the unit $u$ is stated. It is the eigenvalue of the sc
 $H|\sigma\rangle=m_0\golden^{\sigma}|\sigma\rangle$ of~\cite{gonzalez26cw}, the warp factor of the throat
 in~\cite{gonzalez26ds}, with $m_0=\epsz$; for the Kaluza--Klein masses~\cite{gonzalez26ds} takes $m_0=M$, and in one
 unit the two normalisations differ by the factor $\Mpcf^2/\pi$, that is, by $15.15$ levels (result
-G0). With $\Lambda(\sigma)=3H(\sigma)^2=6\golden^{-\sigma}$ (Imported statement~\ref{imp:units}), the
+G0, \testref{test\_scale\_operator\_normalisations\_differ\_by\_15\_15\_levels}). With $\Lambda(\sigma)=3H(\sigma)^2=6\golden^{-\sigma}$ (Imported statement~\ref{imp:units}), the
 couplings of a level are
 \begin{equation}\label{eq:couplings}
   g(\sigma)=G_N\,k(\sigma)^2,\qquad \lambda(\sigma)=\Lambda(\sigma)/k(\sigma)^2 ,
@@ -1257,7 +1257,7 @@ from its horizon.
 (i) is the second identity of~\eqref{eq:three}. (ii) The modular generator of the patch is $2\pi$
 times the generator of the rapidity of its boost~\cite{BW76}, $(2\pi/H)B_t$ with $B_t$ the generator
 of the static time; $s=\chi t$ gives $B_s=B_t/\chi=(H/2\pi\chi)K$, and the limit is~\eqref{eq:accT}.
-(iii) is Proposition~\ref{prop:level} with Proposition~\ref{prop:clausius} (results G1 and G2).
+(iii) is Proposition~\ref{prop:level} with Proposition~\ref{prop:clausius} (results G1 and G2, \testref{test\_earth\_energy\_agrees\_across\_four\_routes}, \testref{test\_modular\_temperature\_is\_the\_rindler\_acceleration}).
 \end{proof}
 
 \noindent With the first law of entanglement, $\delta S=\delta\langle K\rangle$~\cite{BCHM13}, item
@@ -1274,7 +1274,7 @@ are not geodesic, and item (ii) holds for every variation of the state, that of 
 excitation, among them (item (iii)): the two cases that~\cite{gonzalez26ds} does not claim. The patches of a
 level are conjugate by the isometries of
 de~Sitter space~\cite{gonzalez26ds}, which act transitively on the null directions at every point, so that
-the horizon of some patch passes through every point along every null direction (result G7); for
+the horizon of some patch passes through every point along every null direction (result G7, \testref{test\_de\_sitter\_isometries\_are\_transitive\_on\_null\_directions}); for
 $a\gg H$ these are the local Rindler horizons of~\cite{Jac95}. With the premises proved on the throat
 (Imported statement~\ref{imp:weld}), the argument of Jacobson gives
 \begin{equation}\label{eq:einstein}
@@ -1283,7 +1283,7 @@ $a\gg H$ these are the local Rindler horizons of~\cite{Jac95}. With the premises
 with matter and without linearisation, since the relation holds at every point. To first order a
 mass $\delta E$ at the centre of a patch lowers the area of its horizon by $8\pi G_N\,\delta E/H$, so
 the solution satisfies $\delta A/4G_N+2\pi\,\delta E/H=0$, the relation from which it comes (result
-G3).
+G3, \testref{test\_clausius\_relation\_holds\_to\_first\_order}).
 
 \begin{proposition}\label{prop:newton}
 (i) The constant of~\eqref{eq:einstein} is fixed by the entropy per unit area of the horizons on
@@ -1302,7 +1302,7 @@ of~\eqref{eq:EG} has that constant.
 (i) is the argument of Jacobson with that entropy. (ii) The $00$ component of the
 trace-reversed equation is $R_{00}=4\pi G_N\rho$ for a source without pressure, and
 $R_{00}=\nabla^2\Phi$ to first order; the term in $\Lambda$ is of relative order
-$r^2/R_{\mathrm{dS}}^2$ (result G4).
+$r^2/R_{\mathrm{dS}}^2$ (result G4, \testref{test\_weak\_field\_ricci\_is\_the\_laplacian}).
 \end{proof}
 
 \noindent The constant that counts the area of a horizon is the one that multiplies $m/r^2$: $G_N$
@@ -1326,7 +1326,7 @@ $S(\sigma_P)=\sqrt2\,\Mpcf$. \tier{P}; the number is \tier{N}.
 $\ln k=\ln\epsz+\sigma\log\golden$. (ii) $G_N=|\Omega|=\tfrac12$ at every level (Imported
 statements~\ref{imp:modulus} and~\ref{imp:units}), so $g\propto k^2$. (iii)
 $\Lambda\propto\golden^{-\sigma}\propto1/k$. (iv) $\tfrac12\epsz^2\golden^{2\sigma}=1$ is $k=\sqrt2$;
-in the unit $\ell=\sqrt2\,\ell_P$ the unit of energy is $E_P/\sqrt2$ (result G5).
+in the unit $\ell=\sqrt2\,\ell_P$ the unit of energy is $E_P/\sqrt2$ (result G5, \testref{test\_couplings\_run\_and\_the\_planck\_level\_reads\_one}).
 \end{proof}
 
 \noindent The flow along which the constants are read is the boost of item (ii) of
@@ -1359,7 +1359,7 @@ as the entropy of a horizon~\cite{Str98}.
 \begin{proof}
 (i) $c_{\mathrm b}\cdot\tfrac16\cdot\tfrac1{4\pi}=c_{\mathrm b}/24\pi$, and
 $c_{\mathrm b}/24\pi=\ell/16\pi G$ is $G=3\ell/2c_{\mathrm b}$. (ii)
-$2\pi\sqrt{3L_0/6}=\pi\golden^{\sigma}$ if and only if $L_0=\golden^{2\sigma}/2$ (result G6).
+$2\pi\sqrt{3L_0/6}=\pi\golden^{\sigma}$ if and only if $L_0=\golden^{2\sigma}/2$ (result G6, \testref{test\_gaussian\_weight\_unfolds\_by\_poisson\_summation}).
 \end{proof}
 
 \noindent The question that~\cite{gonzalez26ds} leaves open, whether the coefficient $a_1$ of the heat
@@ -1668,7 +1668,7 @@ excitations (items (ii) and (iii) of Proposition~\ref{prop:local}), the induced 
 turn on is fixed by two conditions on a level (Imported
 statement~\ref{imp:boundary}); on the scale $G_N$ does not run at any level, so no running bears on
 it, and the coupling there is $g(\sigma_G)=\tfrac12\epsz^2\golden^4=0.0073$ for the clock and of the
-order of $10^{-39}$ for $m_0=M$ (result G5).
+order of $10^{-39}$ for $m_0=M$ (result G5, \testref{test\_couplings\_run\_and\_the\_planck\_level\_reads\_one}).
 Three questions that~\cite{gonzalez26ds} leaves open on its cosmological side are not addressed. The first is the number of cells accumulated, the ratio between the Planck mass
 and the mass $M$ that one bit of matter carries, $\log_\golden(M_{\mathrm{Pl}}/M)=93.737$. The scale of the
 reduction depends on that number: it is the first term of the shift $101.78$ by which the level of a

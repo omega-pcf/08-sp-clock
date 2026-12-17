@@ -204,3 +204,38 @@ SLACK_N1_SNU = 0.1
 SLACK_N1_TGH = 0.03
 SLACK_N1_D34 = 0.04
 SLACK_N1_D35 = 0.02
+
+# --- G0-G7: gravity on the scale, the 2026-12-16 provenance (wave W6) --------
+# The delivered script is OUTSIDE the tree by the operator's Q4 ruling
+# (MRG-002 §3.2 S11): ``/home/aficio/Downloads/261216-superposition/
+# penrose_torre_demostraciones (1).py``, sha256
+# 97d4590f5d6e10cfb8afb869181bcea6dfd3470bae396aea7ca5bfed48be77dd
+# (MRG-002 §0.2), whose G block is lines 635-746. The slacks below are
+# its own checks, inherited verbatim with the line that declares them;
+# the ids' tests live in ``tests/test_g_gravity.py``.
+# G0 (:646): |log_phi(M_PCF^2/pi) - 15.149| < 0.002
+SLACK_G0 = 0.002
+# G1 (:663): |x/4.484e32 - 1| < 2e-3 for each of the four routes — the
+# relative bound only; its center 4.484e32 is a figure the manuscript does
+# not print, so no site types it (MRG-002 §4 W6).
+SLACK_G1 = 2e-3
+# G5 (:721): |sigma_P - 7.105| < 0.001 and |k(sigma_P) - sqrt2| < 1e-12
+# (also on |S(sigma_P)/M_PCF - sqrt2|)
+SLACK_G5_SP = 0.001
+SLACK_G5_ROOT2 = 1e-12
+# G5 (:722): |eps(sigma_P) E_ell / E_P - 1| < 1e-12
+SLACK_G5_UNIT = 1e-12
+# G5 (:723): |sigma_P|_u - 108.89| < 0.01
+SLACK_G5_SPU = 0.01
+# G5 (:724): |(sigma_P|_u - sigma_P|_M) - 15.149| < 0.002
+SLACK_G5_DIFF = 0.002
+# G5 (:724): |g(sigma_G) - 0.0073| < 1e-4. The m0 = M side of the same
+# line is the bound 1e-39 < g < 1e-38, read from the manuscript's printed
+# decade ("order of $10^{-39}$") at the test site, never retyped.
+SLACK_G5_GG = 1e-4
+# G6 (:737): |lhs/rhs - 1| < 1e-12 and |e^{-L^2/4t} - e^{-pi/N}| < 1e-15
+SLACK_G6_POISSON = 1e-12
+SLACK_G6_POISSON_EXP = 1e-15
+# G6 (:742): |w(n) - figure| < 1e-3, the same declared tolerance on all
+# four of w(1), w(2), H(1), H(2)
+SLACK_G6_WH = 1e-3

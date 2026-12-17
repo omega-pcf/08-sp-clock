@@ -5,12 +5,16 @@ the suite's structure (testref resolution, no-import)" — and it pins the
 rules that are true of the repository today and re-checked on every run:
 
 1. **Every ``\testref{...}`` of ``main.tex`` names a collected test.**
-   The manuscript carries 66 citations over 52 distinct ids (wave 3,
-   five added by wave W5);
-   a citation is the tail of a pytest node id (a bare
+   The manuscript carries 10 citations over 8 distinct ids today (wave
+   W6 — the G0-G7 results of the 2026-12-16 provenance, the only claims
+   the landed body cites by id); the 52 ids the previous body carried
+   stay pinned here until wave W7 re-cites them while it migrates the
+   incoming tier marks (MRG-002 §4), which is why
+   ``test_testref_set_is_pinned`` is red through W1-W6 by design.
+   A citation is the tail of a pytest node id (a bare
    test name, or the name with its ``[param]``), resolved against the
-   items stashed by the collection hook of ``tests/conftest.py`` —
-   the argument is written with ``\_`` in the tex so the macro can allow
+   items stashed by the collection hook of ``tests/conftest.py`` — the
+   argument is written with ``\_`` in the tex so the macro can allow
    line breaks, so the escapes are undone before the lookup.
 2. **The testref set is pinned.** Exact set equality against the pinned
    set below: empty during waves 0-2 (vacuous by design), filled by the
@@ -77,17 +81,22 @@ PINNED_TESTREFS: frozenset[str] = frozenset(
         "test_bridge_ratio_in_bits_is_the_entropy_sum",
         "test_bridge_ratio_is_a_cocycle_and_round_trip",
         "test_bulk_below_a_level_fits_the_area_count",
+        "test_clausius_relation_holds_to_first_order",
         "test_clock_level_energy_equals_shifted_epsilon",
         "test_clock_reading_difference_is_g2_tau3_over_6c2",
         "test_coincidence_mass_is_planck_times_the_cell_number",
         "test_colour_gap_over_temperature_is_level_independent",
+        "test_couplings_run_and_the_planck_level_reads_one",
         "test_delta_s_bits_match_the_shifted_level",
+        "test_de_sitter_isometries_are_transitive_on_null_directions",
+        "test_earth_energy_agrees_across_four_routes",
         "test_energy_equals_the_temperature_variance_form",
         "test_energy_is_quadratic_at_small_displacement",
         "test_field_quadrature_matches_the_closed_form",
         "test_fisher_information_of_two_branches_is_4p1_minus_p",
         "test_fisher_maximum_is_one_at_equal_weights",
         "test_gap_ratio_equals_two_pi_squared_over_root_mpcf",
+        "test_gaussian_weight_unfolds_by_poisson_summation",
         "test_golden_partition_gives_the_record_to_the_larger",
         "test_half_cell_threshold_is_pi_over_two_bits",
         "test_half_the_environment_records_at_tau_d",
@@ -95,6 +104,7 @@ PINNED_TESTREFS: frozenset[str] = frozenset(
         "test_interval_is_rindler_and_two_point_is_periodic",
         "test_kiely_fisher_is_four_times_distinguishability",
         "test_minkowski_time_limit_is_the_penrose_phase",
+        "test_modular_temperature_is_the_rindler_acceleration",
         "test_monte_carlo_energy_matches_the_closed_form",
         "test_mutual_pair_ratio_matches_phi_power_d_over_2",
         "test_newton_potential_wave_solves_the_drifting_equation",
@@ -107,6 +117,7 @@ PINNED_TESTREFS: frozenset[str] = frozenset(
         "test_redundancy_is_floor_of_2t2_over_tau_d2",
         "test_relative_dilation_phase_is_the_clock_term",
         "test_rubidium_phase_is_not_a_record",
+        "test_scale_operator_normalisations_differ_by_15_15_levels",
         "test_separated_branches_energy_is_three_fifths_tr_sbh",
         "test_size_level_energy_is_three_fifths_tgh_s",
         "test_smaller_mode_reaches_maximal_mixedness",
@@ -122,6 +133,7 @@ PINNED_TESTREFS: frozenset[str] = frozenset(
         "test_time_dilation_times_match_table_records",
         "test_time_translation_keeps_the_static_radius",
         "test_unit_shift_is_101_78_levels",
+        "test_weak_field_ricci_is_the_laplacian",
     }
 )
 

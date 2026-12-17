@@ -8,13 +8,20 @@ script — the round's formulas live once in `spclock.harness`, each test
 owns its computation, and `tests/test_contract.py` enforces that on
 every run.
 
-Status: **complete through wave 4** — foundation, the 13 claim modules,
-the manuscript's `\testref` citations and the contract's five rules are
-landed and green: **70 tests** (64 claim tests + 6 contract), of which
-**2 are marked `slow`** (the I.4a quadrature loop and the C3 thin
-shell); the fast subset is 68. The delivered script was retired with the
-port (`git rm` in the closing commit) and the manuscript no longer
-names it.
+Status: **complete through wave W6** — foundation, the 14 claim
+modules, the contract's five rules and the G0-G7 port of the 2026-12-16
+provenance (MRG-002 §4 W6) are landed: **78 tests** (72 claim tests +
+6 contract), of which **2 are marked `slow`** (the I.4a quadrature loop
+and the C3 thin shell); the fast subset is 76. The delivered script was
+retired with the port (`git rm` in the closing commit) and stays out of
+the tree by the operator's Q4 ruling — its G results are re-implemented
+in `test_g_gravity.py` from the formulas, never imported; the
+manuscript never names it. Three contract tests are red **on purpose**
+until wave W7 (MRG-002 §4): `test_testref_set_is_pinned` (the landed
+body cites only the eight G ids while the 52 pins of the replaced body
+wait for W7 to re-cite them), `test_the_manuscript_does_not_name_the_script`
+and the V2 anchor that the provenance's rewrite of that sentence moved
+(C2/C6).
 
 ## The one command
 
@@ -61,14 +68,19 @@ tests/
 ├── test_page_entropy.py          # PG1 … PG5
 ├── test_mass_accounts.py         # D1 D4 D5 D6
 ├── test_throat_bulk.py           # H1 H2 H3 D7
+├── test_g_gravity.py             # G0 … G7 (the 2026-12-16 provenance, wave W6)
 └── test_orbits_and_temperatures.py  # E1 … E8
 ```
 
 ## What each module backs (waves 1–2, landed)
 
-Site lines are of the current `main.tex` (1366 lines) and must be
-refreshed after any tex edit (the wave-3 insertions shifted them +40;
-this table was refreshed at the close).
+Site lines are of the current `main.tex` (1902 lines) and must be
+refreshed after any tex edit. The waves 1-2 rows were measured on the
+1366-line manuscript and are **stale since the 2026-12-16 provenance
+landed** (W1-W4 replaced the body and moved every line); each row is
+re-measured when its own wave next touches the sentence it anchors.
+Only the `test_g_gravity` row below was measured on the current
+manuscript (wave W6, which re-measured every G site).
 
 | module | result ids (script line) | manuscript site(s) |
 |---|---|---|
@@ -85,11 +97,13 @@ this table was refreshed at the close).
 | `test_mass_accounts` | D1 (360), D4 (393), D5 (490), D6 (497) | 1241–1242 (`7×10^{24}`, `10^{-14}`), 870 and 1244 (`93.737+8.044`), 516 and 533 (`68.18` keV, `313.84`), 1160, 908 (`−89.5`), 1020 |
 | `test_throat_bulk` | H1 H2 H3 (403, 425, 516), D7 (531) | 1084 (`3,8,16,29,50,84,140`), 1078 and 1100, 335 (`R_{ABCD}R^{ABCD}=40`), 600–601 (`=6`, `d=4`), 1116 |
 | `test_orbits_and_temperatures` | E1 … E8 (557–627) | 701, 709, 715, 732, 744–746, 778 (`2.1×10^{-20}` s, `0.049` s), 832, 1199, 1279 |
+| `test_g_gravity` | G0 … G7 (delivered script :642-746, sha256 in the module docstring) | 906–907 (`15.15`, G0), 1252/1260 (G1, G2), 1277 (G7), 1285–1286 (G3), 1305 (G4), 1319/1322/1329/1336 and 1670–1671 (G5), 869–870 and 1362 (G6) |
 
-Totals of the mapping: **70 result ids** — 67 with a test served by
-**64 test functions** (I.3 and I.4a loop their cases inside the single
-cited test, so a citable test is ONE node) — plus the 3 registered
-below. `slow` goes on exactly two functions: `test_field_quadrature_…`
+Totals of the mapping: **78 result ids** — 75 with a test served by
+**72 test functions** (I.3 and I.4a loop their cases inside the single
+cited test, so a citable test is ONE node; the eight G ids arrived with
+wave W6) — plus the 3 registered below. `slow` goes on exactly two
+functions: `test_field_quadrature_…`
 (the three I.4a cases) and `test_thin_shell_energy_is_the_israel_jump`
 (C3); the marker follows a re-measurement after the port.
 
@@ -108,14 +122,14 @@ pass. Each gets a row here and no test and no `\testref`.
 ## Counts (read from a run, never typed)
 
 ```
-uv run pytest --collect-only -q              → 5 tests collected   (all in test_contract.py)
-uv run pytest tests/ -q -m 'not slow' --collect-only -q  → tests/test_contract.py: 5
-uv run pytest tests/ -q -m slow --collect-only -q        → 0 tests, exit 5 (no slow test yet)
+uv run pytest --collect-only -q              → 78 tests collected
+uv run pytest tests/ -q -m 'not slow' --collect-only -q  → 76 tests (the fast subset)
+uv run pytest tests/ -q -m slow --collect-only -q        → 2 tests (the two `slow` functions)
 ```
 
-The claim nodes (64 planned test functions over 67 ids) are added by
-waves 1-2; the numbers above are refreshed from the run at every wave
-close.
+The claim nodes (**72 test functions over 75 ids**) are refreshed from
+the run at every wave close; the numbers above are the wave-W6
+measurement, the first after the 2026-12-16 provenance landed.
 
 ## Rules of the suite
 

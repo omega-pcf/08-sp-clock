@@ -32,7 +32,7 @@ Ids carried by `N` marks: **0 ids over 0 distinct**.
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
 | `\code` | 1 |
-| `\testref` | 0 |
+| `\testref` | 10 |
 | `\witness` | 4 |
 | `\witnessblock` | 0 |
 
