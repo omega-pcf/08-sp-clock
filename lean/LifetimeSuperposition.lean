@@ -28,7 +28,7 @@ Imported statements 1–8, Propositions 1–14, Corollary 1.
 | Prop. 6 (half cell)                       | §10 `eps_sat`, `half_cell_iff`, `horizon_level_threshold` |
 | Prop. 1, §4.1 (phase, orbits)             | §11 `phase_dt`, `phase_dz`, `cubic_term`, `planar_dilatation`, `held_temperature`, `acc_shift`, `kms_period` |
 | Prop. 2 (time with its constant)          | §12 `overlap_sq`, `overlap_at_half_turn`, `orth_iff`, `fisher_le_one` |
-| §4.6, Props. 7–9 (gravity on the scale)   | §13 `held_generator`, `sds_first_law`, `newton_constant_from_area`, `couplings` |
+| §4.6, Props. 7–9 (gravity on the scale)   | §13 `held_generator`, `sds_first_law`, `newton_constant_from_area`, `gcoup`, `lcoup` |
 | Props. 11–12 (fragments, Page)            | §14 `disjoint_fragments_bound`, `record_ratio`, `golden_fractions`, `page_condition` |
 | Prop. 13 (bulk)                           | §15 `bulk`                                             |
 | Prop. 14 (throat converges)               | §16 `affine_parameter`, `proper_distance_unbounded`, `kretschmann` |
