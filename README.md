@@ -54,7 +54,8 @@ González García, J. A., García Ordóñez, L. M., González García, V. M., & 
 
 ```bash
 pnpm run validate     # = selfcitations:check + parity + counts:check + inventory:check + manifest:check + csl:check + verify
-pnpm run verify       # = type-check + test:build + verify:py
+pnpm run verify       # = type-check + test:build + verify:py (pytest) + verify:lean (lake)
+pnpm run verify:lean  # cd lean && lake build LifetimeSuperposition
 ```
 
 ## Build and Compilation
