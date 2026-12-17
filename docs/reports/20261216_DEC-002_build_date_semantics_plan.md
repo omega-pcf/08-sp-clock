@@ -4,7 +4,7 @@
 |---|---|
 | **id** | `DEC-002` |
 | **title** | Plan for the ownership of `date-released` and `.zenodo.json` `publication_date` |
-| **status** | plan — nothing applied (no code, config or doc change anywhere else) |
+| **status** | applied — Option A landed 2026-12-17 (Part 5); Q5, Q6 open |
 | **date** | 2026-12-16 |
 | **version** | 1.0 |
 
@@ -470,3 +470,133 @@ not.
 7. **What replaces the manual revert:** if any option other than A is chosen,
    who is authorised to commit a render-day date change, and does
    `docs/reports/README.md` need a standing DEC entry for it?
+
+---
+
+## Part 5 — Applied (2026-12-17): Option A as the operator ruled it
+
+§4's recommendation was approved as ruled; this part records the landing.
+Per the convention MRG-002 §4 set, the applied state is written **into**
+the plan: nothing in Parts 1–4 is rewritten, this part records rather than
+re-plans, and no question the operator ruled is opened again. Every number
+below was measured at the close of the work.
+
+### The rulings → the answers to Part 4's open questions
+
+| # | Question | Answer as ruled / applied |
+|---|---|---|
+| Q1 | Storage | **A.** `package.json` `metadata.dateReleased`, made **required** in `scripts/schemas/package-metadata.schema.json` with pattern `YYYY-MM-DD`, so a `metadata` block without the field — or with a malformed date — fails the schema gate on every build instead of shipping a stale or invented date. It does **not** enter `scripts/shared-files.json`: a repository's data is not a family byte-identity file (the manifest's own rule — a listed file must change family-wide). The family-wide amendment remains Q6. |
+| Q2 | First value | **`2026-12-15`** — the `publication_date` of the released records (25225158, 25255534) and the value `CITATION.cff` already carried. Before the next release the field must hold the *last release's* date, so the seed equals it; the first release after this change overwrites it with its own instant. |
+| Q3 | Gate | `identity-parity.test.ts` **drops its `date-released` exclusion** (the comment that justified it is rewritten) and gates the field; `selfcitations:check` — already inside `validate` — gates the printed Received as its fifth validation; the release hook cannot forget silently: `scripts/tasks/release-date.ts` **refuses to run without `SOURCE_DATE_EPOCH`** (exit 1, no write) and `release-config.test.ts` pins that it runs in `after:bump` **before** the render. A `before:init` version/date coupling check was deliberately **not** added: a same-day re-release legitimately keeps the date, so "must change" would be wrong, and the missing-stamp refusal covers the actual failure mode (a release launched outside `release.ts`). |
+| Q4 | Deposit date | The **release date**, uniformly: `assemble()` now projects `metadata.dateReleased`, so figshare/dataverse payloads carry the release date even when the deposit runs weeks later. There is no `Date.now()` left in any metadata path — pinned by `release-dates.test.ts`, which assembles the IR with the wall clock frozen five years ahead and still gets the declared value. |
+| Q5 | `preferred-citation` | **open** — not ruled; untouched. |
+| Q6 | Scope | **open** — local fix first, as shipped: only `08-sp-clock` carries the amendment. The siblings that share `citation.ts` still contain `todayInProjectZone()` and the four CST mechanisms, and the twelve refreshed `scripts/shared-files.json` hashes must be carried to each repository (SPEC-006 amendment). |
+| Q7 | What replaces the manual revert | **Nothing** — there is no date diff left to revert. Two builds in a row leave `CITATION.cff`/`.zenodo.json` byte-identical and `git status --porcelain` empty; the 2026-12-16 class of render cannot occur. |
+
+### What landed, per file
+
+| File | Change |
+|---|---|
+| `package.json` | `metadata.dateReleased = "2026-12-15"` (seed, Q2), `metadata.receivedDate = "2026-12-15"` (static), `test:build` runs the new test file. |
+| `scripts/schemas/package-metadata.schema.json` | both fields **required**, `YYYY-MM-DD` pattern; `scripts/types.ts` regenerated from the schema (`pnpm run generate:types`). |
+| `scripts/tasks/citation.ts` | `process.env.TZ = 'CST6'` and `todayInProjectZone()` **removed**; `dateReleased: pkg.metadata.dateReleased`; the `writeCff` "byte-stable modulo the date fields" caveat deleted (it is now unconditionally byte-stable). |
+| `scripts/utils/builddate.ts` | `PROJECT_ZONE_OFFSET_SECONDS` **removed**; `formatBuildDate` reads the epoch in UTC; `formatCivilDate(isoDate)` added — the one declared printer of `Month D, YYYY`. |
+| `scripts/tasks/compile.ts` | `-e TZ=CST6` **removed** from the latexmk invocation, with the reason recorded where it was. |
+| `scripts/release.ts` | `PROJECT_ZONE_OFFSET_HOURS` **removed**; `isoAtProjectZone` → `isoAtUtc` (UTC ISO with `+00:00`); `releaseDateUtc(epoch)` added — the single derivation of the release date; header doctrine now says *four* places. |
+| `scripts/tasks/release-date.ts` | **new** `after:bump` hook: stamps `metadata.dateReleased` with the UTC date of `SOURCE_DATE_EPOCH`, refuses to run without it, writes only when the value changes (the round-trip of `package.json` is byte-stable). |
+| `.release-it.ts` | `after:bump` runs the hook between `csl:check` and the render. |
+| `scripts/tasks/selfcitations.ts` | owns the new `id="received"` region; `--check` fails (exit 1) when the printed Received and `metadata.receivedDate` disagree; the default mode rewrites the region; the marker finder is generalized to any `main.tex` region id. |
+| `main.tex` | `\def\receiveddate{December 15, 2026}` between new `id="received"` markers; the `\date` line reads `\receiveddate`, so the page-1 line has exactly one date literal — the macro — and one owner. |
+| `scripts/tests/release-dates.test.ts` | **new**: (1) the IR projects `dateReleased` with the clock frozen at 2031; (2) two full syncs on different wall-clock days leave CFF/Zenodo/bib byte-identical; (3) the printed Received equals `metadata.receivedDate`, and (3b) `selfcitations --check` exits 1 on a drifted printed date, 0 at rest; (4) the writer stamps the UTC date of the instant (`2026-12-16T02:00:00Z` → `2026-12-16`, the day UTC-06:00 would have denied it) and refuses a missing stamp. |
+| `scripts/tests/build-date.test.ts` | `formatBuildDate` pins UTC: `EPOCH_A` (midnight UTC) prints `January 1, 2025`, and `December 31, 2024` — the old offset reading — must **not** come back; `formatCivilDate` pinned here too. |
+| `scripts/tests/identity-parity.test.ts` | the `date-released` exclusion is dropped and the field is gated against `package.json` (plan item 8). |
+| `scripts/tests/release-config.test.ts` | pins that `after:bump` runs `release-date.ts` **before** `scripts/build.ts`. |
+| `docs/architecture.md` | printed-date paragraph (UTC + the metadata guarantee), the "date-released (via build.ts)" bullet, sources-of-truth **row 6 split** into *release date of the record* and *printed/PDF dates* with rows 7–9 renumbered 8–10 and the table's cross-references updated, **"Why CST6" → "Why UTC — and why CST6 is gone"** with the four removals recorded, and the ruling-4 note: a divergence with the published record is reported by the release verification step, never patched by a build. |
+| `docs/build-pipeline.md` | the "reproducible from the sources" claim made true again (with the history of its falsity), owners rows split (version / release date / received date), the selfcite exception now covers both regions, the derived table names `metadata.dateReleased`, the precedence paragraph names the date field (plan items 3–4). |
+| `docs/citations.md` | §2 step 2 states where the dates come from (plan item 5). |
+| `docs/usage.md` | §Versioning sync chain gains the `release-date.ts` step; the footnote template replaces `\today` with the `\receiveddate`/`\builddate` reality; §Release now says **four** places (plan item 6–7). |
+| `scripts/shared-files.json` | the twelve shared files this change touches re-hashed (`pnpm run manifest`); Q6 must carry them family-wide. |
+
+Plan items 8–9 are the tests above; item 10 (the family skill
+`zenodo-doi-pipeline.md` and SPEC-006 in `05-kkgt`) is outside this
+repository and untouched, as the plan itself says.
+
+### The four CST mechanisms, removed only after proving them dead
+
+| Mechanism | Was | Proof it was dead before removal |
+|---|---|---|
+| `process.env.TZ = 'CST6'` | `citation.ts:47` | its **only** consumer was `todayInProjectZone()`, deleted with it; after the change `grep -rn 'CST6\|process.env.TZ\|TZ=' scripts/` matches **only comments that record the removal** (`compile.ts`, `release.ts`, `builddate.ts`) — no executable line — and no remaining code in the build process formats a local date (the `new Date()` calls left in `scripts/deposit/*` print ISO-8601 UTC timestamps for mirror payloads and never enter the metadata dates). |
+| `-e TZ=CST6` to latexmk | `compile.ts:169` | three proofs: (i) `\today` is never rendered — the frontmatter inputs `build/builddate.tex`, and `grep -c '\today' main.tex` is **0**; (ii) pdfTeX honours `SOURCE_DATE_EPOCH` for `/CreationDate`/`/ModDate` directly — `build-date.test.ts` asserts `creationDate == epoch` against a real Docker render; (iii) behavioural: a full build run under a **foreign zone** (`TZ=Asia/Tokyo`) produced byte-identical output (below). biber/latexmk log timestamps live in gitignored intermediates and never reach a tracked file. |
+| `PROJECT_ZONE_OFFSET_SECONDS` | `builddate.ts:23` | sole consumer `formatBuildDate`; the test now pins the UTC day and fails if the offset day (`December 31, 2024` for `EPOCH_A`) returns. |
+| `PROJECT_ZONE_OFFSET_HOURS` | `release.ts:24` | sole consumer `isoAtProjectZone` → `isoAtUtc`; `releaseDateUtc` and the writer's UTC date are pinned by `release-dates.test.ts`. |
+
+Where a zone was genuinely still needed — printing `Month D, YYYY` for the
+Received date — it is declared **once**: `formatCivilDate` in
+`scripts/utils/builddate.ts`, imported by `selfcitations.ts`. No magic
+number is copied anywhere.
+
+### The printed Received: mechanism chosen, and why
+
+The **selfcite marker** machinery, not a generated `build/*.tex` that the
+frontmatter inputs. The binding requirement is that `pnpm run validate`
+must FAIL when the printed value and `package.json` disagree — and
+`validate` does **not** run a build: a `build/*.tex` is gitignored and
+absent from a fresh checkout, so its check could not run where the gate
+runs (it would only be verifiable after a render). The marker path is the
+family's existing contract for exactly this shape (`id="version"` already
+writes a `package.json` value between markers of `main.tex`), its
+`--check` is already wired into `validate`, and the failure mode is
+pinned behaviorally by `release-dates.test.ts` (3b): drift the printed
+date in a fixture checkout and `selfcitations --check` exits 1.
+
+### The seed value, and why
+
+`metadata.dateReleased` was seeded **`2026-12-15`** — the
+`publication_date` of the first Zenodo deposit (records 25225158 and
+25255534, the operator's Received referent) and the value `CITATION.cff`
+already carried at the start of this work. The operator's model is that
+`release.ts` sets the field at release time, so between releases it must
+hold the **last release's** date; seeding anything else (the scaffold's
+donor `2026-12-09`, or today) would have made the working tree disagree
+with the released record on the very first build. `metadata.receivedDate`
+is the same instant by ruling: static, never written by any code path.
+
+### Gates — run at the close, all green
+
+| Gate | Result |
+|---|---|
+| `pnpm run build` (twice, consecutively) | exit 0 both times; `grep -c '^!' build/main.log` = **0** both times |
+| `pnpm run validate` ×2 consecutive | **exit 0, exit 0** (each: `test:build` 40/40, `verify:py` 76 passed 2 deselected, `verify:lean` 18248 jobs) |
+| `uv run pytest tests/ -q` | **78 passed, 0 failed** |
+| `pnpm run csl:check` | **61 items — 0 errors, 0 warnings** |
+| `pnpm run verify:lean` | exit 0 (18248 jobs) |
+| `pnpm run counts` + `pnpm run inventory:check` | green (`counts:check` 0 regions, `inventory:check` matches) |
+| reproducibility (the point of the decision) | build A ran with **`TZ=Asia/Tokyo`**, build B with the default environment: `git status --porcelain` **empty** after each, and both produced `sha256 = 0939e0e2cf610c441bae1339a4dba33b6479cb6d6fad0a690202e41ad2accd42` for `build/document-v0.3.0.pdf`. The date fields stopped rolling. |
+| page 1, read back from the artifact | `Received: December 15, 2026; Last modified: December 17, 2026; Version: v0.3.0-dev@7ac2bd7.` — Received static, Last modified = UTC date of the content epoch (`2026-12-17 08:51:50 UTC`), version clean of `-dirty`. |
+
+`CITATION.cff` and `.zenodo.json` never appear in `git status` after any
+build: they were already at `2026-12-15` with the 61 references, and the
+projection reproduces them byte for byte. (The four files the task called
+pending — `.zenodo.json`, `CITATION.cff`, `build/document-v0.3.0.pdf`,
+`checksums.txt` — were already committed at `effab04`/`0a59439` when this
+work began; the tree was clean. The metadata pair stayed untouched, and
+the PDF/checksums were re-committed by the `chore(build)` render, since
+`main.tex` changed.)
+
+### Commits
+
+| Commit | Type | Content |
+|---|---|---|
+| `eb52c9d` | `fix(metadata)` | the whole implementation: code, schema, types, `package.json`, `main.tex`, tests, the four docs, the refreshed manifest |
+| `50588d0` | `chore(build)` | the re-render: `build/document-v0.3.0.pdf` + `checksums.txt` |
+| (this one) | `docs(reports)` | this applied note and its index row |
+
+Nothing was pushed; `origin/main` still trails by the local commits.
+
+### Not done, with the reason
+
+- **Plan item 10** (family skill `references/zenodo-doi-pipeline.md:56-58,161-165`, SPEC-006 §4.4/§10.1 in `05-kkgt`): outside this repository — the plan marks it "not touched by this plan"; it rides Q6.
+- **Q5** (`preferred-citation`): a separate ruling, never made.
+- **Q6** (family-wide amendment): open; this repository only, as shipped.
+- **`scripts/metadata.ts`'s header claim (D13)**: no edit needed — once the date is a projection, "byte-identical to the one a release commits" is unconditionally true, which is what the header always claimed.
+
