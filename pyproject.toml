@@ -1,6 +1,6 @@
 [project]
 name = "08-sp-clock"
-version = "0.3.0"
+version = "0.4.0"
 description = "The lifetime of a superposition as the clock of a level"
 readme = "README.md"
 requires-python = ">=3.12"
