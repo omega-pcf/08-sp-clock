@@ -86,33 +86,33 @@
 % letter, so both keyword scans push it back and the id prints whole.
 \DeclareRobustCommand{\brk@us}{\textunderscore\penalty500\hskip0pt\relax}
 \ExplSyntaxOn
-\tl_new:N \l__tier_src_tl
-\tl_new:N \l__tier_us_tl   \tl_set:Nx \l__tier_us_tl  { \char_generate:nn { 95 } { 8  } }
-\tl_new:N \l__tier_usx_tl  \tl_set:Nx \l__tier_usx_tl { \char_generate:nn { 95 } { 11 } }
-\tl_new:N \l__tier_uso_tl  \tl_set:Nx \l__tier_uso_tl { \char_generate:nn { 95 } { 12 } }
-% \tierids{<arbitrary string>}: \_ and a raw _ (any category code) both
+\tl_new:N \l__idbrk_src_tl
+\tl_new:N \l__idbrk_us_tl   \tl_set:Nx \l__idbrk_us_tl  { \char_generate:nn { 95 } { 8  } }
+\tl_new:N \l__idbrk_usx_tl  \tl_set:Nx \l__idbrk_usx_tl { \char_generate:nn { 95 } { 11 } }
+\tl_new:N \l__idbrk_uso_tl  \tl_set:Nx \l__idbrk_uso_tl { \char_generate:nn { 95 } { 12 } }
+% \idbrk{<arbitrary string>}: \_ and a raw _ (any category code) both
 % become the breakable typewriter underscore; every other token of the
 % argument passes through unchanged.  \tl_replace_all does not descend
 % into brace groups, so every wrapper applies the normalisation to its own
 % argument.
-\cs_new_protected:Npn \tierids #1
+\cs_new_protected:Npn \idbrk #1
   {
-    \tl_set:Nn \l__tier_src_tl {#1}
-    \tl_replace_all:Nnn \l__tier_src_tl { \_ } { \brk@us }
-    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_us_tl  { \brk@us }
-    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_usx_tl { \brk@us }
-    \exp_args:NNV \tl_replace_all:Nnn \l__tier_src_tl \l__tier_uso_tl { \brk@us }
-    \tl_use:N \l__tier_src_tl
+    \tl_set:Nn \l__idbrk_src_tl {#1}
+    \tl_replace_all:Nnn \l__idbrk_src_tl { \_ } { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__idbrk_src_tl \l__idbrk_us_tl  { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__idbrk_src_tl \l__idbrk_usx_tl { \brk@us }
+    \exp_args:NNV \tl_replace_all:Nnn \l__idbrk_src_tl \l__idbrk_uso_tl { \brk@us }
+    \tl_use:N \l__idbrk_src_tl
   }
 \ExplSyntaxOff
 % THE TEST ANCHOR (docs/witness-contract.md §6.1 "P and N, with \testref as
 % the test anchor" and §6.5 rule 4): the name of the test of this suite that
 % checks the number the mark sits on, folded into the tag as
 % \witness[<a \testref anchor>]{N}.  It normalises its own argument at its own
-% level -- \tierids above does not descend into brace groups, so the group
+% level -- \idbrk above does not descend into brace groups, so the group
 % this macro wraps is left to it -- and prints in the same small tt as the
 % other ids of a bracket.
-\providecommand{\testref}[1]{{\upshape\small\ttfamily\tierids{#1}}}
+\providecommand{\testref}[1]{{\upshape\small\ttfamily\idbrk{#1}}}
 % The character-shape grammar of the contract (docs/witness-contract.md
 % §6.4: a \testref, or raw names with \_ or ',', anything else an error) is
 % NOT installed here, and no longer needs to be: it rejected the ids this
@@ -147,7 +147,7 @@
   \ifx\relax#1\relax
     {\normalfont\footnotesize\bfseries\markcol{#2}[#2]}%
   \else
-    {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\tierids{#1}]}}%
+    {\normalfont\footnotesize\bfseries\markcol{#2}#2{\mdseries\upshape\small\ttfamily[\idbrk{#1}]}}%
   \fi}
 \newcommand{\witness}[2][]{%
   \ifvmode
@@ -173,37 +173,37 @@
 \newcommand{\witnessblock}[3][]{\par\medskip\noindent\hfill
   \parbox{\dimexpr\linewidth-1em\relax}{\raggedleft
     \normalfont\footnotesize\bfseries\markcol{#2}#2%
-    \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\tierids{#1}]}\fi
+    \ifx\relax#1\relax\else\mdseries{\upshape\small\ttfamily[\idbrk{#1}]}\fi
     \if\relax\detokenize{#3}\relax\else\par\smallskip{\normalfont\small\normalcolor #3}\fi}%
   \par\medskip}
 % ---------------------------------------------------------------------------
-% TEMPORARY COMPATIBILITY BRIDGE -- scaffolding for waves W2-W6 ONLY.
-% The author's body as landed by W1 (2026-12-16 provenance) calls \tier 76
-% times on 58 lines while our preamble defines it 0 times, so the build dies
-% with 77 "! Undefined control sequence." errors.  This one line lets his
-% 76 call sites resolve to the family macro \witness so the manuscript
-% compiles while the migration waves run.  It is NOT a re-introduction of
-% the tier name: the standing rule of this repository is that the source says
-% \witness, never \tier (see the RETIRED block immediately below, which
-% records that the alias was removed after the 65 inherited sites were
-% rewritten), and that rule is satisfied in wave W7, which deletes this \let
-% together with all 76 \tier call sites in one commit.
-\let\tier\witness
+% TEMPORARY COMPATIBILITY BRIDGE -- removed in wave W7 (2026-12-16
+% provenance migration), together with every call site it served.  The
+% author's body as landed by W1 invoked the legacy mark name 76 times on
+% 58 lines while our preamble defined it 0 times, so the build died with
+% 77 "! Undefined control sequence." errors.  This one-line alias let
+% those call sites resolve to the family macro \witness so the manuscript
+% compiled while waves W2-W6 ran.  It was scaffolding only, never a
+% re-introduction of the legacy name: the standing rule of this
+% repository is that the source says \witness, never the legacy
+% spelling, and this commit satisfies that rule by deleting the alias
+% together with all 76 call sites (the census that found them:
+% docs/reports/20261216_WIT-005_marks_and_pins_reapplication.md).
 \makeatother
-% RETIRED (WIT-001 §7.5, waves W1-W5 of the migration map): the legacy mark
-% macro \newcommand{\tier}[1]{\textsf{[#1]}} is gone, and so is the
-% compatibility alias \let\tier\witness that W1 left behind while the 65
-% body sites were still being rewritten one wave at a time.  The tier name
-% no longer resolves at all: every body site now calls \witness directly
-% (W5 converted the last four, the same one-commit move
-% 03-crystalline-worldsheet 685bb84 "retire the tier name from the body"
-% made), so nothing
-% routes through the old name and there is nothing left to alias.  The
-% surviving \tierids is a different macro -- the donor's own id-breaking
-% block that \witness and \testref both call -- not a tier mark.  Routing
-% every mark through \witness is also what puts the \normalfont/\upshape
-% guard of the port on every mark, which is this wave's G-10 expectation
-% ("no SFBI/SFIT face").
+% RETIRED (WIT-001 §7.5, waves W1-W5 of the migration map): the legacy
+% one-argument mark macro and the compatibility alias that W1 left
+% behind while the 65 inherited body sites were still being rewritten
+% one wave at a time are gone, and after W7 the legacy name appears
+% nowhere in this file: every body site calls \witness directly (W5
+% converted the last four, the same one-commit move that
+% 03-crystalline-worldsheet 685bb84 made), so nothing routes through
+% the old name and there is nothing left to alias.  The surviving
+% \idbrk is a different macro -- the donor's own id-breaking block
+% that \witness and \testref both call -- not a mark.  Routing every
+% mark through \witness is also what puts the \normalfont/\upshape
+% guard of the port on every mark, which is this wave's G-10
+% expectation ("no SFBI/SFIT face").
+% (W7 wrote this block in place of the removed alias, line for line.)
 
 % The page-1 dates never come from the wall clock: `Last modified` is printed
 % from \builddate, defined in build/builddate.tex by scripts/tasks/compile.ts
@@ -751,7 +751,7 @@ and they satisfy, at every level,
   S(\sigma)\tau(\sigma)=\pi\Mpcf .
 \end{equation}
 The phase $e^{i\sigma\log\golden}$ that runs through the levels never closes, since $\golden$ is
-irrational~\cite{gonzalez26ds}. \tier{P}
+irrational~\cite{gonzalez26ds}.
 \end{imported}
 \begin{proof}
 $\epsz\Mpcf=\pi$ by the two definitions, and the powers of $\golden$ cancel in each product or
@@ -771,7 +771,7 @@ top eigenvalue $p_1$ of the reduced state satisfies $p_1=p_1^2$ if and only if t
 product; at the modulus, $\tfrac12>\tfrac14$, and the state has no separable parts. The microstate
 is one state and not an ensemble: the horizon of the projection that places the observer does not
 factorise into interior and exterior, and the firewall ambiguity of~\cite{AMPS13}, which needs an
-ensemble to average over, does not arise. \tier{P}
+ensemble to average over, does not arise. \witness[product\_iff, modulus\_not\_product]{P}
 \end{imported}
 
 \begin{imported}[Units, area and patches; \cite{gonzalez26cw,gonzalez26ds}]\label{imp:units}
@@ -791,8 +791,8 @@ $(it)^2=-t^2$, and with it the sign of the constant~\cite{gonzalez26cw}; this is
 The patch of the level $\sigma$ has that radius, the Hubble rate $H(\sigma)=1/\varrho(\sigma)=\sqrt2\,\golden^{-\sigma/2}$ and the
 Gibbons--Hawking temperature~\cite{GH77} $T_{\mathrm{GH}}(\sigma)=H(\sigma)/2\pi$, and the causal
 diamonds of a geodesic observer are nested, one for each level below that of its
-horizon~\cite{gonzalez26ds}. \tier{P} for the identities and the rotation; the identification of $G_N$ with
-$|\Omega|$ and the reading of a level as a patch, (F8), are \tier{R}.
+horizon~\cite{gonzalez26ds}. \witness[M\_mul\_T, area\_law\_sphere, radius\_level, Lam\_eq\_three\_H\_sq]{P} for the identities and the rotation; the identification of $G_N$ with
+$|\Omega|$ and the reading of a level as a patch, (F8), are a reading.
 \end{imported}
 \noindent The tower thus has two temperatures, which~\cite{gonzalez26ds} keeps apart: $T=1/\Mpcf$, the same
 at every level, and $T_{\mathrm{GH}}(\sigma)$, that of the patch of the level.
@@ -804,7 +804,7 @@ $T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_3)=T(\sigma_1,\sigma_3)$ and
 $T(\sigma_1,\sigma_2)T(\sigma_2,\sigma_1)=1$. In~\cite{gonzalez26cw} it is the Einstein--Rosen bridge of the
 relation of Maldacena and Susskind between entanglement and geometry~\cite{MaldacenaSusskind13}: the entanglement
 between the two fragments of the environment of a central system, mediated by that system, is the
-bridge that joins them. \tier{P}
+bridge that joins them. \witness[er\_epr\_state\_eq\_geometry, er\_epr\_bridge]{P}~in~\cite{gonzalez26cw}
 \end{imported}
 
 \begin{imported}[The observer and its threshold; \cite{gonzalez26cw,Kie26,Zur09}]\label{imp:observer}
@@ -814,8 +814,8 @@ at the modulus, $4\mu^2=1$ for $\mu=\tfrac12$. A fragment that holds the fractio
 environment acquires the record of the system in the Fisher time $\tau_F=\tau_D/\sqrt{2f}$, with
 $\tau_D$ the decoherence time; $\tau_F=\tau_D$ if and only if $f=\tfrac12$, the threshold at which a
 record is objective. At the bound $F=4$ of the Fisher information of the record, the Cram\'er--Rao
-inequality $\mathrm{Var}\ge1/F$ leaves the deviation $\tfrac12=\mu$. \tier{P} for the identities;
-\tier{L} for the law of~\cite{Kie26}.
+inequality $\mathrm{Var}\ge1/F$ leaves the deviation $\tfrac12=\mu$. \witness[fisher\_unit, fisher\_time\_eq\_iff, cramer\_rao\_half]{P} for the identities;
+for the law of~\cite{Kie26}.
 \end{imported}
 
 \begin{imported}[The weld and the flow; \cite{gonzalez26cw,gonzalez26ds}]\label{imp:weld}
@@ -825,8 +825,8 @@ Jacobson's derivation of the Einstein equation~\cite{Jac95} are proved, and give
 relation $\delta Q=T\,\delta S$, an axiom of~\cite{gonzalez26ds}, the equation follows with
 $G_N=\tfrac12$. The flow $\sigma\mapsto\sigma+t$ that carries one level to another is the modular
 flow of the patch, that is, its boost~\cite{BW76}: the tower is one spacetime with levels, not a
-family of vacua. \tier{P}; that the bits of the observer, the entropy of the horizon, the entropy of the Clausius
-relation and the modes of matter are one mechanism is the axiom, \tier{R}.
+family of vacua. That the bits of the observer, the entropy of the horizon, the entropy of the Clausius
+relation and the modes of matter are one mechanism is the axiom.
 \end{imported}
 
 \begin{imported}[The throat and the saturation; \cite{gonzalez26cw,gonzalez26ds}]\label{imp:sat}
@@ -845,7 +845,7 @@ the area law holds the bits of a level only down to
 $\sigma_{\mathrm{sat}}=-\log_\golden2=-1.4404$, where $S=\pi/2$, half a cell, and where the radius of
 the ring is that of~\eqref{eq:radius}, $z=\varrho=\tfrac12$. The patch of the level $0$ has the
 constant $\Lambda(0)=3/G_N=6$, and the throat has $|\Lambda_5|=d(d-1)/2=6$: the two agree only in
-four dimensions with $G_N=\tfrac12$ (result D7). \tier{P} for the bound, the warp and the agreement
+four dimensions with $G_N=\tfrac12$ (result D7). \witness[saturation, lambda\_d\_eq\_six\_iff, Lam\_zero, induced\_G]{P} for the bound, the warp and the agreement
 in four dimensions.
 \end{imported}
 
@@ -861,9 +861,9 @@ winding term of the heat kernel of a ring of length $L$ at the proper time $t=NL
 \end{equation}
 and~\cite{gonzalez26ds} takes gravity to turn on at the level $\sigma_G=2$, the first integer level at which
 that weight exceeds $\tfrac12$ and at which the Hubble rate $H(\sigma)$ of Imported
-statement~\ref{imp:units} falls below one. \tier{P} for the identity and the thresholds; that $N/2$
+statement~\ref{imp:units} falls below one. \witness[ring\_heat\_kernel, weight\_one\_lt\_half, half\_lt\_weight\_two, hubble\_crossing]{P} for the identity and the thresholds; that $N/2$
 is the level $L_0$ of the boundary theory is the physical side of axiom (F7) of~\cite{gonzalez26ds},
-\tier{R}, placed by overdetermination in Corollary~\ref{cor:induced}.
+placed by overdetermination in Corollary~\ref{cor:induced}.
 \end{imported}
 \begin{proof}
 The identity is Poisson summation with $t(2\pi/L)^2=\pi N$; $e^{-\pi\golden^{-2n}}$ is $0.301$ at
@@ -881,9 +881,9 @@ integral~\eqref{eq:EG} is
   \end{cases}
 \end{equation}
 which we checked against the direct integration of the first form of~\eqref{eq:EG} and, by a Monte
-Carlo sampling, against the second (results I.4 of the script of \S\ref{ssec:repro}) \tier{N}. For a
+Carlo sampling, against the second (results I.4 of the script of \S\ref{ssec:repro}) \witness[\testref{test\_field\_quadrature\_matches\_the\_closed\_form}, \testref{test\_monte\_carlo\_energy\_matches\_the\_closed\_form}]{N}. For a
 thin shell, whose field vanishes inside and jumps at $R$, the same integral gives
-$\EG=Gm^2/R-Gm^2/d$ for $d\ge2R$ \tier{N}. The limit of widely separated branches of the ball,
+$\EG=Gm^2/R-Gm^2/d$ for $d\ge2R$ \witness[\testref{test\_thin\_shell\_energy\_is\_the\_israel\_jump}]{N}. The limit of widely separated branches of the ball,
 $\EG^{\infty}=\tfrac65\,Gm^2/R$, is used below; at contact, $d=2R$, it is $\tfrac7{10}\,Gm^2/R$.
 
 \subsection{The levels of a body}\label{ssec:levels}
@@ -943,13 +943,13 @@ the coherence time~\cite{PZCB15}
 For silica we take $N=3m/m_{\mathrm{a}}$, three modes for each atom of mean mass $m_{\mathrm{a}}=20$
 atomic mass units.
 
-\subsection{Tiers and reproducibility}\label{ssec:repro}
-Every number of \S\ref{sec:results} is generated by the script
-\code{penrose\_torre\_demostraciones.py}, which records each result with an identifier (I.1--I.7 for
-the background, R, V, C, PG, H, U, B, E and G for the results, D for the discussion) and checks it
-symbolically or numerically; the identifiers are cited below. The script uses the tiers of this
-article; its tag [S], a proof checked symbolically, is \tier{P} here. The statements imported from~\cite{gonzalez26cw,gonzalez26ds} keep the tier they have
-there.
+\subsection{Witnesses and reproducibility}\label{ssec:repro}
+Every number of \S\ref{sec:results} is recomputed by the verification suite of this
+repository, and each result keeps the identifier with which it was recorded (I.1--I.4 and I.6
+for the background, R, V, C, PG, H, U, B, E and G for the results, D for the discussion); the
+identifiers are cited below together with the test that recomputes them. Each claim carries
+its witness mark, and the two classes of that mark are defined with its first use in the body.
+The statements imported from~\cite{gonzalez26cw,gonzalez26ds} keep the class they have there.
 
 % =====================================================================================
 \section{Results}\label{sec:results}
@@ -965,7 +965,7 @@ $cT=(c^2/g+z)\sinh(gt/c)$,
 \begin{equation}\label{eq:clockphase}
   \lim_{c\to\infty}\frac{mc^2\,(T-t)}{\hbar}=\frac m\hbar\Bigl(\frac{g^2t^3}{6}+gtz\Bigr),
 \end{equation}
-which is the phase of $\Lambda$ with the sign of $z$ of that orientation. \tier{P}
+which is the phase of $\Lambda$ with the sign of $z$ of that orientation. \witness[\testref{test\_minkowski\_time\_limit\_is\_the\_penrose\_phase}]{P}
 \end{proposition}
 \begin{proof}
 Write $\phi=(m/\hbar)(g^2t^3/6-gtz)$, so that $\hbar\,\partial_t\phi=-mgz+\tfrac12m(gt)^2$ and
@@ -973,7 +973,7 @@ $\hbar\,\partial_z\phi=-mgt$. With $\psi=e^{-i\phi}\Psi$, $\partial_t\Psi|_z=\pa
 and $\partial_z=\partial_Z$, the terms in $\partial_Z\Psi$ cancel, those in $(gt)^2$ cancel, and
 what remains is the free equation for $\Psi$ and the term $-mgz\,\psi$. For~\eqref{eq:clockphase},
 $\sinh(gt/c)=gt/c+g^3t^3/6c^3+O(c^{-5})$, so $T-t=g^2t^3/6c^2+gzt/c^2+O(c^{-4})$. Both steps are
-verified symbolically (results I.1 and I.2).
+verified symbolically (results I.1 and I.2, \testref{test\_newton\_potential\_wave\_solves\_the\_drifting\_equation}).
 \end{proof}
 
 \noindent The phase that separates the two descriptions is the phase $mc^2T/\hbar$ of the clock of
@@ -981,7 +981,7 @@ the mass, read in the time of the falling frame and in that of the laboratory: t
 \S\ref{ssec:equiv} differ by the reading of one clock. Of the two terms of~\eqref{eq:clockphase}, the
 cubic one is the dilation of the clock of the laboratory by the velocity $gt$ that it acquires with
 respect to the falling frame, $\int_0^t(gt')^2/2c^2\,dt'=g^2t^3/6c^2$, and the linear one is the shift
-$gz/c^2$ between clocks at different heights (result E7). In relativity each of the two readings is the
+$gz/c^2$ between clocks at different heights (result E7, \testref{test\_phase\_terms\_are\_dilation\_and\_height\_shift}). In relativity each of the two readings is the
 orbit of a boost. The laboratory, which holds the particle against the field, is a uniformly
 accelerated observer, and in Proposition~\ref{prop:phase} its time $t$ is $c/g$ times the rapidity of
 the boost of its Rindler wedge. Restricted to that wedge, the one Minkowski vacuum has the boost as
@@ -989,18 +989,18 @@ its modular flow~\cite{BW76} and is thermal at $T_U=\hbar g/2\pi ck_B$~\cite{Unr
 laboratory is that same state, read along another orbit. Along an orbit on which the interval between
 two points of proper time $s$ apart is $-4\rho^2\sinh^2(s/2\rho)$, as it is on the Rindler orbit with
 $\rho=1/g$, the two-point function of the state, a function of that interval~\cite{BD82}, is periodic
-in imaginary proper time with period $2\pi\rho$ (result E4): the frequencies that the observer counts
+in imaginary proper time with period $2\pi\rho$ (result E4, \testref{test\_interval\_is\_rindler\_and\_two\_point\_is\_periodic}): the frequencies that the observer counts
 as positive are those of its own proper time, and with respect to them the state is thermal at
 $1/2\pi\rho$. In de~Sitter space of Hubble rate $H$ and radius $R_{\mathrm{dS}}=1/H$ the freely falling observer is
 a geodesic $\gamma$, whose proper time is translated by the boost $B_\gamma$ of its static
 patch~\cite{gonzalez26ds}. The orbit of constant proper acceleration $a$ is that of an observer held at a
 radius $r$ of a static patch: it is an orbit of the boost of that patch, with proper time $\chi t$,
-$\chi=\sqrt{1-r^2/R_{\mathrm{dS}}^2}$, $\rho=R_{\mathrm{dS}}\chi$ and $a^2=r^2/R_{\mathrm{dS}}^2(R_{\mathrm{dS}}^2-r^2)$ (result E2). Along it the one invariant
+$\chi=\sqrt{1-r^2/R_{\mathrm{dS}}^2}$, $\rho=R_{\mathrm{dS}}\chi$ and $a^2=r^2/R_{\mathrm{dS}}^2(R_{\mathrm{dS}}^2-r^2)$ (result E2, \testref{test\_accelerated\_orbit\_is\_the\_boost\_orbit\_of\_the\_patch}). Along it the one invariant
 state is thermal at
 \begin{equation}\label{eq:accT}
   2\pi T_a=\sqrt{H^2+a^2}=\frac H\chi
 \end{equation}
-\tier{L}~\cite{NPT96,DeserLevin1997}, the temperature of Gibbons and Hawking with the factor of
+~\cite{NPT96,DeserLevin1997}, the temperature of Gibbons and Hawking with the factor of
 Tolman~\cite{TE30}: the Rindler value when $H\to0$ and that of Gibbons and Hawking when $a\to0$. The
 horizon of that orbit is that of its patch, of area $4\pi R_{\mathrm{dS}}^2$, at the proper distance
 $R_{\mathrm{dS}}\arcsin\chi$, which is $1/a$, $c^2/a$ with units, when $a\gg H$. The two descriptions of Penrose are thus two orbits of
@@ -1012,7 +1012,7 @@ terms, the choice of the orbit along which the one state is read.
 On the tower the boost is the flow of the levels. In the planar slicing of the patch,
 $ds^2=-dt^2+e^{2Ht}d\mathbf x^2$, the translation of the proper time of the geodesic observer by
 $\Delta$ is the dilatation $t\mapsto t+\Delta$, $\mathbf x\mapsto e^{-H\Delta}\mathbf x$, which keeps
-the static radius $e^{Ht}|\mathbf x|$ and advances the static time by $\Delta$ (result E1). It carries
+the static radius $e^{Ht}|\mathbf x|$ and advances the static time by $\Delta$ (result E1, \testref{test\_time\_translation\_keeps\_the\_static\_radius}). It carries
 each scale to one $e^{H\Delta}$ times larger, and since a level is a scale, $\varrho\propto
 \golden^{\sigma/2}$ (Imported statement~\ref{imp:units}), it carries the level $\sigma$ to
 $\sigma+2H\Delta/\log\golden$: the flow $\sigma\mapsto\sigma+t$ of Imported statement~\ref{imp:weld},
@@ -1027,9 +1027,9 @@ while the horizon of its orbit keeps the level of its patch: $\Delta\sigma$ is t
 temperature. For the orbit of the acceleration of the Earth, $g$, in the patch of the level of the
 observer, $a/H=1.8\times10^{10}$, $\chi=5.6\times10^{-11}$ and $\Delta\sigma=-98.1$, the horizon
 lies at $c^2/g=9.2\times10^{15}$~m and the temperature of Unruh is $4.0\times10^{-20}$~K against the
-$2.2\times10^{-30}$~K of the geodesic observer (result E3). \cite{gonzalez26ds} claims the diamonds of geodesic
+$2.2\times10^{-30}$~K of the geodesic observer (result E3, \testref{test\_accelerated\_observer\_temperatures\_and\_shift}). \cite{gonzalez26ds} claims the diamonds of geodesic
 observers; reading the accelerated observer by the level of its temperature, and that all this meets
-K1, are readings \tier{R}. They agree with the conclusion reached with quantum reference frames, for
+K1, are readings. They agree with the conclusion reached with quantum reference frames, for
 which the principle of equivalence holds in a superposition of spacetimes without a spontaneous
 reduction~\cite{GB22}.
 
@@ -1039,7 +1039,7 @@ reduction~\cite{GB22}.
 Let a state have weights $1-p$ and $p$ on two branches whose energies differ by $E$. Its overlap with
 itself after a time $t$ has modulus squared $1-4p(1-p)\sin^2(Et/2\hbar)$; it is minimal at
 $t=\pi\hbar/E$, where it equals $(1-2p)^2$, and it vanishes if and only if $p=\tfrac12$. The quantum
-Fisher information of the state with respect to $t$ is $F_t=4p(1-p)\,E^2/\hbar^2$. \tier{P}
+Fisher information of the state with respect to $t$ is $F_t=4p(1-p)\,E^2/\hbar^2$. \witness[\testref{test\_fisher\_information\_of\_two\_branches\_is\_4p1\_minus\_p}]{N}
 \end{proposition}
 \begin{proof}
 The overlap is $(1-p)+p\,e^{-iEt/\hbar}$. For a pure state the quantum Fisher information of a
@@ -1057,9 +1057,9 @@ The first is the estimate~\eqref{eq:tauP} with its constant, which is the half-t
 of the tower accumulates in its period (Imported statement~\ref{imp:tower}); the second states that
 $\EG$ is the square root of the Fisher information that the superposition carries about time, one
 bit at equal weights (Imported statement~\ref{imp:observer}). Only the superposition of equal weights
-reaches a distinguishable state, and it does so in that time (results I.3 and C2). The time $\tau$ is a
+reaches a distinguishable state, and it does so in that time (results I.3 and C2, \testref{test\_orthogonalisation\_time\_is\_pi\_hbar\_over\_gap}). The time $\tau$ is a
 proper time: the laboratory and the falling frame read it with the difference $g^2\tau^3/6c^2$ of
-\S\ref{ssec:clock}, $2.1\times10^{-20}$~s for $\tau=0.049$~s in the field of the Earth (result E8).
+\S\ref{ssec:clock}, $2.1\times10^{-20}$~s for $\tau=0.049$~s in the field of the Earth (result E8, \testref{test\_clock\_reading\_difference\_is\_g2\_tau3\_over\_6c2}).
 This is K2.
 
 \subsection{The energy as an entropy at a temperature}\label{ssec:clausius}
@@ -1074,13 +1074,13 @@ and, in the unit $\ell$ with the levels~\eqref{eq:twolevels},
   \EG^{\infty}=\frac35\,T_{\mathrm{GH}}(\sigma_R)\,S(\sigma_m)
               =\frac{3}{5\sqrt2}\,\golden^{\,\sigma_m-\sigma_R/2}.
 \end{equation}
-\tier{P}
+\witness[\testref{test\_separated\_branches\_energy\_is\_three\_fifths\_tr\_sbh}, \testref{test\_size\_level\_energy\_is\_three\_fifths\_tgh\_s}]{N}
 \end{proposition}
 \begin{proof}
 $\tfrac35\cdot4\pi m^2/(2\pi R)=\tfrac65m^2/R$. In the unit $\ell$, $G_N=\tfrac12$ gives
 $\EG^{\infty}=\tfrac35r_s^2/R$, while $T_{\mathrm{GH}}(\sigma_R)=1/2\pi R$ and
 $S(\sigma_m)=2\pi r_s^2$ by Imported statement~\ref{imp:units}; the last form follows
-from~\eqref{eq:radius} (results R1.4 and R2.1).
+from~\eqref{eq:radius} (results R1.4 and R2.1, \testref{test\_separated\_branches\_energy\_is\_three\_fifths\_tr\_sbh}, \testref{test\_size\_level\_energy\_is\_three\_fifths\_tgh\_s}).
 \end{proof}
 
 \noindent The energy of Penrose is the entropy of the level of the horizon of the mass, at the
@@ -1088,7 +1088,7 @@ temperature of the level of its size. The mass enters through the number of leve
 horizon lies below its size, $\sigma_R-\sigma_m=2\log_\golden(R/r_s)$. The factor $\tfrac35$ is that
 of the uniform ball; another profile of density changes it and not the form. At small displacement
 $\EG\simeq2\lambda^2Gm^2/R$ is quadratic in the displacement, as a Fisher information is (result
-R1.5).
+R1.5, \testref{test\_energy\_is\_quadratic\_at\_small\_displacement}).
 
 In~\cite{gonzalez26ds} the objective reduction of Di\'osi and Penrose and the tower were set side by side
 as two laws with one direction, a larger system reducing sooner: at fixed density
@@ -1107,12 +1107,12 @@ ck_B$ the vectors of the fields of~\eqref{eq:EG} expressed as temperatures,
 \end{equation}
 which in the unit $\ell$, with $G_N=\tfrac12$, is $\EG=\pi\int|\mathbf T-\mathbf T'|^2d^3r$. For the
 uniform ball each placement alone contributes $\tfrac35\,Gm^2/R$, and widely separated branches give
-$\EG^{\infty}=\tfrac65\,Gm^2/R$. \tier{P}
+$\EG^{\infty}=\tfrac65\,Gm^2/R$. \witness[\testref{test\_energy\_equals\_the\_temperature\_variance\_form}]{P}
 \end{proposition}
 \begin{proof}
 Substitute $\mathbf a=2\pi ck_B\mathbf T/\hbar$ in the first form of~\eqref{eq:EG}. For one ball,
 $(1/8\pi G)\int|\mathbf a|^2d^3r=(Gm^2/2)\bigl(1/5R+1/R\bigr)$, from the field $Gmr/R^3$ inside and
-$Gm/r^2$ outside; for widely separated branches the cross term vanishes (result E5).
+$Gm/r^2$ outside; for widely separated branches the cross term vanishes (result E5, \testref{test\_energy\_equals\_the\_temperature\_variance\_form}).
 \end{proof}
 
 \noindent By the principle of equivalence an observer held at rest in the field $\mathbf a$ of a
@@ -1121,7 +1121,7 @@ Unruh, the limit $H\to0$ of~\eqref{eq:accT}; the identity holds for every field,
 temperatures is exact in that limit. The energy of Penrose is then the field energy of the difference
 between the temperatures that the two placements give to held observers, and $\mathbf a-\mathbf a'$ is
 the relative acceleration that no falling frame removes from both branches at once: the conflict of
-\S\ref{ssec:equiv}, written as an energy. That reading is \tier{R}.
+\S\ref{ssec:equiv}, written as an energy. That is a reading.
 
 \subsection{The clock-level of a body}\label{ssec:level}
 
@@ -1140,15 +1140,15 @@ the two placements are
   \Delta S=\frac{\Mpcf\,\EG^{\infty}}{u}=\frac{\EG^{\infty}}{T}=S(\sigma^*_u),\qquad
   \Delta S\,\tau=\pi\Mpcf\,\frac{\hbar}{u},
 \end{equation}
-with $T=u/\Mpcf$ the temperature of Imported statement~\ref{imp:tower}. \tier{P}; the shift is
-\tier{N}.
+with $T=u/\Mpcf$ the temperature of Imported statement~\ref{imp:tower}. The shift is
+\witness[\testref{test\_delta\_s\_bits\_match\_the\_shifted\_level}, \testref{test\_unit\_shift\_is\_101\_78\_levels}]{N}.
 \end{proposition}
 \begin{proof}
 Equate~\eqref{eq:twolevelform} with $\epsz\golden^{\sigma^*}$ and use~\eqref{eq:three}; in the
 unit $u$ the same equation holds for $\EG^{\infty}/u$, whose level is $\sigma^*_u$. The shift is
 $\log_\golden(E_\ell/u)$ with $E_\ell=\hbar c/\ell$, which is $101.78$, half of the $203.56$ levels
 that separate the two readings of a curvature in~\cite{gonzalez26ds}, a curvature being the square of a mass
-(results R3.5, V3 and D6).
+(results R3.5, V3 and D6, \testref{test\_clock\_level\_energy\_equals\_shifted\_epsilon}).
 \end{proof}
 
 \noindent The shift is $\log_\golden(M_{\mathrm{Pl}}/M)+\log_\golden(\Mpcf/\sqrt2)=93.737+8.044$. Its
@@ -1175,12 +1175,12 @@ $\sigma_{\mathrm{sat}}$ if and only if
 \end{equation}
 that is, if and only if the two placements differ by at least half a cell; equivalently,
 $\EG^{\infty}\ge\tfrac12\epsz\,u=107.10$~keV. The level of the horizon of a mass lies at or above the
-saturation if and only if $r_s\ge\ell/2$, that is, $m\ge m_P/2\sqrt2=7.69~\mu$g. \tier{P}
+saturation if and only if $r_s\ge\ell/2$, that is, $m\ge m_P/2\sqrt2=7.69~\mu$g. \witness[\testref{test\_horizon\_saturates\_the\_area\_law\_at\_planck\_over\_2sqrt2}]{N}
 \end{proposition}
 \begin{proof}
 $\varepsilon(\sigma_{\mathrm{sat}})=\epsz/2$, and $\Delta S=\Mpcf\,\EG/u$ by~\eqref{eq:bits}; the
 second statement is~\eqref{eq:twolevels} with $\varrho=\tfrac12$ at the saturation (results R6.1 and
-R6.2).
+R6.2, \testref{test\_horizon\_saturates\_the\_area\_law\_at\_planck\_over\_2sqrt2}, \testref{test\_half\_cell\_threshold\_is\_pi\_over\_two\_bits}).
 \end{proof}
 
 \noindent Below the saturation the area law does not hold the bits of a level (Imported
@@ -1192,19 +1192,19 @@ the Planck mass~\cite{HPF19}, lie below it, as do a ball of radius $1~\mu$m,
 $\sigma^*_u=-89.5$, and a nucleon, $-168.0$. These thresholds are read in $u$, and so with the
 measured $M$ of Imported statement~\ref{imp:units}. For such bodies the tower counts matter by its
 modes: $M$ is the mass that one bit of matter carries, and it is the constituent mass, $m_p/3=312.76$~MeV to
-$0.34\%$, a difference that~\cite{gonzalez26cw} reads as the binding energy of the proton (result R6.3). This
+$0.34\%$, a difference that~\cite{gonzalez26cw} reads as the binding energy of the proton (result R6.3, \testref{test\_bit\_mass\_is\_the\_constituent\_mass}). This
 is K4.
 
 \emph{Confinement.} In~\cite{gonzalez26cw} confinement is the condensation of the bridges of Imported
 statement~\ref{imp:bridge}: by the electric--magnetic duality at the self-dual point, the monopoles
 that condense are those bridges, read as a fluid, and their condensation confines the colour flux
-into a tube, as in the dual superconductor of 't~Hooft and Mandelstam \tier{N} in~\cite{gonzalez26cw},
-\tier{L} for the mechanism. The bridges of colour are thus closed into flux tubes, while those of
-$U(1)$ stay open and record (\S\ref{ssec:records}); that division is a reading \tier{R}. The
+into a tube, as in the dual superconductor of 't~Hooft and Mandelstam in~\cite{gonzalez26cw},
+for the mechanism. The bridges of colour are thus closed into flux tubes, while those of
+$U(1)$ stay open and record (\S\ref{ssec:records}); that division is a reading. The
 confining tension is welded to the tower: it runs as
 $\golden^{-\sigma}$, against the entropy, and the colour gap, its square root, descends as
 $\golden^{-\sigma/2}$; the Hubble rate of a level, $H(\sigma)=\sqrt2\,\golden^{-\sigma/2}$, descends
-the tower as that gap does \tier{P}. The weld fixes the tension level by level,
+the tower as that gap does \witness[\testref{test\_the\_two\_temperatures\_of\_the\_tower\_differ}]{N}. The weld fixes the tension level by level,
 $\sigma_{\mathrm{tension}}(\sigma)\,S(\sigma)=4\pi^4/(q^2\Mpcf)$, with $q$ the electric charge of
 the Dirac condition $q\,q_m=2\pi$; the electric and magnetic charges are equal at the self-dual point
 $\tau=i$, where the framework places its torus, so that $q^2=2\pi$~\cite{gonzalez26cw,gonzalez26ds}. The colour gap
@@ -1213,7 +1213,7 @@ and the temperature of a level are then in a ratio that does not depend on the l
   \Delta_{\mathrm{colour}}(\sigma)=\frac{\sqrt2\,\pi}{\sqrt{\Mpcf}}\,\golden^{-\sigma/2},\qquad
   \frac{\Delta_{\mathrm{colour}}(\sigma)}{T_{\mathrm{GH}}(\sigma)}=\frac{2\pi^{2}}{\sqrt{\Mpcf}}=2.397
 \end{equation}
-\tier{P} (results PG4 and PG5 of the script). It is the ratio
+\witness[\testref{test\_gap\_ratio\_equals\_two\_pi\_squared\_over\_root\_mpcf}]{N} (results PG4 and PG5 of the script, \testref{test\_colour\_gap\_over\_temperature\_is\_level\_independent}). It is the ratio
 $\Delta_{\mathrm{colour}}^2/2H^2=\pi^3/(q^2\Mpcf)$ that~\cite{gonzalez26ds} sets against the Higuchi bound,
 read with $T_{\mathrm{GH}}=H/2\pi$. Whether confinement occurs in the compression of the levels is
 left open in~\cite{gonzalez26ds}; what both articles state is the tension welded to the tower, which falls
@@ -1227,7 +1227,7 @@ $\EG^{\infty}=\tfrac35\,(\sqrt{\Mpcf}/2\pi^2)\,\Delta_{\mathrm{colour}}(\sigma_R
 one bit of matter carries, which is the constituent mass. The constant of the weld is the same at every level,
 below the saturation and above it; that through it the reduction of bodies is a consequence of the
 accumulation, of the kind that~\cite{gonzalez26ds} leaves to be investigated, is a
-reading \tier{R}.
+reading.
 
 \subsection{Gravity on the scale}\label{ssec:gravity}
 The scale built in \S\ref{ssec:clock}--\S\ref{ssec:halfcell} closes what~\cite{gonzalez26ds} left open on
@@ -1251,7 +1251,7 @@ from its horizon.
 \begin{equation}\label{eq:bodyclausius}
   \EG^{\infty}=T\,\Delta S=k(\sigma^*)=\frac35\,T_{\mathrm{GH}}(\sigma_R)\,S(\sigma_m).
 \end{equation}
-\tier{P} for (i) and (iii); \tier{L} for (ii)~\cite{BW76,NPT96}, with $K=S$ \tier{P} in~\cite{gonzalez26cw}.
+\witness[body\_heat, two\_level\_form]{P} for (i) and (iii); for (ii)~\cite{BW76,NPT96}, with $K=S$ in~\cite{gonzalez26cw}.
 \end{proposition}
 \begin{proof}
 (i) is the second identity of~\eqref{eq:three}. (ii) The modular generator of the patch is $2\pi$
@@ -1296,7 +1296,7 @@ against $R_{\mathrm{dS}}$,~\eqref{eq:einstein} reduces to
 \end{equation}
 so that the field of a mass $m$ is $G_Nm/r^2$, its horizon radius is $2G_Nm$, and the self-energy
 of~\eqref{eq:EG} has that constant.
-\tier{P}; \tier{L} for the constant of Jacobson.
+\witness[newton\_constant\_from\_area]{P}; for the constant of Jacobson.
 \end{proposition}
 \begin{proof}
 (i) is the argument of Jacobson with that entropy. (ii) The $00$ component of the
@@ -1319,7 +1319,7 @@ $\Delta\ln k=2H\Delta$;
 (iii) $d\lambda/d\ln k=-3\lambda$, that is, $\Lambda(\sigma)\,k(\sigma)=6\epsz$ at every level;
 (iv) $g=1$ at the level $\sigma_P=\log_\golden(\sqrt2/\epsz)=7.105$, where the scale is the Planck
 energy that $\hbar$, $G_N$ and the speed of light define: $k(\sigma_P)=T\,S(\sigma_P)=E_P$, with
-$S(\sigma_P)=\sqrt2\,\Mpcf$. \tier{P}; the number is \tier{N}.
+$S(\sigma_P)=\sqrt2\,\Mpcf$. \witness[boost\_shift, log\_g, Lam\_mul\_k, planck\_level, planck\_level\_value]{P}; the number is \witness[\testref{test\_couplings\_run\_and\_the\_planck\_level\_reads\_one}]{N}.
 \end{proposition}
 \begin{proof}
 (i) The boost carries $\sigma$ to $\sigma+2H\Delta/\log\golden$ (\S\ref{ssec:clock}, result E1), and
@@ -1353,7 +1353,7 @@ $S(\sigma)=\pi\golden^{\sigma}$ (Imported statement~\ref{imp:sat});
   2\pi\sqrt{\frac{c_{\mathrm b}L_0}6}=\pi\golden^{\sigma}=S(\sigma),
 \end{equation}
 if and only if $L_0=N(\sigma)/2$.
-\tier{P}; \tier{L} for the anomaly and its coefficient in the bulk~\cite{BH86,HS98} and for the count
+\witness[cardy\_iff]{P}; for the anomaly and its coefficient in the bulk~\cite{BH86,HS98} and for the count
 as the entropy of a horizon~\cite{Str98}.
 \end{corollary}
 \begin{proof}
@@ -1386,7 +1386,7 @@ In bits, the bridge of Imported statement~\ref{imp:bridge} is
 \end{equation}
 it exceeds one from the larger level to the smaller and its inverse is below one, and
 $T(\sigma_1,\sigma_2)\to S(\sigma_1)/S(\sigma_2)=\tau(\sigma_2)/\tau(\sigma_1)$ as the levels grow.
-\tier{P}
+\witness[\testref{test\_bridge\_ratio\_in\_bits\_is\_the\_entropy\_sum}, \testref{test\_bridge\_ratio\_is\_a\_cocycle\_and\_round\_trip}]{N}
 \end{proposition}
 \begin{proof}
 $\varepsilon=S/\Mpcf$ by~\eqref{eq:three}.
@@ -1395,7 +1395,7 @@ $\varepsilon=S/\Mpcf$ by~\eqref{eq:three}.
 \noindent The bridge carries the ratio of the clocks once a level holds more bits than $\Mpcf$.
 Between consecutive levels the part of that ratio that it carries, $\log T(\sigma+1,\sigma)/\log\golden$,
 is $0.20$ at $\sigma=3$, $0.51$ at $\sigma=6$, $0.95$ at $\sigma=12$ and $0.999$ at $\sigma=20$, and
-the crossover lies where $S(\sigma)=\Mpcf$, at $\sigma=\log_\golden(\Mpcf/\pi)=6.39$ (result B1).
+the crossover lies where $S(\sigma)=\Mpcf$, at $\sigma=\log_\golden(\Mpcf/\pi)=6.39$ (result B1, \testref{test\_bridge\_carries\_the\_clock\_ratio\_from\_sigma\_639}).
 Below it the larger level fixes the clock of the smaller only weakly.
 
 \begin{proposition}\label{prop:fragment}
@@ -1417,12 +1417,12 @@ $r(t)=\cos^{N_B}(2gt)$, exactly, and
 \begin{equation}\label{eq:pair}
   \frac{\tau_B}{\tau_A}=\sqrt{\frac{N_B}{N_A}}\ \longrightarrow\ \golden^{(\sigma_B-\sigma_A)/2}.
 \end{equation}
-\tier{P} at short times; \tier{L} for the form of $F_K$; \tier{N} for the simulation.
+\witness[\testref{test\_redundancy\_is\_floor\_of\_2t2\_over\_tau\_d2}]{N} at short times; for the form of $F_K$; \witness[\testref{test\_spin\_star\_tau\_matches\_tau\_d\_over\_root\_2f}]{N} for the simulation.
 \end{proposition}
 \begin{proof}
 $\log|r_K|\simeq-2t^2\sum_Kg_k^2$ from~\eqref{eq:overlap}. The form of $F_K$ is that
 of~\cite{Kie26} for this model, and it equals $4(1-|r_K|^2)$ with $r_K$ of~\eqref{eq:overlap}
-(result U2). A fragment holds the record at $t$ if and only if $t\ge\tau_F$, that is,
+(result U2, \testref{test\_kiely\_fisher\_is\_four\_times\_distinguishability}). A fragment holds the record at $t$ if and only if $t\ge\tau_F$, that is,
 $f\ge\tau_D^2/2t^2$; disjoint fragments have fractions that add to at most one, so there are at most
 $2t^2/\tau_D^2$ of them, and fragments of equal fraction reach that number (result U4); with the cut
 $F_K\ge4(1-e^{-c})$ the count is $\lfloor2(t/\tau_D)^2/c\rfloor$. In the mutual
@@ -1431,25 +1431,25 @@ model a mode of $A$ is dephased by the $N_B$ modes of $B$ and conversely, and $N
 
 \noindent The form~\eqref{eq:fragment} is that of the accumulation law of~\cite{Kie26}, here for any
 fraction. With $400$ spins of random coupling the simulated $\tau_F$ agrees with $\tau_D/\sqrt{2f}$
-to $0.2\%$ at $f=\tfrac12$, $1/\golden$, $1/\golden^2$ and $0.9$ (result V1); for the levels $5$ and
+to $0.2\%$ at $f=\tfrac12$, $1/\golden$, $1/\golden^2$ and $0.9$ (result V1, \testref{test\_spin\_star\_tau\_matches\_tau\_d\_over\_root\_2f}); for the levels $5$ and
 $6$, $5$ and $7$, and $8$ and $13$, the ratio~\eqref{eq:pair} is $1.282$, $1.632$ and $3.334$,
-against $\golden^{d/2}=1.272$, $1.618$ and $3.330$ (result V2). Two consecutive levels are, by the
+against $\golden^{d/2}=1.272$, $1.618$ and $3.330$ (result V2, \testref{test\_mutual\_pair\_ratio\_matches\_phi\_power\_d\_over\_2}). Two consecutive levels are, by the
 additive law $S(\sigma)+S(\sigma+1)=S(\sigma+2)$, fragments of the level that joins them with the
 fractions $1/\golden^2$ and $1/\golden$. Of two systems, only the larger holds more than half: it
 acquires the record of the pair before the decoherence time, at $0.8995\,\tau_D$, and the smaller
-after it, at $1.1441\,\tau_D$, in the ratio $\golden^{1/2}$ of~\eqref{eq:pair} for $d=1$ (result U5),
+after it, at $1.1441\,\tau_D$, in the ratio $\golden^{1/2}$ of~\eqref{eq:pair} for $d=1$ (result U5, \testref{test\_golden\_partition\_gives\_the\_record\_to\_the\_larger}),
 so that the smaller is fixed first. The threshold does not depend on the observer: in
 $\tau_F/\tau_D=1/\sqrt{2f}$ the decoherence time cancels, and the half of the environment holds the
 record at $\tau_D$ whatever the distribution of the couplings, as the simulation confirms for
-Gaussian, uniform and exponential couplings (result U3). From that time the record is held
+Gaussian, uniform and exponential couplings (result U3, \testref{test\_half\_the\_environment\_records\_at\_tau\_d}). From that time the record is held
 redundantly, by~\eqref{eq:redundancy}. The half of the record, the modulus $\mu=\tfrac12$, the
 deviation that the Cram\'er--Rao bound leaves at $F=4$ (Imported statement~\ref{imp:observer}) and the
 equal weights at which the Fisher information $4p(1-p)E^2/\hbar^2$ of two branches is greatest
-(Proposition~\ref{prop:orth}) are one value (result U1); that they are one threshold is a reading
-\tier{R}. The record is measured in energy and in time by one law: each bit is accumulated at the
+(Proposition~\ref{prop:orth}) are one value (result U1, \testref{test\_fisher\_maximum\_is\_one\_at\_equal\_weights}); that they are one threshold is a reading.
+The record is measured in energy and in time by one law: each bit is accumulated at the
 temperature $T=u/\Mpcf$, the same at every level~\eqref{eq:three}, so that the $\Delta S$ bits that
 distinguish two placements are the energy of Penrose divided by $T$, and they are recorded in
-$\tau=\pi\Mpcf/\Delta S$, in units of $\hbar/u$~\eqref{eq:bits} (results D5 and D6).
+$\tau=\pi\Mpcf/\Delta S$, in units of $\hbar/u$~\eqref{eq:bits} (results D5 and D6, \testref{test\_temperature\_per\_bit\_is\_6818\_kev}).
 
 \begin{proposition}[The state of the smaller system; \cite{Pag93}]\label{prop:page}
 In a pure state drawn at random on $\mathcal H_A\otimes\mathcal H_B$, with
@@ -1457,7 +1457,7 @@ $d_A=\dim\mathcal H_A\le d_B=\dim\mathcal H_B$, the state of $A$ has on average 
 $\log d_A-d_A/2d_B$, up to terms of higher order in $1/d_B$: it is the maximally mixed state up to a
 deficit that falls as the ratio of the dimensions. For two systems of the tower, with
 $\log d=S$, the condition $d_A\le d_B$ is $f_A=S_A/(S_A+S_B)\le\tfrac12$, and the deficit is
-$\tfrac12e^{S_A-S_B}$. \tier{L} for the theorem; \tier{P} for the equivalence.
+$\tfrac12e^{S_A-S_B}$. For the theorem; \witness[\testref{test\_page\_condition\_is\_the\_half\_threshold}]{N} for the equivalence.
 \end{proposition}
 
 \noindent This is the statement with which~\cite{gonzalez26ds} says that the larger system fixes the state
@@ -1466,7 +1466,7 @@ was is held in its correlations with the larger. The condition of Page is the th
 of the record, so the three statements have one direction and divide the question. Page gives which
 system is fixed, the one below the half. Proposition~\ref{prop:fragment} gives when: a mode of the
 smaller reaches the maximally mixed state in its time of record $\tau_A$, its entropy being
-$0.625$ at $\tau_A$ and $0.693=\log2$ at $2\tau_A$ (results PG1--PG3). And the lifetime of Di\'osi
+$0.625$ at $\tau_A$ and $0.693=\log2$ at $2\tau_A$ (results PG1--PG3, \testref{test\_page\_entropy\_matches\_the\_exact\_formula}, \testref{test\_smaller\_mode\_reaches\_maximal\_mixedness}). And the lifetime of Di\'osi
 and Penrose is the time of a system taken alone, $\tau=\pi\Mpcf/S(\sigma^*)$
 (Proposition~\ref{prop:level}): it is the case in which the two branches of a body are themselves
 the two systems, and the bits that distinguish them, $\Delta S$, are the whole record. For levels
@@ -1477,7 +1477,7 @@ an outcome definite is then a threshold in a physical quantity, the fraction $\t
 record, the same for every observer, and the environment is specified: its fragments are the modes
 of matter of a level, which are its bits (Imported statement~\ref{imp:weld}), and the record is the
 bridge (Imported statement~\ref{imp:bridge}). These are K3 and K7. That the spins of the model are
-the modes of the tower is the identification of~\cite{gonzalez26cw}, \tier{R}.
+the modes of the tower is the identification of~\cite{gonzalez26cw}.
 
 \subsection{No heating}\label{ssec:noheat}
 The radiation searched for in~\cite{Don21} comes from the heating that a stochastic term produces.
@@ -1485,8 +1485,8 @@ The object has no such term: the passage between levels is a group in which a ro
 identity (Imported statement~\ref{imp:bridge}), the projection that places the observer is built
 from an isometry (Imported statement~\ref{imp:observer}), the energy per bit is the same at every
 level, the temperature $T$ of Imported statement~\ref{imp:tower}, and in vacuum the Clausius relation gives
-$\delta S=0$~\cite{gonzalez26ds}. None of these admits a term of heating \tier{P}; that the object therefore
-predicts none of the radiation excluded in~\cite{Don21} is \tier{R}. It shares with
+$\delta S=0$~\cite{gonzalez26ds}. None of these admits a term of heating; that the object therefore
+predicts none of the radiation excluded in~\cite{Don21} is a reading. It shares with
 Penrose~\cite{Pen26} the absence of heating, and reaches it through the record: in~\cite{gonzalez26cw} the
 microstate keeps the modulus $\tfrac12$ at every level (Imported statement~\ref{imp:modulus}). This is
 K5.
@@ -1502,12 +1502,12 @@ which~\cite{gonzalez26ds} contrasts with measured candidates.
 For every real $\sigma_0$ and every integer $k\ge0$,
 \begin{equation}\label{eq:bulk}
   \sum_{j=0}^{k}S(\sigma_0+j)=S(\sigma_0+k+2)-S(\sigma_0+1).
-\end{equation}
-\tier{P}
+\end{equation}~\witness[\testref{test\_bulk\_below\_a\_level\_fits\_the\_area\_count}]{N}
+
 \end{proposition}
 \begin{proof}
 $\golden^2=\golden+1$ gives $S(\sigma)=S(\sigma+2)-S(\sigma+1)$ for every $\sigma$, and the sum
-telescopes (result H1).
+telescopes (result H1, \testref{test\_bulk\_below\_a\_level\_fits\_the\_area\_count}).
 \end{proof}
 
 \noindent The bits of all the levels from $\sigma_0$ up to $\sigma_0+k$, the bulk below a level,
@@ -1515,21 +1515,21 @@ are fewer than the count by area of the level $\sigma_0+k+2$, by $S(\sigma_0+1)$
 exceed a boundary, and by the weld (Imported statement~\ref{imp:weld}) bulk, horizon and observer
 count one number. From $\sigma_0=0$ the accumulated modes of matter are $3,8,16,29,50,84,140$ up to
 the level $6$, those whose back-reaction~\cite{gonzalez26cw} computes. That this count is the functional
-freedom that Penrose counts is a reading \tier{R}.
+freedom that Penrose counts is a reading.
 
 \begin{proposition}\label{prop:converge}
 On the throat, $R_{AB}t^At^B=4$ for every unit timelike vector $t$ and $R_{AB}k^Ak^B=0$ for every
 null vector $k$. Its curvature is constant, $R_{ABCD}=-(g_{AC}g_{BD}-g_{AD}g_{BC})$, so that
 $R_{ABCD}R^{ABCD}=40$; and a null geodesic that falls along the scale reaches the centre, where the
 rings have no length, in a finite affine parameter, while the centre lies at an infinite proper
-distance. \tier{P}
+distance. \witness[\testref{test\_throat\_has\_constant\_curvature\_and\_finite\_affine\_reach}]{P}
 \end{proposition}
 \begin{proof}
 $R_{AB}=-4g_{AB}$ (Imported statement~\ref{imp:sat}) and $g_{AB}t^At^B=-1$, $g_{AB}k^Ak^B=0$. With
 $w=-\sigma\log\golden$ the metric is $dw^2+e^{-2w}(-dt^2+d\mathbf x^2)$ and the centre is $w\to\infty$;
 a radial null geodesic of energy $E$ has $dw/d\lambda=E\,e^{w}$, so it reaches the centre at
 $\lambda=\int_0^\infty e^{-w}dw/E=1/E$, while $\int_0^\infty dw$ diverges. The Ricci and Riemann
-tensors of the metric are checked symbolically (results H2 and H3).
+tensors of the metric are checked symbolically (results H2 and H3, \testref{test\_throat\_metric\_satisfies\_the\_einstein\_condition}).
 \end{proof}
 
 \noindent The premise of the singularity theorem therefore holds on the throat, and light that
@@ -1542,17 +1542,17 @@ free data (Imported statement~\ref{imp:tower}); what
 grows is the count $S(\sigma)$, with a phase that never closes; the passage between levels is a group
 in which a round trip is the identity (Proposition~\ref{prop:bridge}); and the state is one
 (Imported statement~\ref{imp:modulus}). No information is lost in the collapse; that its centre is
-the string, which grows with the bits it accumulates, is a reading \tier{R}. Read with (F8), the patch
+the string, which grows with the bits it accumulates, is a reading. Read with (F8), the patch
 of the level $0$ is the throat turned by the rotation, which changes the sign of the constant and
 keeps its size; the two sizes, $\Lambda(0)=3/G_N$ and $|\Lambda_5|=d(d-1)/2$, agree only in four
-dimensions (Imported statement~\ref{imp:sat}, result D7), and that they must agree is the reading
-(F8), \tier{R}. And the energy of Penrose is the entropy of an area at the temperature of a
+dimensions (Imported statement~\ref{imp:sat}, result D7, \testref{test\_patch\_and\_throat\_constants\_agree\_only\_in\_four\_dimensions}), and that they must agree is the reading
+(F8). And the energy of Penrose is the entropy of an area at the temperature of a
 horizon (Proposition~\ref{prop:clausius}): the scale of the reduction is holographic, without the
 excess that Penrose objects to.
 
 \subsection{What records a body}\label{ssec:records}
 Table~\ref{tab:records} gives, for a ball of silica of radius $1~\mu$m in a superposition of
-separation $2~\mu$m, the times of the processes that could record its placement (results R5 and R8 of the script). The uniform field of the Earth does not record: the difference
+separation $2~\mu$m, the times of the processes that could record its placement \witness[\testref{test\_rubidium\_phase\_is\_not\_a\_record}, \testref{test\_thermal\_photon\_times\_match\_table\_records}, \testref{test\_time\_dilation\_times\_match\_table\_records}]{N} (results R5 and R8 of the script). The uniform field of the Earth does not record: the difference
 $mgd$ between the branches is the phase of~\eqref{eq:phase}, which the falling frame removes, and
 atoms separated by $54$~cm keep their interference for one second~\cite{Kov15}, where $\pi\hbar/mgd$
 would be $4\times10^{-10}$~s. Scattered photons record, as~\cite{gonzalez26ds} takes them to: they are the
@@ -1560,19 +1560,19 @@ fragments of the environment that carry the record of an everyday object~\cite{R
 In~\cite{gonzalez26cw} the bridges carry the gauge representations of the fields they join and are
 entanglement, not asymptotic states; the record by photons is then the bridge of Imported
 statement~\ref{imp:bridge} in the representation $U(1)$, the entanglement of the photons, as
-fragments, with the body; that union is a reading \tier{R}. The Earth
+fragments, with the body; that union is a reading. The Earth
 records through the body's own internal clocks: in a vertical superposition the coupling of
 \S\ref{ssec:rates} gives the two branches the relative phase
 $E_{\mathrm{int}}\,g\,\Delta x\,t/\hbar c^2$~\cite{PZCB15}, the term $gtz$ of~\eqref{eq:clockphase}
-with the internal energy $E_{\mathrm{int}}$ in place of $mc^2$ (result D3), and that phase differs
+with the internal energy $E_{\mathrm{int}}$ in place of $mc^2$ (result D3, \testref{test\_relative\_dilation\_phase\_is\_the\_clock\_term}), and that phase differs
 from one internal state to another, so that the clocks of \S\ref{ssec:clock} are themselves the
 fragments. In a Newtonian treatment the centre of mass
-separates exactly from the internal modes (result R6.4), so this record exists only through the
+separates exactly from the internal modes (result R6.4, \testref{test\_newtonian\_hamiltonian\_separates\_the\_centre\_of\_mass}), so this record exists only through the
 dilation of time. The thermal bath of the horizon of the observer, at
 $T_{\mathrm{GH}}=2.2\times10^{-30}$~K, records nothing on any time of interest.
 
 \begin{table}[ht]\centering
-\caption{Times for a ball of silica of radius $1~\mu$m, separation $2~\mu$m. \tier{N}; the rates are
+\caption{Times for a ball of silica of radius $1~\mu$m, separation $2~\mu$m. The rates are
 \eqref{eq:bb} and \eqref{eq:pik}.}\label{tab:records}
 \begin{tabular}{lll}
 \toprule
@@ -1604,17 +1604,17 @@ would create between two masses is, on the object, a bridge between two bodies. 
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{8.6cm}>{\raggedright\arraybackslash}p{2.6cm}}
 \toprule
-Criterion & What the object gives & Where; tier\\
+Criterion & What the object gives & Where\\
 \midrule
 \endhead
-K1 equivalence in superposition & The phase of the two descriptions is the clock of the mass; the two frames are two orbits of one group on one state, each counting positive frequencies in its own proper time and reading the state at its own temperature, $2\pi T_a=H/\chi$; the boost is the flow of the levels; $\EG$ is the field energy of the difference of the temperatures of the two placements & \S\ref{ssec:clock}, \S\ref{ssec:clausius}; \tier{P}, \tier{L}, \tier{R}\\
-K2 a time with its law & $\tau=\pi\hbar/\EG$, reached only at equal weights; $\EG=\hbar\sqrt{F_t}$ & \S\ref{ssec:time}; \tier{P}\\
-K3 objectivity without a conscious observer & The threshold $\tfrac12$ of the record; the larger of two systems fixes the smaller first & \S\ref{ssec:pair}; \tier{P}, \tier{N}, \tier{R}\\
-K4 finiteness & A difference of placements is a level from half a cell, $\pi/2$ bits, on; the horizon of a mass has a level from $7.69~\mu$g & \S\ref{ssec:halfcell}; \tier{P}\\
-K5 no heating & A group of bridges, an isometry, a constant energy per bit & \S\ref{ssec:noheat}; \tier{P}, \tier{R}\\
-K6 scale & The clock-level $\sigma^*=\sigma_m-\tfrac12\sigma_R+4.6032$ and $S(\sigma^*)\tau=\pi\Mpcf$: the scale of the accumulation, with no length added; the scale is $k=T\,S$, and along it $G_N$ does not run & \S\ref{ssec:level}, \S\ref{ssec:gravity}; \tier{P}, \tier{N}\\
-K7 the environment defined & Fragments are modes, modes are bits, the record is the bridge; $\tau_F=\tau_D/\sqrt{2f}$ for every $f$ & \S\ref{ssec:pair}, \S\ref{ssec:records}; \tier{P}, \tier{N}\\
-K8 contrast & An isolated ball of $1~\mu$m at $4$~K: $0.05$--$0.08$~s against $10^{4}$--$10^{7}$~s & \S\ref{ssec:contrast}; \tier{N}\\
+K1 equivalence in superposition & The phase of the two descriptions is the clock of the mass; the two frames are two orbits of one group on one state, each counting positive frequencies in its own proper time and reading the state at its own temperature, $2\pi T_a=H/\chi$; the boost is the flow of the levels; $\EG$ is the field energy of the difference of the temperatures of the two placements & \S\ref{ssec:clock}, \S\ref{ssec:clausius}\\
+K2 a time with its law & $\tau=\pi\hbar/\EG$, reached only at equal weights; $\EG=\hbar\sqrt{F_t}$ & \S\ref{ssec:time}\\
+K3 objectivity without a conscious observer & The threshold $\tfrac12$ of the record; the larger of two systems fixes the smaller first & \S\ref{ssec:pair}\\
+K4 finiteness & A difference of placements is a level from half a cell, $\pi/2$ bits, on; the horizon of a mass has a level from $7.69~\mu$g & \S\ref{ssec:halfcell}\\
+K5 no heating & A group of bridges, an isometry, a constant energy per bit & \S\ref{ssec:noheat}\\
+K6 scale & The clock-level $\sigma^*=\sigma_m-\tfrac12\sigma_R+4.6032$ and $S(\sigma^*)\tau=\pi\Mpcf$: the scale of the accumulation, with no length added; the scale is $k=T\,S$, and along it $G_N$ does not run & \S\ref{ssec:level}, \S\ref{ssec:gravity}\\
+K7 the environment defined & Fragments are modes, modes are bits, the record is the bridge; $\tau_F=\tau_D/\sqrt{2f}$ for every $f$ & \S\ref{ssec:pair}, \S\ref{ssec:records}\\
+K8 contrast & An isolated ball of $1~\mu$m at $4$~K: $0.05$--$0.08$~s against $10^{4}$--$10^{7}$~s & \S\ref{ssec:contrast}\\
 \bottomrule
 \end{longtable}
 
@@ -1705,9 +1705,9 @@ of~\eqref{eq:clausius},
 \end{equation}
 so that they agree at one mass, which is neither of the two of Proposition~\ref{prop:halfcell}; for
 the ball of $1~\mu$m the count by modes is the larger by $7\times10^{24}$, and for the Earth the
-smaller by $10^{-14}$ (result D1). The mass at which they agree is
+smaller by $10^{-14}$ (result D1, \testref{test\_the\_two\_mass\_accounts\_agree\_at\_one\_mass}). The mass at which they agree is
 $m_\times=m_P\,(M_{\mathrm{Pl}}/M)/4\pi$, so the relation between the two counts is the number of
-cells of \S\ref{ssec:closes}, the one open number of~\cite{gonzalez26cw,gonzalez26ds}, and not a second one (result D4).
+cells of \S\ref{ssec:closes}, the one open number of~\cite{gonzalez26cw,gonzalez26ds}, and not a second one (result D4, \testref{test\_coincidence\_mass\_is\_planck\_times\_the\_cell\_number}).
 Proposition~\ref{prop:clausius} uses the count by area; which of the two is the matter of a body
 for the reduction is not derived here. The rate~\eqref{eq:pik} is taken from the
 literature and has not been written in the terms of the tower, where the internal clocks would be
@@ -1740,7 +1740,7 @@ equal proper time, and their Hamiltonians are conjugate by a unitary, $H'=UHU^{\
 shown there for empty diamonds. For those that contain localised excitations, the case of a body
 in superposition, the Clausius relation holds (Proposition~\ref{prop:local}); whether the record of
 \S\ref{ssec:pair} is the same for both observers is open. The observers held at rest in one patch share its surfaces of simultaneity, the
-slices of constant static time to which their velocities are orthogonal (result E6), while their
+slices of constant static time to which their velocities are orthogonal (result E6, \testref{test\_static\_observers\_share\_the\_time\_slicing}), while their
 temperatures differ by the factor $\chi$ (\S\ref{ssec:clock}); the disagreement on simultaneity on
 which Penrose separates the two realities arises between patches, that is, between observers in
 relative motion, and it is there that this point stays open.

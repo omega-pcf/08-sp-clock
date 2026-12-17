@@ -141,7 +141,7 @@ def test_spin_star_tau_matches_tau_d_over_root_2f():
 def test_mutual_pair_ratio_matches_phi_power_d_over_2():
     """V2 (script :238): the pair ratio is ``sqrt(N_B/N_A) ~ phi^(d/2)``.
 
-    Style A (plan row 27): main.tex:1003-1004 prints the three simulated
+    Style A (plan row 27): main.tex:1434-1436 prints the three simulated
     ratios "``1.282``, ``1.632`` and ``3.334``" against "``1.272``,
     ``1.618`` and ``3.330``" for the level pairs (5,6), (5,7), (8,13) —
     both triples parsed out of that sentence, each recomputed value

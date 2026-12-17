@@ -10,17 +10,17 @@ Measured over the tracked manuscript sources (`main.tex` and `src/**/*.tex`) —
 
 | form | count |
 |---|--:|
-| own-line `\witness[ids]{P}` | 0 |
-| own-line `\witness[ids]{N}` | 0 |
+| own-line `\witness[ids]{P}` | 1 |
+| own-line `\witness[ids]{N}` | 3 |
 | own-line `\witness{P}` (bare) | 0 |
 | own-line `\witness{N}` (bare) | 0 |
-| inline `\witness[ids]{P}` | 0 |
-| inline `\witness[ids]{N}` | 0 |
+| inline `\witness[ids]{P}` | 12 |
+| inline `\witness[ids]{N}` | 12 |
 | inline `\witness{P}` (bare) | 1 |
 | inline `\witness{N}` (bare) | 1 |
-| `\witness[\testref{…}]{N}` marks | 0 |
+| `\witness[\testref{…}]{N}` marks | 15 |
 
-Ids carried by `N` marks: **0 ids over 0 distinct**.
+Ids carried by `N` marks: **21 ids over 21 distinct**.
 
 ## Decoration and accounting macros
 
@@ -31,9 +31,9 @@ Ids carried by `N` marks: **0 ids over 0 distinct**.
 | `\LeanTally` | 0 |
 | `\LeanCW` | 0 |
 | `\leanline` | 0 |
-| `\code` | 1 |
-| `\testref` | 10 |
-| `\witness` | 4 |
+| `\code` | 0 |
+| `\testref` | 69 |
+| `\witness` | 31 |
 | `\witnessblock` | 0 |
 
 ## Gates measured here
@@ -44,13 +44,21 @@ Ids carried by `N` marks: **0 ids over 0 distinct**.
 | stars (`\LeanStar` body uses) | **0** |
 | `Tier` column in a table | **0** |
 | `pending(D7)` markers | **0** |
-| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **0** |
+| `\witness[…]` id parts that are neither a `\testref`, a snake_case id nor a qualified declaration | **5** |
 | open sites (`(open;`) | **0** |
+
+`\witness[…]` ids that are neither a `\testref`, a snake_case id nor a namespace-qualified declaration (5 occurrences, 5 distinct):
+
+- `Lam\_eq\_three\_H\_sq` ×1
+- `Lam\_mul\_k` ×1
+- `Lam\_zero` ×1
+- `M\_mul\_T` ×1
+- `induced\_G` ×1
 
 ## Per-file marks
 
 | file | `\witness` marks |
 |---|--:|
-| `main.tex` | 2 |
+| `main.tex` | 30 |
 
 Re-generate with `pnpm run witness:inventory`; a hand-edited figure is a defect.
