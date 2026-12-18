@@ -39,6 +39,10 @@ function repoFile(name: string): string {
 
 /** The static Received date of this repository (the first deposit's day). */
 const FIRST_DEPOSIT_DAY = '2026-12-15';
+/** The declared release date: what `metadata.dateReleased` carries after the
+ * last release (v0.4.0 stamped 2026-12-17 from its SOURCE_DATE_EPOCH); the
+ * next release overwrites it with its own instant. */
+const DATE_RELEASED_DAY = '2026-12-17';
 
 /**
  * Point `new Date()` / `Date.now()` at a fixed instant and return the
@@ -198,5 +202,5 @@ test('(4) the release writer stamps the UTC date of SOURCE_DATE_EPOCH', () => {
   // The value it writes is already declared and well-formed.
   const declared = (JSON.parse(pkgJson) as { metadata: { dateReleased: string } }).metadata.dateReleased;
   assert.match(declared, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(declared, FIRST_DEPOSIT_DAY, 'seeded with the date of the last release (DEC-002)');
+  assert.equal(declared, DATE_RELEASED_DAY, 'seeded with the date of the last release (DEC-002)');
 });
