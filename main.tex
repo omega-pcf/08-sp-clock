@@ -6,6 +6,12 @@
 % U+2212 (minus sign) reaches the bibliography through biber when a title
 % carries a Unicode superscript minus; pdflatex has no default mapping for it.
 \DeclareUnicodeCharacter{2212}{-}
+% Free-text payload fields are carried verbatim from citation.csl.json into
+% src/bibliography.bib (the syncBibtex root fix); pdflatex has no default
+% mapping for these codepoints either.
+\DeclareUnicodeCharacter{1D53D}{\ensuremath{\mathbb{F}}}
+\DeclareUnicodeCharacter{2081}{\textsubscript{1}}
+\DeclareUnicodeCharacter{03C7}{\ensuremath{\chi}}
 \usepackage{lmodern}
 \usepackage[a4paper,margin=2.4cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
