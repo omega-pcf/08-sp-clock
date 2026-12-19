@@ -1201,3 +1201,27 @@ references:
     type: article
     volume: "5"
 doi: 10.5281/zenodo.25225157
+preferred-citation:
+  type: article
+  title: "The lifetime of a superposition as the clock of a level: Penrose's
+    criteria for state reduction on the golden tower"
+  authors:
+    - family-names: González García
+      given-names: Jorge Armando
+      orcid: https://orcid.org/0009-0000-2845-5486
+      affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+        Division, Naucalpan de Juárez, State of Mexico, Mexico
+    - family-names: García Ordóñez
+      given-names: Luz María
+      affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+        Division, Naucalpan de Juárez, State of Mexico, Mexico
+    - family-names: González García
+      given-names: Víctor Manuel
+      orcid: https://orcid.org/0009-0009-0935-2954
+      affiliation: TTAMAYO PUNTO COM, S.A.P.I. de C.V., Research & Development
+        Division, Naucalpan de Juárez, State of Mexico, Mexico
+    - family-names: Dressler Pérez
+      given-names: Itzel Marion
+      affiliation: Independent Researcher
+  year: 2026
+  doi: 10.5281/zenodo.25225157
