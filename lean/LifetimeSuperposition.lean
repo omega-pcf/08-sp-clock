@@ -217,11 +217,13 @@ def bridge (σ₁ σ₂ : ℝ) : ℝ := (1 + eps σ₁) / (1 + eps σ₂)
 
 lemma one_add_eps_pos (σ : ℝ) : 0 < 1 + eps σ := by linarith [eps_pos σ]
 
+/-- The bridge composes along a chain: `T(σ₁,σ₂) · T(σ₂,σ₃) = T(σ₁,σ₃)`. -/
 theorem bridge_trans (σ₁ σ₂ σ₃ : ℝ) : bridge σ₁ σ₂ * bridge σ₂ σ₃ = bridge σ₁ σ₃ := by
   have h2 := (one_add_eps_pos σ₂).ne'
   have h3 := (one_add_eps_pos σ₃).ne'
   unfold bridge; field_simp
 
+/-- The bridge inverts: `T(σ₁,σ₂) · T(σ₂,σ₁) = 1`. -/
 theorem bridge_inv (σ₁ σ₂ : ℝ) : bridge σ₁ σ₂ * bridge σ₂ σ₁ = 1 := by
   have h1 := (one_add_eps_pos σ₁).ne'
   have h2 := (one_add_eps_pos σ₂).ne'
@@ -436,6 +438,7 @@ theorem cardy_iff (σ L0 : ℝ) (hL : 0 ≤ L0) :
 
 /-- Eq. (ball): the two forms of `E_G/(Gm²/R)` for a uniform ball. -/
 def ballInner (l : ℝ) : ℝ := 2 * l ^ 2 - 3 / 2 * l ^ 3 + 1 / 5 * l ^ 5
+/-- The widely separated branches of `E_G/(Gm²/R)`, `6/5 − 1/(2λ)`. -/
 def ballOuter (l : ℝ) : ℝ := 6 / 5 - 1 / (2 * l)
 
 /-- The two forms agree at contact, `λ = 1`, with the value `7/10`. -/
@@ -761,10 +764,11 @@ theorem newton_constant_from_area (A G : ℝ) (hA : 0 < A) (hG : 0 < G) :
 theorem trace_reversed_dust (G ρ : ℝ) :
     8 * π * G * (ρ - 1 / 2 * (-ρ) * (-1)) = 4 * π * G * ρ := by ring
 
-/-- The scale of a level, `k(σ) = ε(σ)`, and the couplings `g = G_N k²`, `λ = Λ/k²`
-with `G_N = ½`. -/
+/-- The scale of a level, `k(σ) = ε(σ)`. -/
 def kscale (σ : ℝ) : ℝ := eps σ
+/-- The coupling `g = G_N k²` with `G_N = ½`. -/
 def gcoup (σ : ℝ) : ℝ := (1 / 2) * kscale σ ^ 2
+/-- The coupling `λ = Λ/k²`. -/
 def lcoup (σ : ℝ) : ℝ := Lam σ / kscale σ ^ 2
 
 lemma kscale_pos (σ : ℝ) : 0 < kscale σ := eps_pos σ
@@ -866,6 +870,7 @@ theorem fraction_upper (σ : ℝ) : S (σ + 1) / S (σ + 2) = 1 / phi := by
   have := phi_pos.ne'
   field_simp
 
+/-- The identity `1/φ² + 1/φ = 1` that makes the two consecutive fractions add up. -/
 theorem golden_fractions : 1 / phi ^ 2 + 1 / phi = 1 := by
   have hp : phi ≠ 0 := phi_pos.ne'
   have e : 1 / phi ^ 2 + 1 / phi = (1 + phi) / phi ^ 2 := by field_simp
@@ -929,6 +934,7 @@ theorem proper_distance_unbounded (n : ℕ) : ∫ _ in (0 : ℝ)..n, (1 : ℝ) =
 
 /-- The metric of the throat in an orthonormal frame, `η = diag(−1, 1, 1, 1, 1)`. -/
 def eta5 : Fin 5 → ℤ := ![-1, 1, 1, 1, 1]
+/-- The metric components `g_ab`, equal to `η_a` when `a = b` and `0` otherwise. -/
 def gmet (a b : Fin 5) : ℤ := if a = b then eta5 a else 0
 /-- Constant curvature `−1`: `R_ABCD = −(g_AC g_BD − g_AD g_BC)`. -/
 def riem (a b c d : Fin 5) : ℤ := -(gmet a c * gmet b d - gmet a d * gmet b c)
