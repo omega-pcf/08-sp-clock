@@ -16,7 +16,7 @@
         ]
       ]
     },
-    "note": "In preparation (2026); cited as \"et al.\" in the bibliography, so the remaining authors are not stated. No external record exists — a title search found no preprint or publication."
+    "note": "In preparation (2026); cited as \"et al.\" in the bibliography, so the remaining authors are not stated. No external record exists — a title search found no preprint or publication. Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "id": "AKL11",
@@ -47,7 +47,8 @@
         ]
       ]
     },
-    "DOI": "10.1016/j.physletb.2011.08.075"
+    "DOI": "10.1016/j.physletb.2011.08.075",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "AMPS13",
@@ -83,7 +84,8 @@
     "volume": "02",
     "page": "062",
     "DOI": "10.1007/JHEP02(2013)062",
-    "URL": "https://arxiv.org/abs/1207.3123"
+    "URL": "https://arxiv.org/abs/1207.3123",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Ban20",
@@ -107,7 +109,7 @@
     "page": "111",
     "DOI": "10.3389/fphy.2020.00111",
     "URL": "https://doi.org/10.3389/fphy.2020.00111",
-    "note": "arXiv:2001.08205"
+    "note": "arXiv:2001.08205. Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "BCHM13",
@@ -141,7 +143,8 @@
         ]
       ]
     },
-    "DOI": "10.1007/JHEP08(2013)060"
+    "DOI": "10.1007/JHEP08(2013)060",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "BC94",
@@ -168,7 +171,8 @@
     "volume": "72",
     "issue": "22",
     "page": "3439-3443",
-    "DOI": "10.1103/PhysRevLett.72.3439"
+    "DOI": "10.1103/PhysRevLett.72.3439",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "BH86",
@@ -195,7 +199,8 @@
         ]
       ]
     },
-    "DOI": "10.1007/BF01211590"
+    "DOI": "10.1007/BF01211590",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "BR00",
@@ -222,7 +227,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/PhysRevD.62.043008"
+    "DOI": "10.1103/PhysRevD.62.043008",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Bos17",
@@ -282,7 +288,7 @@
     "issue": "24",
     "page": "240401",
     "DOI": "10.1103/PhysRevLett.119.240401",
-    "note": "The bibliography entry also cites the companion paper C. Marletto and V. Vedral, \"Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity\", Phys. Rev. Lett. 119 (2017) 240402, doi:10.1103/PhysRevLett.119.240402."
+    "note": "The bibliography entry also cites the companion paper C. Marletto and V. Vedral, \"Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity\", Phys. Rev. Lett. 119 (2017) 240402, doi:10.1103/PhysRevLett.119.240402. Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "BD82",
@@ -307,7 +313,8 @@
     },
     "publisher": "Cambridge University Press",
     "publisher-place": "Cambridge",
-    "DOI": "10.1017/CBO9780511622632"
+    "DOI": "10.1017/CBO9780511622632",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "BW76",
@@ -334,7 +341,8 @@
     "volume": "17",
     "issue": "3",
     "page": "303-321",
-    "DOI": "10.1063/1.522898"
+    "DOI": "10.1063/1.522898",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Car86",
@@ -356,7 +364,8 @@
         ]
       ]
     },
-    "DOI": "10.1016/0550-3213(86)90552-3"
+    "DOI": "10.1016/0550-3213(86)90552-3",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "CMO24",
@@ -388,7 +397,7 @@
       ]
     },
     "DOI": "10.1088/1361-6382/adcdba",
-    "note": "Cite key CMO24 embeds the preprint year (arXiv:2412.15288); the venue published the article in 2025"
+    "note": "Cite key CMO24 embeds the preprint year (arXiv:2412.15288); the venue published the article in 2025. Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "COW75",
@@ -419,7 +428,8 @@
     "volume": "34",
     "issue": "23",
     "page": "1472-1474",
-    "DOI": "10.1103/PhysRevLett.34.1472"
+    "DOI": "10.1103/PhysRevLett.34.1472",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "gonzalez26cw",
@@ -453,7 +463,7 @@
     "container-title": "Zenodo",
     "DOI": "10.5281/zenodo.21343602",
     "URL": "https://doi.org/10.5281/zenodo.21343602",
-    "note": "Preprint, version 1.3.0, issued 2026-11-27."
+    "note": "Preprint, version 1.3.0, issued 2026-11-27. Registry check: DataCite, 2026-12-20; fields match."
   },
   {
     "id": "DeserLevin1997",
@@ -480,7 +490,8 @@
     "volume": "14",
     "issue": "9",
     "page": "L163-L168",
-    "DOI": "10.1088/0264-9381/14/9/003"
+    "DOI": "10.1088/0264-9381/14/9/003",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "dB25",
@@ -503,7 +514,8 @@
     "volume": "10",
     "issue": "3",
     "page": "22-128",
-    "DOI": "10.1051/anphys/192510030022"
+    "DOI": "10.1051/anphys/192510030022",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Dio87",
@@ -526,7 +538,8 @@
     "volume": "120",
     "issue": "8",
     "page": "377-381",
-    "DOI": "10.1016/0375-9601(87)90681-5"
+    "DOI": "10.1016/0375-9601(87)90681-5",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Dio89",
@@ -550,7 +563,8 @@
     "issue": "3",
     "page": "1165-1174",
     "DOI": "10.1103/PhysRevA.40.1165",
-    "URL": "https://doi.org/10.1103/PhysRevA.40.1165"
+    "URL": "https://doi.org/10.1103/PhysRevA.40.1165",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Don21",
@@ -593,7 +607,8 @@
     "volume": "17",
     "issue": "1",
     "page": "74-78",
-    "DOI": "10.1038/s41567-020-1008-4"
+    "DOI": "10.1038/s41567-020-1008-4",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "FFF16",
@@ -614,7 +629,8 @@
     },
     "publisher": "Princeton University Press",
     "publisher-place": "Princeton",
-    "DOI": "10.1515/9781400880287"
+    "DOI": "10.1515/9781400880287",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "GB22",
@@ -641,7 +657,8 @@
     "volume": "4",
     "issue": "1",
     "page": "015601",
-    "DOI": "10.1116/5.0070018"
+    "DOI": "10.1116/5.0070018",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "GH77",
@@ -668,7 +685,8 @@
     "container-title-short": "Phys. Rev. D",
     "volume": "15",
     "page": "2738",
-    "DOI": "10.1103/PhysRevD.15.2738"
+    "DOI": "10.1103/PhysRevD.15.2738",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "HPF19",
@@ -700,7 +718,8 @@
       ]
     },
     "DOI": "10.1088/1367-2630/ab104a",
-    "URL": "https://doi.org/10.1088/1367-2630/ab104a"
+    "URL": "https://doi.org/10.1088/1367-2630/ab104a",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Haw88",
@@ -724,7 +743,8 @@
       ]
     },
     "DOI": "10.1103/PhysRevD.37.904",
-    "URL": "https://doi.org/10.1103/PhysRevD.37.904"
+    "URL": "https://doi.org/10.1103/PhysRevD.37.904",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Haw05",
@@ -748,7 +768,8 @@
       ]
     },
     "DOI": "10.1103/PhysRevD.72.084013",
-    "URL": "https://doi.org/10.1103/PhysRevD.72.084013"
+    "URL": "https://doi.org/10.1103/PhysRevD.72.084013",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "HS98",
@@ -774,7 +795,8 @@
         ]
       ]
     },
-    "DOI": "10.1088/1126-6708/1998/07/023"
+    "DOI": "10.1088/1126-6708/1998/07/023",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Jac95",
@@ -798,7 +820,8 @@
       ]
     },
     "DOI": "10.1103/PhysRevLett.75.1260",
-    "URL": "https://arxiv.org/abs/gr-qc/9504004"
+    "URL": "https://arxiv.org/abs/gr-qc/9504004",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "JZ85",
@@ -826,7 +849,8 @@
       ]
     },
     "DOI": "10.1007/BF01725541",
-    "URL": "https://doi.org/10.1007/BF01725541"
+    "URL": "https://doi.org/10.1007/BF01725541",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Kie26",
@@ -869,7 +893,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/hn78-7xx3"
+    "DOI": "10.1103/hn78-7xx3",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "KR24",
@@ -896,7 +921,7 @@
       ]
     },
     "DOI": "10.31389/pop.100",
-    "note": "Preprint also posted as arXiv:2509.21515"
+    "note": "Preprint also posted as arXiv:2509.21515. Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "KS00",
@@ -922,7 +947,8 @@
         ]
       ]
     },
-    "DOI": "10.1088/1126-6708/2000/08/052"
+    "DOI": "10.1088/1126-6708/2000/08/052",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Kov15",
@@ -974,7 +1000,8 @@
       ]
     },
     "DOI": "10.1038/nature16155",
-    "URL": "https://doi.org/10.1038/nature16155"
+    "URL": "https://doi.org/10.1038/nature16155",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Lan13",
@@ -1022,7 +1049,8 @@
       ]
     },
     "DOI": "10.1126/science.1230767",
-    "URL": "https://doi.org/10.1126/science.1230767"
+    "URL": "https://doi.org/10.1126/science.1230767",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Lit04",
@@ -1045,7 +1073,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/PhysRevLett.92.201301"
+    "DOI": "10.1103/PhysRevLett.92.201301",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Mal98",
@@ -1069,7 +1098,8 @@
       ]
     },
     "DOI": "10.4310/ATMP.1998.v2.n2.a1",
-    "URL": "https://doi.org/10.4310/ATMP.1998.v2.n2.a1"
+    "URL": "https://doi.org/10.4310/ATMP.1998.v2.n2.a1",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "MAQRO",
@@ -1117,7 +1147,7 @@
       ]
     },
     "DOI": "10.1007/s10686-012-9292-3",
-    "note": "Preprint: arXiv:1201.4756"
+    "note": "Preprint: arXiv:1201.4756. Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "ML98",
@@ -1144,7 +1174,8 @@
         ]
       ]
     },
-    "DOI": "10.1016/S0167-2789(98)00054-2"
+    "DOI": "10.1016/S0167-2789(98)00054-2",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "MaldacenaSusskind13",
@@ -1172,7 +1203,8 @@
       ]
     },
     "DOI": "10.1002/prop.201300020",
-    "URL": "https://arxiv.org/abs/1306.0533"
+    "URL": "https://arxiv.org/abs/1306.0533",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "MT45",
@@ -1198,7 +1230,7 @@
         ]
       ]
     },
-    "note": "No DOI for the 1945 article (Crossref lists only a 1991 Springer reprint)"
+    "note": "No DOI for the 1945 article (Crossref lists only a 1991 Springer reprint). Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "id": "NPT96",
@@ -1229,7 +1261,8 @@
       ]
     },
     "DOI": "10.1142/S0217979296000611",
-    "URL": "https://doi.org/10.1142/S0217979296000611"
+    "URL": "https://doi.org/10.1142/S0217979296000611",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Pag93",
@@ -1252,7 +1285,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/PhysRevLett.71.1291"
+    "DOI": "10.1103/PhysRevLett.71.1291",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Pen96",
@@ -1275,7 +1309,8 @@
         ]
       ]
     },
-    "DOI": "10.1007/BF02105068"
+    "DOI": "10.1007/BF02105068",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Pen14",
@@ -1298,7 +1333,8 @@
         ]
       ]
     },
-    "DOI": "10.1007/s10701-013-9770-0"
+    "DOI": "10.1007/s10701-013-9770-0",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Pen14b",
@@ -1321,7 +1357,8 @@
         ]
       ]
     },
-    "DOI": "10.1007/s10701-013-9763-z"
+    "DOI": "10.1007/s10701-013-9763-z",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Pen03",
@@ -1356,7 +1393,8 @@
           2003
         ]
       ]
-    }
+    },
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "id": "Pen26",
@@ -1379,7 +1417,8 @@
         ]
       ]
     },
-    "DOI": "10.1088/1742-6596/3189/1/012003"
+    "DOI": "10.1088/1742-6596/3189/1/012003",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "PZCB15",
@@ -1414,7 +1453,8 @@
         ]
       ]
     },
-    "DOI": "10.1038/nphys3366"
+    "DOI": "10.1038/nphys3366",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Reu98",
@@ -1437,7 +1477,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/PhysRevD.57.971"
+    "DOI": "10.1103/PhysRevD.57.971",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "RR04",
@@ -1457,7 +1498,8 @@
           2004
         ]
       ]
-    }
+    },
+    "note": "Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "id": "RS99",
@@ -1484,7 +1526,8 @@
     "volume": "83",
     "issue": "17",
     "page": "3370-3373",
-    "DOI": "10.1103/PhysRevLett.83.3370"
+    "DOI": "10.1103/PhysRevLett.83.3370",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "RS05",
@@ -1511,7 +1554,8 @@
         ]
       ]
     },
-    "DOI": "10.1088/1475-7516/2005/09/012"
+    "DOI": "10.1088/1475-7516/2005/09/012",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "RZ10",
@@ -1539,7 +1583,7 @@
     "issue": "2",
     "page": "020404",
     "DOI": "10.1103/PhysRevLett.105.020404",
-    "note": "arXiv:1001.3419"
+    "note": "arXiv:1001.3419. Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Sak68",
@@ -1561,7 +1605,7 @@
         ]
       ]
     },
-    "note": "No DOI for the 1968 translation (Crossref holds no record of it; the 10.1023/A:1001947813563 Gen. Rel. Grav. 32 (2000) 365-367 reprint, the 10.1070/PU1991v034n05ABEH002498 Sov. Phys. Usp. 34 (1991) 394 note and the 10.1142/9789812815941_0006 1998 book chapter were all rejected as different artefacts; authority: INSPIRE literature/51356, which also records Dokl. Akad. Nauk Ser. Fiz. 177 (1967) 70)"
+    "note": "No DOI for the 1968 translation (Crossref holds no record of it; the 10.1023/A:1001947813563 Gen. Rel. Grav. 32 (2000) 365-367 reprint, the 10.1070/PU1991v034n05ABEH002498 Sov. Phys. Usp. 34 (1991) 394 note and the 10.1142/9789812815941_0006 1998 book chapter were all rejected as different artefacts; authority: INSPIRE literature/51356, which also records Dokl. Akad. Nauk Ser. Fiz. 177 (1967) 70). Registry check: Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
   },
   {
     "id": "Sch05",
@@ -1584,7 +1628,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/RevModPhys.76.1267"
+    "DOI": "10.1103/RevModPhys.76.1267",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "SSS19",
@@ -1613,7 +1658,8 @@
       ]
     },
     "DOI": "10.48550/arXiv.1903.11115",
-    "URL": "https://arxiv.org/abs/1903.11115"
+    "URL": "https://arxiv.org/abs/1903.11115",
+    "note": "Registry check: DataCite, 2026-12-20; fields match."
   },
   {
     "id": "Str98",
@@ -1635,7 +1681,8 @@
         ]
       ]
     },
-    "DOI": "10.1088/1126-6708/1998/02/009"
+    "DOI": "10.1088/1126-6708/1998/02/009",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "SW98",
@@ -1660,7 +1707,8 @@
     },
     "container-title": "arXiv",
     "DOI": "10.48550/arXiv.hep-th/9805114",
-    "URL": "https://arxiv.org/abs/hep-th/9805114"
+    "URL": "https://arxiv.org/abs/hep-th/9805114",
+    "note": "Registry check: DataCite, 2026-12-20; fields match."
   },
   {
     "id": "TE30",
@@ -1687,7 +1735,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/PhysRev.36.1791"
+    "DOI": "10.1103/PhysRev.36.1791",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Unr76",
@@ -1710,7 +1759,8 @@
         ]
       ]
     },
-    "DOI": "10.1103/PhysRevD.14.870"
+    "DOI": "10.1103/PhysRevD.14.870",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   },
   {
     "id": "Zur09",
@@ -1733,6 +1783,7 @@
         ]
       ]
     },
-    "DOI": "10.1038/nphys1202"
+    "DOI": "10.1038/nphys1202",
+    "note": "Registry check: Crossref, 2026-12-20; fields match."
   }
 ]

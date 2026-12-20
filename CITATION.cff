@@ -75,6 +75,7 @@ references:
     year: 2011
     issue: 1-2
     journal: Physics Letters B
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "10"
     end: "14"
     type: article
@@ -99,6 +100,7 @@ references:
     date-published: 2013-01-01
     year: 2013
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "062"
     type: article
     volume: "02"
@@ -116,7 +118,7 @@ references:
     date-published: 2020-01-01
     year: 2020
     journal: Frontiers in Physics
-    notes: arXiv:2001.08205
+    notes: "arXiv:2001.08205. Registry check: Crossref, 2026-12-20; fields match."
     start: "111"
     type: article
     volume: "8"
@@ -137,6 +139,7 @@ references:
     date-published: 2013-01-01
     year: 2013
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "060"
     type: article
     volume: "08"
@@ -154,6 +157,7 @@ references:
     year: 1994
     issue: "22"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "3439"
     end: "3443"
     type: article
@@ -173,6 +177,7 @@ references:
     year: 1986
     issue: "2"
     journal: Communications in Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "207"
     end: "226"
     type: article
@@ -191,6 +196,7 @@ references:
     year: 2000
     issue: "4"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "043008"
     type: article
     volume: "62"
@@ -224,10 +230,11 @@ references:
     year: 2017
     issue: "24"
     journal: Physical Review Letters
-    notes: The bibliography entry also cites the companion paper C. Marletto and V.
+    notes: 'The bibliography entry also cites the companion paper C. Marletto and V.
       Vedral, "Gravitationally induced entanglement between two massive
       particles is sufficient evidence of quantum effects in gravity", Phys.
-      Rev. Lett. 119 (2017) 240402, doi:10.1103/PhysRevLett.119.240402.
+      Rev. Lett. 119 (2017) 240402, doi:10.1103/PhysRevLett.119.240402. Registry
+      check: Crossref, 2026-12-20; fields match.'
     start: "240401"
     type: article
     volume: "119"
@@ -243,6 +250,7 @@ references:
     title: Quantum Fields in Curved Space
     date-published: 1982-01-01
     year: 1982
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     publisher:
       name: Cambridge University Press
     type: book
@@ -260,6 +268,7 @@ references:
     year: 1976
     issue: "3"
     journal: Journal of Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "303"
     end: "321"
     type: article
@@ -275,6 +284,7 @@ references:
     date-published: 1986-01-01
     year: 1986
     journal: Nuclear Physics B
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "186"
     end: "204"
     type: article
@@ -296,8 +306,9 @@ references:
     year: 2025
     issue: "9"
     journal: Classical and Quantum Gravity
-    notes: Cite key CMO24 embeds the preprint year (arXiv:2412.15288); the venue
-      published the article in 2025
+    notes: "Cite key CMO24 embeds the preprint year (arXiv:2412.15288); the venue
+      published the article in 2025. Registry check: Crossref, 2026-12-20;
+      fields match."
     start: "095011"
     type: article
     volume: "42"
@@ -317,6 +328,7 @@ references:
     year: 1975
     issue: "23"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1472"
     end: "1474"
     type: article
@@ -342,7 +354,8 @@ references:
     date-published: 2026-01-01
     year: 2026
     journal: Zenodo
-    notes: Preprint, version 1.3.0, issued 2026-11-27.
+    notes: "Preprint, version 1.3.0, issued 2026-11-27. Registry check: DataCite,
+      2026-12-20; fields match."
     type: article
   - authors:
       - family-names: Deser
@@ -358,6 +371,7 @@ references:
     year: 1997
     issue: "9"
     journal: Classical and Quantum Gravity
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: L163
     end: L168
     type: article
@@ -374,6 +388,7 @@ references:
     year: 1925
     issue: "3"
     journal: Annales de Physique
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "22"
     end: "128"
     type: article
@@ -391,6 +406,7 @@ references:
     year: 1987
     issue: "8"
     journal: Physics Letters A
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "377"
     end: "381"
     type: article
@@ -410,6 +426,7 @@ references:
     year: 1989
     issue: "3"
     journal: Physical Review A
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1165"
     end: "1174"
     type: article
@@ -436,6 +453,7 @@ references:
     year: 2021
     issue: "1"
     journal: Nature Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "74"
     end: "78"
     type: article
@@ -450,6 +468,7 @@ references:
     title: Fashion, Faith, and Fantasy in the New Physics of the Universe
     date-published: 2016-01-01
     year: 2016
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     publisher:
       name: Princeton University Press
     type: book
@@ -467,6 +486,7 @@ references:
     year: 2022
     issue: "1"
     journal: AVS Quantum Science
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "015601"
     type: article
     volume: "4"
@@ -483,6 +503,7 @@ references:
     date-published: 1977-01-01
     year: 1977
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "2738"
     type: article
     volume: "15"
@@ -506,6 +527,7 @@ references:
     year: 2019
     issue: "4"
     journal: New Journal of Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "043047"
     type: article
     volume: "21"
@@ -524,6 +546,7 @@ references:
     year: 1988
     issue: "4"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "904"
     end: "910"
     type: article
@@ -543,6 +566,7 @@ references:
     year: 2005
     issue: "8"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "084013"
     type: article
     volume: "72"
@@ -559,6 +583,7 @@ references:
     date-published: 1998-01-01
     year: 1998
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "023"
     type: article
     volume: "07"
@@ -577,6 +602,7 @@ references:
     year: 1995
     issue: "7"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1260"
     end: "1263"
     type: article
@@ -599,6 +625,7 @@ references:
     year: 1985
     issue: "2"
     journal: Zeitschrift für Physik B Condensed Matter
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "223"
     end: "243"
     type: article
@@ -625,6 +652,7 @@ references:
     year: 2026
     issue: "2"
     journal: Physical Review A
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "022403"
     type: article
     volume: "113"
@@ -642,7 +670,8 @@ references:
     year: 2024
     issue: "1"
     journal: Philosophy of Physics
-    notes: Preprint also posted as arXiv:2509.21515
+    notes: "Preprint also posted as arXiv:2509.21515. Registry check: Crossref,
+      2026-12-20; fields match."
     type: article
     volume: "2"
   - authors:
@@ -659,6 +688,7 @@ references:
     date-published: 2000-01-01
     year: 2000
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "052"
     type: article
     volume: "08"
@@ -691,6 +721,7 @@ references:
     year: 2015
     issue: "7583"
     journal: Nature
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "530"
     end: "533"
     type: article
@@ -722,6 +753,7 @@ references:
     year: 2013
     issue: "6119"
     journal: Science
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "554"
     end: "557"
     type: article
@@ -738,6 +770,7 @@ references:
     year: 2004
     issue: "20"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "201301"
     type: article
     volume: "92"
@@ -756,6 +789,7 @@ references:
     year: 1998
     issue: "2"
     journal: Advances in Theoretical and Mathematical Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "231"
     end: "252"
     type: article
@@ -785,7 +819,8 @@ references:
     year: 2012
     issue: "2"
     journal: Experimental Astronomy
-    notes: "Preprint: arXiv:1201.4756"
+    notes: "Preprint: arXiv:1201.4756. Registry check: Crossref, 2026-12-20; fields
+      match."
     start: "123"
     end: "164"
     type: article
@@ -804,6 +839,7 @@ references:
     year: 1998
     issue: 1-2
     journal: "Physica D: Nonlinear Phenomena"
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "188"
     end: "195"
     type: article
@@ -825,6 +861,7 @@ references:
     year: 2013
     issue: "9"
     journal: Fortschritte der Physik
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "781"
     end: "811"
     type: article
@@ -839,7 +876,9 @@ references:
     date-published: 1945-01-01
     year: 1945
     journal: Journal of Physics USSR
-    notes: No DOI for the 1945 article (Crossref lists only a 1991 Springer reprint)
+    notes: "No DOI for the 1945 article (Crossref lists only a 1991 Springer
+      reprint). Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     start: "249"
     end: "254"
     type: article
@@ -862,6 +901,7 @@ references:
     date-published: 1996-01-01
     year: 1996
     journal: International Journal of Modern Physics B
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1507"
     end: "1520"
     type: article
@@ -878,6 +918,7 @@ references:
     year: 1993
     issue: "9"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1291"
     end: "1294"
     type: article
@@ -894,6 +935,7 @@ references:
     year: 1996
     issue: "5"
     journal: General Relativity and Gravitation
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "581"
     end: "600"
     type: article
@@ -910,6 +952,7 @@ references:
     year: 2014
     issue: "5"
     journal: Foundations of Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "557"
     end: "575"
     type: article
@@ -926,6 +969,7 @@ references:
     year: 2014
     issue: "8"
     journal: Foundations of Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "873"
     end: "890"
     type: article
@@ -944,6 +988,8 @@ references:
       - family-names: Rankin
         given-names: S. J.
     journal: The Future of Theoretical Physics and Cosmology
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Cambridge University Press
     start: "185"
@@ -962,6 +1008,7 @@ references:
     year: 2026
     issue: "1"
     journal: "Journal of Physics: Conference Series"
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "012003"
     type: article
     volume: "3189"
@@ -983,6 +1030,7 @@ references:
     year: 2015
     issue: "8"
     journal: Nature Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "668"
     end: "672"
     type: article
@@ -999,6 +1047,7 @@ references:
     year: 1998
     issue: "2"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "971"
     end: "985"
     type: article
@@ -1009,6 +1058,8 @@ references:
     title: "The Road to Reality: A Complete Guide to the Laws of the Universe"
     date-published: 2004-01-01
     year: 2004
+    notes: "Registry check: Crossref and DataCite, 2026-12-20; no DOI record
+      (negative title search)."
     publisher:
       name: Jonathan Cape
     type: book
@@ -1026,6 +1077,7 @@ references:
     year: 1999
     issue: "17"
     journal: Physical Review Letters
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "3370"
     end: "3373"
     type: article
@@ -1045,6 +1097,7 @@ references:
     year: 2005
     issue: "09"
     journal: Journal of Cosmology and Astroparticle Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "012"
     type: article
     volume: "2005"
@@ -1063,7 +1116,7 @@ references:
     year: 2010
     issue: "2"
     journal: Physical Review Letters
-    notes: arXiv:1001.3419
+    notes: "arXiv:1001.3419. Registry check: Crossref, 2026-12-20; fields match."
     start: "020404"
     type: article
     volume: "105"
@@ -1079,7 +1132,8 @@ references:
       10.1070/PU1991v034n05ABEH002498 Sov. Phys. Usp. 34 (1991) 394 note and the
       10.1142/9789812815941_0006 1998 book chapter were all rejected as
       different artefacts; authority: INSPIRE literature/51356, which also
-      records Dokl. Akad. Nauk Ser. Fiz. 177 (1967) 70)"
+      records Dokl. Akad. Nauk Ser. Fiz. 177 (1967) 70). Registry check:
+      Crossref and DataCite, 2026-12-20; no DOI record (negative title search)."
     start: "1040"
     end: "1041"
     type: article
@@ -1097,6 +1151,7 @@ references:
     year: 2005
     issue: "4"
     journal: Reviews of Modern Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1267"
     end: "1305"
     type: article
@@ -1119,6 +1174,7 @@ references:
     date-published: 2019-01-01
     year: 2019
     journal: arXiv
+    notes: "Registry check: DataCite, 2026-12-20; fields match."
     type: article
   - authors:
       - family-names: Strominger
@@ -1131,6 +1187,7 @@ references:
     date-published: 1998-01-01
     year: 1998
     journal: Journal of High Energy Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "009"
     type: article
     volume: "02"
@@ -1150,6 +1207,7 @@ references:
     date-published: 1998-01-01
     year: 1998
     journal: arXiv
+    notes: "Registry check: DataCite, 2026-12-20; fields match."
     type: article
   - authors:
       - family-names: Tolman
@@ -1165,6 +1223,7 @@ references:
     year: 1930
     issue: "12"
     journal: Physical Review
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "1791"
     end: "1798"
     type: article
@@ -1181,6 +1240,7 @@ references:
     year: 1976
     issue: "4"
     journal: Physical Review D
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "870"
     end: "892"
     type: article
@@ -1197,6 +1257,7 @@ references:
     year: 2009
     issue: "3"
     journal: Nature Physics
+    notes: "Registry check: Crossref, 2026-12-20; fields match."
     start: "181"
     end: "188"
     type: article
