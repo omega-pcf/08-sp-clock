@@ -9,7 +9,7 @@ Single Lean file for the paper *The Lifetime of a Superposition as the Clock of 
 It proves the mathematics the paper uses: the identities of the tower, the algebra and analysis
 behind each proposition, and the finite or closed-form facts that the script checks symbolically.
 
-Numbering follows the compiled paper (30 pages, 15 December 2026):
+Numbering follows the compiled paper (received 15 December 2026):
 Imported statements 1–8, Propositions 1–14, Corollary 1.
 
 ## What is formalised here, by place in the paper
