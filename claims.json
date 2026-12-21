@@ -1,0 +1,1684 @@
+{
+ "counts": {
+  "equations": 38,
+  "imported": 8,
+  "nodes": 61,
+  "own": 15,
+  "per_state": {
+   "abierto": 0,
+   "lean": 13,
+   "literatura": 0,
+   "numerico": 8,
+   "sin_declarar": 40
+  },
+  "sin_declarar": 40,
+  "sin_etiqueta": 0,
+  "statements": 23
+ },
+ "header": {
+  "generated_by": "scripts/generate/claims.py@1.0.0",
+  "inputs": {
+   "main.tex": "5effaf720c8a2002cd281804d30749dfb8159240232f2e7e1a18d5b68d07e7cb",
+   "package.json": "4e7de6b26d9b14f01cf60693c6dc996f7c549c3c69817ba774d418abf935da0b"
+  },
+  "schema": "omega-pcf/claims@1"
+ },
+ "nodes": [
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-clock",
+   "extracto": "\\nu=\\frac{mc^2}{h},",
+   "id": "08-sp-clock:eq:intro-clock",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     389,
+     391
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-phase",
+   "extracto": "\\Psi=\\Lambda\\,\\psi,\\qquad \\Lambda=\\exp\\Bigl[\\frac{im}{\\hbar}\\Bigl(\\frac{g^2t^3}{6}-gtz\\Bigr)\\Bigr],",
+   "id": "08-sp-clock:eq:intro-phase",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     399,
+     402
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-tauP",
+   "extracto": "\\tau\\approx\\frac{\\hbar}{\\EG},\\qquad \\EG=\\frac G2\\iint\\frac{[\\rho(\\mathbf r)-\\rho'(\\mathbf r)]\\,[\\rho(\\mathbf r')-\\rho'(\\mathbf r')]} {|\\mathbf r-\\mathbf r'|}\\,d^3r\\,d^3r' ,",
+   "id": "08-sp-clock:eq:intro-tauP",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     406,
+     410
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-S",
+   "extracto": "S(\\sigma)=\\pi\\golden^{\\sigma},",
+   "id": "08-sp-clock:eq:intro-S",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     423,
+     425
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-three",
+   "extracto": "\\varepsilon(\\sigma)\\,\\tau(\\sigma)=\\pi,\\qquad \\varepsilon(\\sigma)=\\frac{S(\\sigma)}{\\Mpcf},\\qquad S(\\sigma)\\,\\tau(\\sigma)=\\pi\\Mpcf :",
+   "id": "08-sp-clock:eq:intro-three",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     431,
+     435
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-k",
+   "extracto": "k(\\sigma)=\\varepsilon(\\sigma)=T\\,S(\\sigma),\\qquad T=\\frac1{\\Mpcf},",
+   "id": "08-sp-clock:eq:intro-k",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     456,
+     458
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r1",
+   "extracto": "\\lim_{c\\to\\infty}\\frac{mc^2\\,(T-t)}{\\hbar}=\\frac m\\hbar\\Bigl(\\frac{g^2t^3}{6}+gtz\\Bigr),",
+   "id": "08-sp-clock:eq:intro-r1",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     465,
+     467
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r1b",
+   "extracto": "2\\pi T_a=\\sqrt{H^2+a^2}=\\frac H\\chi .",
+   "id": "08-sp-clock:eq:intro-r1b",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     472,
+     474
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r2",
+   "extracto": "\\tau=\\frac{\\pi\\hbar}{\\EG},\\qquad \\EG=\\hbar\\sqrt{F_t}.",
+   "id": "08-sp-clock:eq:intro-r2",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     478,
+     480
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r3",
+   "extracto": "\\EG=\\frac35\\,T_{\\mathrm{GH}}(\\sigma_R)\\,S(\\sigma_m),",
+   "id": "08-sp-clock:eq:intro-r3",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     485,
+     487
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r3b",
+   "extracto": "\\EG=\\frac{\\pi c^2k_B^2}{2G\\hbar^2}\\int|\\mathbf T-\\mathbf T'|^2\\,d^3r .",
+   "id": "08-sp-clock:eq:intro-r3b",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     491,
+     493
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r4",
+   "extracto": "\\sigma^*=\\sigma_m-\\tfrac12\\sigma_R+4.6032,\\qquad S(\\sigma^*)\\,\\tau=\\pi\\Mpcf,\\qquad \\Delta S=\\frac{\\Mpcf\\,\\EG}{u}=S(\\sigma^*+101.78),",
+   "id": "08-sp-clock:eq:intro-r4",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     497,
+     500
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r5",
+   "extracto": "\\Delta S\\ \\ge\\ \\frac{\\Mpcf\\,\\epsz}{2}=\\frac\\pi2 .",
+   "id": "08-sp-clock:eq:intro-r5",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     505,
+     507
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r6",
+   "extracto": "\\frac{\\tau_B}{\\tau_A}\\ \\longrightarrow\\ \\golden^{(\\sigma_B-\\sigma_A)/2},\\qquad T(\\sigma_B,\\sigma_A)=\\frac{\\Mpcf+S(\\sigma_B)}{\\Mpcf+S(\\sigma_A)}\\ \\longrightarrow\\ \\frac{S(\\sigma_B)}{S(\\sigma_A)}=\\frac{",
+   "id": "08-sp-clock:eq:intro-r6",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     511,
+     515
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r7",
+   "extracto": "\\sum_{j=0}^{k}S(\\sigma_0+j)=S(\\sigma_0+k+2)-S(\\sigma_0+1),\\qquad R_{ABCD}R^{ABCD}=40 .",
+   "id": "08-sp-clock:eq:intro-r7",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     521,
+     523
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r8",
+   "extracto": "k=T\\,K,\\qquad B_s=T_a\\,K .",
+   "id": "08-sp-clock:eq:intro-r8",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     529,
+     531
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r8b",
+   "extracto": "\\nabla^2\\Phi=4\\pi G_N\\,\\rho,\\qquad S=\\frac{A}{4G_N} .",
+   "id": "08-sp-clock:eq:intro-r8b",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     537,
+     539
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r9",
+   "extracto": "\\frac{dg}{d\\ln k}=2g,\\quad g=G_Nk^2,\\qquad E_P=T\\,S(\\sigma_P),\\quad \\sigma_P=7.105 .",
+   "id": "08-sp-clock:eq:intro-r9",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     542,
+     544
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:intro-r10",
+   "extracto": "\\frac{c_{\\mathrm b}}{24\\pi}=\\frac{\\ell}{16\\pi G}\\iff G=\\frac{3\\ell}{2c_{\\mathrm b}}=\\frac12 .",
+   "id": "08-sp-clock:eq:intro-r10",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     551,
+     553
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:newton",
+   "extracto": "i\\hbar\\,\\partial_t\\psi=-\\frac{\\hbar^2}{2m}\\,\\partial_z^2\\psi-mgz\\,\\psi ,",
+   "id": "08-sp-clock:eq:newton",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     596,
+     598
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:phase",
+   "extracto": "\\Psi(Z,T)=\\Lambda\\,\\psi(z,t),\\qquad \\Lambda=\\exp\\Bigl[\\frac{im}{\\hbar}\\Bigl(\\frac{g^2t^3}{6}-gtz\\Bigr)\\Bigr],",
+   "id": "08-sp-clock:eq:phase",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     601,
+     604
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:EG",
+   "extracto": "\\EG=\\frac{1}{8\\pi G}\\int|\\mathbf a-\\mathbf a'|^2\\,d^3r =\\frac G2\\iint\\frac{[\\rho(\\mathbf r)-\\rho'(\\mathbf r)]\\,[\\rho(\\mathbf r')-\\rho'(\\mathbf r')]} {|\\mathbf r-\\mathbf r'|}\\,d^3r\\,d^3r' ,",
+   "id": "08-sp-clock:eq:EG",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     617,
+     621
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:tauP",
+   "extracto": "\\tau\\approx\\frac{\\hbar}{\\EG},",
+   "id": "08-sp-clock:eq:tauP",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     624,
+     626
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:AS",
+   "extracto": "g=G_k\\,k^2,\\qquad \\lambda=\\Lambda_k/k^2,\\qquad \\frac{dg}{d\\ln k}=(2+\\eta_N)\\,g,\\qquad \\eta_N=-\\frac{d\\ln G_k}{d\\ln k} ;",
+   "id": "08-sp-clock:eq:AS",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     660,
+     663
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "imp:tower",
+   "extracto": "The levels are labelled by $\\sigma\\in\\mathbb R$. With $\\epsz=\\log\\golden/(6\\sqrt3)$ and $\\Mpcf=6\\sqrt3\\,\\pi/\\log\\golden=67.846$, the entropy of a level, the rate of phase of its clock and the period o",
+   "id": "08-sp-clock:imp:tower",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     757,
+     773
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "modulus_not_product",
+     "product_iff"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 792
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "imp:modulus",
+   "extracto": "The microstate has modulus $|\\Omega|=\\tfrac12$ at every level. For a pure state of two parties, the top eigenvalue $p_1$ of the reduced state satisfies $p_1=p_1^2$ if and only if the state is a produc",
+   "id": "08-sp-clock:imp:modulus",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     786,
+     793
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Lam_eq_three_H_sq",
+     "M_mul_T",
+     "area_law_sphere",
+     "radius_level"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 812
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "imp:units",
+   "extracto": "Lengths and curvatures are read in the gravitational unit $\\ell=\\sqrt2\\,\\ell_P$, in which $G_N=|\\Omega|=\\tfrac12$; masses and energies in the unit $u=M/\\Mpcf=4.626$~MeV, where $M=313.84$~MeV is the ma",
+   "id": "08-sp-clock:imp:units",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     795,
+     814
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "er_epr_bridge",
+     "er_epr_state_eq_geometry"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 825
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "imp:bridge",
+   "extracto": "The amplitude between two levels, $T(\\sigma_1,\\sigma_2)=(1+\\varepsilon(\\sigma_1))/(1+\\varepsilon(\\sigma_2))$, satisfies $T(\\sigma_1,\\sigma_2)T(\\sigma_2,\\sigma_3)=T(\\sigma_1,\\sigma_3)$ and $T(\\sigma_1,",
+   "id": "08-sp-clock:imp:bridge",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     818,
+     826
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "cramer_rao_half",
+     "fisher_time_eq_iff",
+     "fisher_unit"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 835
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "imp:observer",
+   "extracto": "The observer is internal: the projection that places it, $P=VV^\\dagger$, is built from an isometry, $V^\\dagger V=1$. It accumulates quantum Fisher information, one unit (one \\emph{bit}) per eigenvalue",
+   "id": "08-sp-clock:imp:observer",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     828,
+     837
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "imp:weld",
+   "extracto": "The number $S(\\sigma)$ is at once the bits of the observer of a level, the entropy of its horizon and, in its integer part, its modes of matter. On the throat that the tower forms the premises of Jaco",
+   "id": "08-sp-clock:imp:weld",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     839,
+     848
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Lam_zero",
+     "induced_G",
+     "lambda_d_eq_six_iff",
+     "saturation"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 866
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "imp:sat",
+   "extracto": "The throat is the anti-de~Sitter space of five dimensions with $\\Lambda_5=-6$, an Einstein space, $R_{AB}=-4g_{AB}$. Its levels are rings of radius $z=\\golden^{\\sigma}$, in $\\ell$, and it compresses t",
+   "id": "08-sp-clock:imp:sat",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     850,
+     868
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "half_lt_weight_two",
+     "hubble_crossing",
+     "ring_heat_kernel",
+     "weight_one_lt_half"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 882
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "imp:boundary",
+   "extracto": "The boundary theory of a level, on a torus that is the same at every level, has the central charge $c_{\\mathrm b}=3$, one field for each of the three eigenvalues of the microstate~\\cite{gonzalez26cw}.",
+   "id": "08-sp-clock:imp:boundary",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     870,
+     885
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "importado",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:ball",
+   "extracto": "\\EG=\\frac{Gm^2}{R}\\times \\begin{cases} 2\\lambda^2-\\tfrac32\\lambda^3+\\tfrac15\\lambda^5, & \\lambda\\le1,\\\\[2pt] \\tfrac65-\\dfrac1{2\\lambda}, & \\lambda\\ge1, \\end{cases}",
+   "id": "08-sp-clock:eq:ball",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     894,
+     900
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:twolevels",
+   "extracto": "\\sigma_R=\\log_\\golden(2R^2),\\qquad \\sigma_m=\\log_\\golden(2r_s^2),",
+   "id": "08-sp-clock:eq:twolevels",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     910,
+     912
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:k",
+   "extracto": "k(\\sigma)=\\varepsilon(\\sigma)=\\epsz\\golden^{\\sigma}=T\\,S(\\sigma),\\qquad T=\\frac1{\\Mpcf},",
+   "id": "08-sp-clock:eq:k",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     918,
+     920
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:couplings",
+   "extracto": "g(\\sigma)=G_N\\,k(\\sigma)^2,\\qquad \\lambda(\\sigma)=\\Lambda(\\sigma)/k(\\sigma)^2 ,",
+   "id": "08-sp-clock:eq:couplings",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     927,
+     929
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:overlap",
+   "extracto": "r_K(t)=\\prod_{k\\in K}\\cos(2g_kt),",
+   "id": "08-sp-clock:eq:overlap",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     938,
+     940
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:bb",
+   "extracto": "\\Lambda_{\\mathrm{bb}}=\\frac{8\\cdot8!\\,\\zeta(9)\\,c\\,a^6}{9\\pi}\\Bigl(\\frac{k_BT}{\\hbar c}\\Bigr)^{9} \\,\\mathrm{Re}\\Bigl(\\frac{\\epsilon-1}{\\epsilon+2}\\Bigr)^{2};",
+   "id": "08-sp-clock:eq:bb",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     949,
+     952
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:pik",
+   "extracto": "\\tau_{\\mathrm{td}}=\\frac{\\sqrt2\\,\\hbar c^2}{\\sqrt N\\,k_BT\\,g\\,\\Delta x}.",
+   "id": "08-sp-clock:eq:pik",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     958,
+     960
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_minkowski_time_limit_is_the_penrose_phase"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 986
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:phase",
+   "extracto": "Let $\\Psi(Z,T)$ solve the free equation. Then $\\psi(z,t)=\\Lambda^{-1}\\Psi(z-\\tfrac12gt^2,t)$, with $\\Lambda$ of~\\eqref{eq:phase}, solves~\\eqref{eq:newton}. Moreover, for a frame of uniform proper acce",
+   "id": "08-sp-clock:prop:phase",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     978,
+     987
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:accT",
+   "extracto": "2\\pi T_a=\\sqrt{H^2+a^2}=\\frac H\\chi",
+   "id": "08-sp-clock:eq:accT",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1018,
+     1020
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:accshift",
+   "extracto": "\\Delta\\sigma=-\\log_\\golden\\bigl(1+a^2/H^2\\bigr)=2\\log_\\golden\\chi ,",
+   "id": "08-sp-clock:eq:accshift",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1041,
+     1043
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_fisher_information_of_two_branches_is_4p1_minus_p"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1060
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:orth",
+   "extracto": "Let a state have weights $1-p$ and $p$ on two branches whose energies differ by $E$. Its overlap with itself after a time $t$ has modulus squared $1-4p(1-p)\\sin^2(Et/2\\hbar)$; it is minimal at $t=\\pi\\",
+   "id": "08-sp-clock:prop:orth",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1056,
+     1061
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:tau",
+   "extracto": "\\tau=\\frac{\\pi\\hbar}{\\EG},\\qquad \\EG=\\hbar\\sqrt{F_t}\\quad\\text{at }p=\\tfrac12 .",
+   "id": "08-sp-clock:eq:tau",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1071,
+     1073
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_separated_branches_energy_is_three_fifths_tr_sbh",
+     "test_size_level_energy_is_three_fifths_tgh_s"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1095
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:clausius",
+   "extracto": "For the uniform ball with widely separated branches, in units $G=\\hbar=c=1$, \\begin{equation}\\label{eq:clausius} \\EG^{\\infty}=\\frac35\\,T_R\\,S_{\\mathrm{BH}},\\qquad T_R=\\frac1{2\\pi R},\\quad S_{\\mathrm{B",
+   "id": "08-sp-clock:prop:clausius",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1085,
+     1096
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_energy_equals_the_temperature_variance_form"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1128
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:Etemp",
+   "extracto": "For any two placements, with $\\mathbf T=\\hbar\\mathbf a/2\\pi ck_B$ and $\\mathbf T'=\\hbar\\mathbf a'/2\\pi ck_B$ the vectors of the fields of~\\eqref{eq:EG} expressed as temperatures, \\begin{equation}\\labe",
+   "id": "08-sp-clock:prop:Etemp",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1120,
+     1129
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_delta_s_bits_match_the_shifted_level",
+     "test_unit_shift_is_101_78_levels"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1162
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:level",
+   "extracto": "Define the \\emph{clock-level} $\\sigma^*$ of a body by $\\varepsilon(\\sigma^*)=\\EG^{\\infty}$. Then, in the unit $\\ell$, \\begin{equation}\\label{eq:sigmastar} \\sigma^*=\\sigma_m-\\tfrac12\\sigma_R+c_\\circ,\\q",
+   "id": "08-sp-clock:prop:level",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1146,
+     1163
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_horizon_saturates_the_area_law_at_planck_over_2sqrt2"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1196
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:halfcell",
+   "extracto": "The clock-level of a body, read in $u$, lies at or above the saturation $\\sigma_{\\mathrm{sat}}$ if and only if \\begin{equation}\\label{eq:halfcell} \\Delta S\\ \\ge\\ \\frac{\\Mpcf\\,\\epsz}{2}=\\frac\\pi2 , \\en",
+   "id": "08-sp-clock:prop:halfcell",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1188,
+     1197
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:gapratio",
+   "extracto": "\\Delta_{\\mathrm{colour}}(\\sigma)=\\frac{\\sqrt2\\,\\pi}{\\sqrt{\\Mpcf}}\\,\\golden^{-\\sigma/2},\\qquad \\frac{\\Delta_{\\mathrm{colour}}(\\sigma)}{T_{\\mathrm{GH}}(\\sigma)}=\\frac{2\\pi^{2}}{\\sqrt{\\Mpcf}}=2.397",
+   "id": "08-sp-clock:eq:gapratio",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1230,
+     1233
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "body_heat",
+     "two_level_form"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1272
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:local",
+   "extracto": "(i) Along the scale~\\eqref{eq:k}, $k=T\\,K$, so that $\\delta k=T\\,\\delta S$ at every level. (ii) Let an observer be held at the radius $r$ of the patch of rate $H$, with proper time $s=\\chi t$ and prop",
+   "id": "08-sp-clock:prop:local",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1257,
+     1273
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:einstein",
+   "extracto": "G_{ab}+\\Lambda g_{ab}=8\\pi G_N\\,T_{ab},",
+   "id": "08-sp-clock:eq:einstein",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1298,
+     1300
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "newton_constant_from_area"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1317
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:newton",
+   "extracto": "(i) The constant of~\\eqref{eq:einstein} is fixed by the entropy per unit area of the horizons on which the relation holds, $G=A/4S$~\\cite{Jac95}; with the entropy of the horizon of a patch, $K=S=A/4G_",
+   "id": "08-sp-clock:prop:newton",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1306,
+     1318
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "Lam_mul_k",
+     "boost_shift",
+     "log_g",
+     "planck_level",
+     "planck_level_value",
+     "test_couplings_run_and_the_planck_level_reads_one"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1340
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:couplings",
+   "extracto": "With $k$, $g$ and $\\lambda$ of~\\eqref{eq:k} and~\\eqref{eq:couplings}: (i) the boost of a patch by the proper time $\\Delta$ of its geodesic observer moves the scale by $\\Delta\\ln k=2H\\Delta$; (ii) $dg/",
+   "id": "08-sp-clock:prop:couplings",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1332,
+     1341
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "cardy_iff"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1374
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "cor:induced",
+   "extracto": "For the boundary theory of Imported statement~\\ref{imp:boundary}: (i) the coefficient of $R$ in $a_1$ for its three fields is $c_{\\mathrm b}/24\\pi$, the Einstein--Hilbert coefficient of the anti-de~Si",
+   "id": "08-sp-clock:cor:induced",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1358,
+     1376
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "corolario",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_bridge_ratio_in_bits_is_the_entropy_sum",
+     "test_bridge_ratio_is_a_cocycle_and_round_trip"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1407
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:bridge",
+   "extracto": "In bits, the bridge of Imported statement~\\ref{imp:bridge} is \\begin{equation}\\label{eq:bridgebits} T(\\sigma_1,\\sigma_2)=\\frac{\\Mpcf+S(\\sigma_1)}{\\Mpcf+S(\\sigma_2)}, \\end{equation} it exceeds one from",
+   "id": "08-sp-clock:prop:bridge",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1400,
+     1408
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_redundancy_is_floor_of_2t2_over_tau_d2",
+     "test_spin_star_tau_matches_tau_d_over_root_2f"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1438
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:fragment",
+   "extracto": "In the model of \\S\\ref{ssec:model}, write $|r_E(t)|\\simeq e^{-(t/\\tau_D)^2}$ for the whole environment $E$ at short times, $\\tau_D^{-2}=2\\sum_{k\\in E}g_k^2$. A fragment $K$ that holds the fraction $f=",
+   "id": "08-sp-clock:prop:fragment",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1419,
+     1439
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_page_condition_is_the_half_threshold"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1478
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:page",
+   "extracto": "In a pure state drawn at random on $\\mathcal H_A\\otimes\\mathcal H_B$, with $d_A=\\dim\\mathcal H_A\\le d_B=\\dim\\mathcal H_B$, the state of $A$ has on average the entropy $\\log d_A-d_A/2d_B$, up to terms ",
+   "id": "08-sp-clock:prop:page",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1472,
+     1479
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_bulk_below_a_level_fits_the_area_count"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1523
+    },
+    "marca_original": "N",
+    "traducido": "numerico"
+   },
+   "etiqueta": "prop:bulk",
+   "extracto": "For every real $\\sigma_0$ and every integer $k\\ge0$, \\begin{equation}\\label{eq:bulk} \\sum_{j=0}^{k}S(\\sigma_0+j)=S(\\sigma_0+k+2)-S(\\sigma_0+1). \\end{equation}~\\witness[\\testref{test\\_bulk\\_below\\_a\\_l",
+   "id": "08-sp-clock:prop:bulk",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1519,
+     1525
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [
+     "test_throat_has_constant_curvature_and_finite_affine_reach"
+    ],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": {
+     "archivo": "main.tex",
+     "linea": 1543
+    },
+    "marca_original": "P",
+    "traducido": "lean"
+   },
+   "etiqueta": "prop:converge",
+   "extracto": "On the throat, $R_{AB}t^At^B=4$ for every unit timelike vector $t$ and $R_{AB}k^Ak^B=0$ for every null vector $k$. Its curvature is constant, $R_{ABCD}=-(g_{AC}g_{BD}-g_{AD}g_{BC})$, so that $R_{ABCD}",
+   "id": "08-sp-clock:prop:converge",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1538,
+     1544
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "proposicion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:counts",
+   "extracto": "\\frac{N(m)}{S_{\\mathrm{BH}}(m)}=\\frac{m_\\times}{m},\\qquad m_\\times=\\frac{m_P^2}{4\\pi M}=6.7\\times10^{10}~\\mathrm{kg},",
+   "id": "08-sp-clock:eq:counts",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1720,
+     1723
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  },
+  {
+   "capa_E": {
+    "lean_nombrado": [],
+    "lean_propio": []
+   },
+   "estado": {
+    "attest": null,
+    "marca_original": null,
+    "traducido": "sin_declarar"
+   },
+   "etiqueta": "eq:diamond",
+   "extracto": "\\tau_\\diamond(\\sigma)=R_{\\mathrm{dS}}\\,\\operatorname{artanh}\\golden^{(\\sigma-\\sigma_{\\mathrm{obs}})/2}, \\qquad\\sigma<\\sigma_{\\mathrm{obs}},",
+   "id": "08-sp-clock:eq:diamond",
+   "localizacion": {
+    "archivo": "main.tex",
+    "lineas": [
+     1751,
+     1754
+    ]
+   },
+   "pagina": null,
+   "pagina_fuente": "sin fuente",
+   "tipo_de_nodo": "ecuacion",
+   "titulo": null
+  }
+ ],
+ "repository": "08-sp-clock",
+ "root": "main.tex",
+ "sin_etiqueta": []
+}
