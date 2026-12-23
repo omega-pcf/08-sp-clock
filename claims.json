@@ -19,7 +19,7 @@
   "generated_by": "scripts/generate/claims.py@1.0.0",
   "inputs": {
    "main.tex": "5effaf720c8a2002cd281804d30749dfb8159240232f2e7e1a18d5b68d07e7cb",
-   "package.json": "4e7de6b26d9b14f01cf60693c6dc996f7c549c3c69817ba774d418abf935da0b"
+   "package.json": "1630d25d2bb69e73475603651019949c3f66ac31f8709eeee2b6300905357965"
   },
   "schema": "omega-pcf/claims@1"
  },

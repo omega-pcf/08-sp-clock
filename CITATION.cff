@@ -35,22 +35,33 @@ keywords:
   - Quantum Darwinism
   - De Sitter space
   - Golden ratio
-abstract: "Penrose has argued that the principle of equivalence and the
-  principle of superposition are in conflict, that the conflict gives a
-  superposition of two placements of a mass a lifetime τ ≈ ħ/E_G, and that the
-  theory to which this estimate belongs is missing. We take the conditions that
-  his analysis imposes on such a theory as criteria, and build a theory of the
-  scale of the reduction that meets them on one object: the vacuum as a geometry
-  of tensor type, represented via a throat that accumulates localised
-  information of the vacuum itself, whose localised accumulations, the
-  observers-particles, have mass and keep time, and which places the observer in
-  de Sitter space without the choice of a vacuum. Its levels hold the entropy
-  S(σ)=πφ^σ, measured with the golden ratio φ and π. On it the phase that
-  separates the two descriptions of a falling particle is the clock of its mass,
-  the lifetime is the orthogonalisation time πħ/E_G, the energy E_G is an
-  entropy at a temperature and the square root of a Fisher information, and a
-  body has a clock-level, which belongs to the tower above its saturation if and
-  only if the two placements differ by at least half a cell, π/2 bits."
+abstract: >-
+  Penrose has argued that the principle of equivalence and the principle of
+  superposition are in conflict, that the conflict gives a superposition of two
+  placements of a mass a lifetime τ ≈ ħ/E_G, and that the theory to which this
+  estimate belongs is missing. We take the conditions that his analysis imposes
+  on such a theory as criteria, and build a theory of the scale of the reduction
+  that meets them on one object: the vacuum as a geometry of tensor type,
+  represented via a throat that accumulates localised information of the vacuum
+  itself, whose localised accumulations, the observers-particles, have mass and
+  keep time, and which places the observer in de Sitter space without the choice
+  of a vacuum. Its levels hold the entropy S(σ)=πφ^σ, measured with the golden
+  ratio φ and π. On it the phase that separates the two descriptions of a
+  falling particle is the clock of its mass, the lifetime is the
+  orthogonalisation time πħ/E_G, the energy E_G is an entropy at a temperature
+  and the square root of a Fisher information, and a body has a clock-level,
+  which belongs to the tower above its saturation if and only if the two
+  placements differ by at least half a cell, π/2 bits.
+
+
+  The article has two purposes. The first is the theory of the scale of the
+  reduction summarised above, whose results are seven; the second is to close
+  what was left open on gravity, by the Clausius relation δQ=TδS on every local
+  horizon from which the Einstein equation follows with the constant of the area
+  law, by Newton's constant not running along the scale, and by the Gaussian
+  weight of the levels regulating an induced gravity with that constant. The
+  results are ten: the first seven answer the first purpose and the last three
+  close the second.
 references:
   - type: article
     title: One object instead of a choice of vacuum to put the observer in de Sitter
